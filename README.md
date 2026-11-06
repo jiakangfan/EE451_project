@@ -3,7 +3,8 @@ Baseline: Dynamo
           CUDA requirement: CUDA 13.0
           
 Baseline model:
-          Qwen2.5-1.5B
+          Qwen3-8B
+          
 
 test model:
           Qwen--Qwen3-1.7B
