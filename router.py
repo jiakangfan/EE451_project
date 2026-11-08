@@ -3,6 +3,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import StreamingResponse
 
 app = FastAPI()
+client = httpx.AsyncClient(timeout=None)
 WORKERS = ["http://localhost:8001", "http://localhost:8002"]
 next_worker = 0
 
@@ -15,9 +16,8 @@ async def completions(request: Request):
     next_worker = (next_worker + 1) % len(WORKERS)
 
     async def relay():
-        async with httpx.AsyncClient(timeout=None) as client:
-            async with client.stream("POST", worker + "/v1/completions", json=body) as r:
-                async for chunk in r.aiter_text():
-                    yield chunk
+        async with client.stream("POST", worker + "/v1/completions", json=body) as r:
+            async for chunk in r.aiter_text():
+                yield chunk
 
     return StreamingResponse(relay(), media_type="text/event-stream")
