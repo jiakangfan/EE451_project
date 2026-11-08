@@ -12,7 +12,7 @@ async def completions(request: Request):
     body = await request.json()
 
     worker = WORKERS[next_worker]    
-    next_worker = (next_worker + 1) % 2
+    next_worker = (next_worker + 1) % len(WORKERS)
 
     async def relay():
         async with httpx.AsyncClient(timeout=None) as client:
