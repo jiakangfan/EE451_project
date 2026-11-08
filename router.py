@@ -4,7 +4,7 @@ from fastapi.responses import StreamingResponse
 
 app = FastAPI()
 WORKERS = ["http://localhost:8001", "http://localhost:8002"]
-next_worker = 1'b0
+next_worker = 0
 
 @app.post("/v1/completions")
 async def completions(request: Request):
@@ -12,7 +12,7 @@ async def completions(request: Request):
     body = await request.json()
 
     worker = WORKERS[next_worker]    
-    next_worker = next_worker + 1  
+    next_worker = (next_worker + 1) % 2
 
     async def relay():
         async with httpx.AsyncClient(timeout=None) as client:
