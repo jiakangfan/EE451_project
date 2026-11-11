@@ -6,7 +6,14 @@ Baseline model:
           Qwen3-8B
 
 Baseline strategy:
-          
+
+          cache only
+          round robin
+          least load
+          our strategy: based on the estimated latency
+          of each GPU 
+          est = pending_ms[i] + prefill_ms(n, c)
+           
           
 
 test model:
