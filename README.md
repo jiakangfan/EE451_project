@@ -4,6 +4,9 @@ Baseline: Dynamo 1.6.0
           
 Baseline model:
           Qwen3-8B
+
+Baseline strategy:
+          
           
 
 test model:
