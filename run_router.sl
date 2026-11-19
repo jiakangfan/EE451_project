@@ -38,8 +38,9 @@ start_workers () {
     local g port
     for g in $(seq 0 $((N_WORKERS - 1))); do
         port=$((8001 + g))
+        # vLLM 0.31.0: --disable-log-requests is gone; request logging is off by default.
         CUDA_VISIBLE_DEVICES=$g vllm serve $MODEL --port $port --gpu-memory-utilization 0.90 \
-            --enable-prefix-caching --disable-log-requests > vllm$port.log 2>&1 &
+            --enable-prefix-caching > vllm$port.log 2>&1 &
         PIDS+=($!)
     done
     for g in $(seq 0 $((N_WORKERS - 1))); do
