@@ -1,4 +1,4 @@
-import asyncio, time, random, sys, statistics, httpx
+import asyncio, os, time, random, sys, statistics, httpx
 
 URL = "http://localhost:8000/v1/completions"
 MODEL = "Qwen/Qwen3-8B"
@@ -6,7 +6,7 @@ NUM_DOCS = int(sys.argv[2]) if len(sys.argv) > 2 else 16   # 文档篇数，可�
 DOC_LEN = 8192     # 每篇文档多少 token
 Q_LEN = 256        # 每个问题多少 token
 NUM_REQ = 200      # 一共发多少个请求
-RATE = 4.0         # 平均每秒到几个请求
+RATE = float(os.environ.get("RATE", "4.0"))   # 平均每秒到几个请求
 LABEL = sys.argv[1] if len(sys.argv) > 1 else "test"   # 这次跑的是哪种策略，只用来起文件名
 
 random.seed(0)     # 固定随机数：每种策略收到的请求一模一样
