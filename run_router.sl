@@ -25,7 +25,7 @@ POLICIES="rr ll cache ours"
 # FlashInfer JIT needs nvcc; loading the cuda module swaps out gcc 13, so add the dir only.
 export CUDA_HOME=/apps/spack/2607/pkgs/linux-x86_64_v3/cuda-13.0.3-dafo5ba
 export PATH=$CUDA_HOME/bin:$PATH
-source ~/ee451/bin/activate
+source ~/ee451/venv/bin/activate
 
 nvidia-smi --query-gpu=index,name,memory.total --format=csv
 nvcc --version | tail -1
