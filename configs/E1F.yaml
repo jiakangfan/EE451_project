@@ -1,6 +1,6 @@
-# E1Q: rerun of P6 (ours) with the batching-aware queue term (configs/cost_model_indus_q1.yaml).
-# Same workloads and seeds as E1 (identical request sequences); only the cost model differs.
-# Results go to results/E1Q/; compare with results/E1/<cfg>/ours_seed*.
+# E1F: E1 workloads run with Ours-full (P9 replication plan, theta 100 + P6 routing with cost model q1),
+# owner 2026-11-20 "Yes, run it".  Same workloads and seeds as E1 (identical request sequences);
+# results go to results/E1F/; compare with results/E1/ (P1-P6).  (Was E1Q = P6 + q1, never run.)
 # E1: baselines and SOTA-style policies (P1-P6), 8K prefixes, Zipf 0.8, four load levels.
 #
 #   num_docs = round(1.5 * C / 8448)    (working set = 1.5 x single-GPU KV)    PLACEHOLDER(E0)
@@ -11,7 +11,7 @@
 # (e.g. 0.1 / 0.25 / 0.5 / 0.75).
 # 2026-11-20 (B3 pilot): rr at 0.75 overloaded on indus (p50 41 s, load_gen aborted) -> an EXTRA level r0.1 was
 # added so rr/ll have valid points; the four planned levels are unchanged (team decides which to report).
-experiment: E1Q
+experiment: E1F
 model: Qwen/Qwen3-8B
 n_workers: 3
 slo_ms: 2000
@@ -26,5 +26,5 @@ configs:
   - {name: len8k_s0.8_r0.5, num_docs: 35, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 0.5, rate_unit: x_total_qcap, duration_s: 240, working_set_target: 1.5}
   - {name: len8k_s0.8_r0.75, num_docs: 35, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 0.75, rate_unit: x_total_qcap, duration_s: 240, working_set_target: 1.5}
   - {name: len8k_s0.8_r1.0, num_docs: 35, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 1.0, rate_unit: x_total_qcap, duration_s: 240, working_set_target: 1.5}
-policies: [ours]
+policies: [ours_full]
 seeds: [0, 1, 2]
