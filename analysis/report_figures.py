@@ -181,8 +181,7 @@ E3_POLS = [  # key, bar label, face colour, hatch
     ("dynamo", "P5 Dynamo", BASE, None),
     ("cacheroute", "P7 CacheRoute", BASE, None),
     ("cacheroute_affinity", "P8 no repl.", BASE, None),
-    ("ours_full", "Ours-full", OURS_LIGHT, "//"),
-]
+]   # Ours-full / P9 dropped from the figure (owner decision 2026-11-20); mentioned in the report text only
 E3_MAIN = ["tw512x16k_drift90_r0.75", "tw512x16k_drift90_r1.0"]
 E3_CFG_LABEL = {"tw512x16k_drift90_r0.75": "two hot docs (512 + 16K), rotating every 90 s",
                 "tw512x16k_drift90_r1.0": "two hot docs (512 + 16K), rotating every 90 s",
@@ -243,31 +242,51 @@ def run_validity(exp: str) -> pd.DataFrame:
     return pd.DataFrame(rows).groupby(["cfg", "pol"], as_index=False).sum()
 
 
+def e3_seed0() -> dict:
+    """{(cfg, pol): p99_ms | "overloaded"} for seed 0 only (same seed for every policy = fair comparison).
+    Prefers results/analysis/E3/runs.csv; falls back to the raw runs.  Missing keys = not run / not pulled."""
+    f = "results/analysis/E3/runs.csv"
+    out = {}
+    if os.path.exists(f):
+        d = pd.read_csv(f)
+        d = d[d.seed == 0]
+        for _, r in d.iterrows():
+            if str(r.valid) == "True":
+                out[(r.config, r.policy)] = float(r.p99_ttft_ms)
+            elif isinstance(r.invalid_reasons, str) and r.invalid_reasons:
+                out[(r.config, r.policy)] = "overloaded"
+        return out
+    for _, r in run_metrics("E3").query("seed == 0").iterrows():
+        out[(r.cfg, r.pol)] = r.p99
+    for meta in glob.glob("results/E3/*/*_seed0.meta.json"):
+        key = (meta.split("/")[-2], os.path.basename(meta)[:-len("_seed0.meta.json")])
+        if not json.load(open(meta)).get("valid", True):
+            out[key] = "overloaded"
+    return out
+
+
 def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
-    e3 = e3_p99()
-    val = run_validity("E3").set_index(["cfg", "pol"])
+    """Seed 0 for every policy (no error bars): the main comparison uses the same seed for all policies."""
+    e3 = e3_seed0()
     cfgs = E3_MAIN      # owner decision 2026-11-20: tw configs only (lenmix stopped, no P6 run there)
     load = {**E3_DESIGN_LOAD, **load_info("E3")}
     n_pol = len(E3_POLS)
-    fig, axes = plt.subplots(1, len(cfgs), figsize=(6.2 * len(cfgs), 4.8), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(cfgs), figsize=(5.6 * len(cfgs), 4.8), sharey=True, squeeze=False)
     have = 0
     for ax, cfg in zip(axes[0], cfgs):
         x = np.arange(n_pol)
         for i, (pol, lab, color, hatch) in enumerate(E3_POLS):
-            row = e3[(e3.cfg == cfg) & (e3.pol == pol)]
-            if len(row):
-                mu, sd, n = row.p99.iloc[0] / 1000, row.sd.iloc[0] / 1000, int(row.n.iloc[0])
-                ax.bar(i, mu, 0.72, color=color, hatch=hatch, edgecolor=ORANGE if hatch else color, linewidth=0,
-                       yerr=sd if n > 1 and sd > 0 else None, capsize=3,
-                       error_kw={"ecolor": INK2, "elinewidth": 1.0}, zorder=2)
-                val_txt = f"{mu:.2f}" if mu < 10 else f"{mu:.1f}"
-                ax.annotate(f"{val_txt}\nn={n}", (i, mu + (sd if n > 1 and sd > 0 else 0)),
-                            textcoords="offset points", xytext=(0, 3), ha="center", va="bottom", fontsize=8.5,
-                            color=INK, fontweight="bold" if pol == "ours" else "normal", linespacing=1.1,
+            v = e3.get((cfg, pol))
+            if isinstance(v, float):
+                mu = v / 1000
+                ax.bar(i, mu, 0.72, color=color, linewidth=0, zorder=2)
+                ax.annotate(f"{mu:.2f}" if mu < 10 else f"{mu:.1f}", (i, mu), textcoords="offset points",
+                            xytext=(0, 3), ha="center", va="bottom", fontsize=9, color=INK,
+                            fontweight="bold" if pol == "ours" else "normal",
                             bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.6}, zorder=4)
                 have += 1
             else:
-                bad = (cfg, pol) in val.index and val.loc[(cfg, pol), "n_invalid"] > 0
+                bad = v == "overloaded"
                 ax.text(i, 0.13, "overloaded" if bad else "pending", rotation=90, ha="center", va="bottom",
                         fontsize=8.5, color=INK if bad else INK2)
         ax.set_yscale("log")
@@ -280,11 +299,11 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
         ax.set_title(E3_CFG_LABEL[cfg], loc="left", fontsize=11, color=INK, pad=34)
         ax.text(0, 1.015, _load_text(load[cfg]), transform=ax.transAxes, fontsize=9, color=INK2, va="bottom")
     axes[0][0].set_ylabel("P99 TTFT (s, log scale)")
-    fig.suptitle("Hot-prefix workloads (E3): P99 time to first token, lower is better (n = seeds; dotted line = SLO 2 s)", x=0.01, ha="left",
-                 fontsize=13, color=INK)
+    fig.suptitle("Hot-prefix workloads (E3, seed 0 for every policy): P99 time to first token, lower is better "
+                 "(dotted line = SLO 2 s)", x=0.01, ha="left", fontsize=12, color=INK)
     fig.tight_layout()
     fig.savefig(out, dpi=160, bbox_inches="tight")
-    print(out, f"(bars with data: {have}/{len(cfgs) * n_pol}; source: {e3.src.iloc[0] if len(e3) else 'none yet'})")
+    print(out, f"(bars with data: {have}/{len(cfgs) * n_pol}, seed 0)")
     return e3
 
 if __name__ == "__main__":
@@ -294,7 +313,8 @@ if __name__ == "__main__":
         print(p.groupby(["L", "s"])[["extra_wait_pct", "saving", "extra_cold"]].agg(["mean", "min", "max"]).round(1))
     elif what == "compare":
         e3 = fig_compare()
-        if len(e3):
-            print(e3.pivot_table(index="cfg", columns="pol", values="p99").round(0).to_string())
+        for k, v in sorted(e3.items()):
+            if k[0] in E3_MAIN:
+                print(k, v)
     else:
         sys.exit(f"unknown mode {what!r}: use h1 or compare")
