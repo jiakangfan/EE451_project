@@ -1,0 +1,57 @@
+## when
+2026-11-20T05:17:33Z
+ 21:17:33 up 7 days, 23:00,  2 users,  load average: 0.09, 0.07, 0.02
+## gpus
+index, uuid, pci.bus_id, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, GPU-b94491f5-6d81-8791-413f-0ed5fcee672b, 00000000:01:00.0, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+1, GPU-192cebb2-766c-c4e2-1f86-178551d7d521, 00000000:23:00.0, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+2, GPU-57792efa-386a-b51f-bf46-896ae9370a77, 00000000:41:00.0, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+3, GPU-32078425-167f-22d9-f0db-f6745b8baa5d, 00000000:61:00.0, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+4, GPU-206952b5-626c-6ba5-9342-01456132a1be, 00000000:81:00.0, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+5, GPU-30095431-1505-3b74-2bc4-55ba99b33627, 00000000:A1:00.0, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+6, GPU-129b7388-ebbb-73c0-91dc-8a58456aa828, 00000000:C1:00.0, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+7, GPU-a2a1e5d9-315f-d79b-7dad-8fab5f80ca46, 00000000:E1:00.0, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+## compute_apps
+gpu_uuid, pid, process_name, used_gpu_memory [MiB]
+## topo
+	[4mGPU0	GPU1	GPU2	GPU3	GPU4	GPU5	GPU6	GPU7	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NODE	NODE	NODE	SYS	SYS	SYS	SYS	0-15,32-47	0		N/A
+GPU1	NODE	 X 	NODE	NODE	SYS	SYS	SYS	SYS	0-15,32-47	0		N/A
+GPU2	NODE	NODE	 X 	NODE	SYS	SYS	SYS	SYS	0-15,32-47	0		N/A
+GPU3	NODE	NODE	NODE	 X 	SYS	SYS	SYS	SYS	0-15,32-47	0		N/A
+GPU4	SYS	SYS	SYS	SYS	 X 	NODE	NODE	NODE	16-31,48-63	1		N/A
+GPU5	SYS	SYS	SYS	SYS	NODE	 X 	NODE	NODE	16-31,48-63	1		N/A
+GPU6	SYS	SYS	SYS	SYS	NODE	NODE	 X 	NODE	16-31,48-63	1		N/A
+GPU7	SYS	SYS	SYS	SYS	NODE	NODE	NODE	 X 	16-31,48-63	1		N/A
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+## numa
+Model name:                              AMD EPYC 7313 16-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      16
+Socket(s):                               2
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-15,32-47
+NUMA node1 CPU(s):                       16-31,48-63
+numactl not installed
+## pcie
+index, pcie.link.gen.current, pcie.link.width.current, pcie.link.gen.max, pcie.link.width.max
+0, 1, 16, 4, 16
+1, 1, 16, 4, 16
+2, 1, 16, 4, 16
+3, 1, 16, 4, 16
+4, 1, 16, 4, 16
+5, 1, 16, 4, 16
+6, 1, 16, 4, 16
+7, 1, 16, 4, 16
+## selection
+group_A_gpus: 0 1 2
+group_B_gpus: 3 4 5
