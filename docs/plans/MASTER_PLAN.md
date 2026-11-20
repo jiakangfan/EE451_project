@@ -153,7 +153,7 @@ bash scripts/selftest.sh                             # 用假 worker 跑通一�
 **G1：1 张卡（GPU 0），约 45 分钟**
 
 ```
-scripts/workers.sh start --gpus 0                 # 1 个 worker，端口 8001
+scripts/workers.sh start --group A --gpus 0       # 1 个 worker，端口 8001
 curl 发一个请求两次，看第二次的 cached_tokens     # 验证命中数能拿到
 python real_ttft.py --url http://127.0.0.1:8001/v1/completions > results/stage0/G1/profile_indus.txt
 python tools/compare_profile.py ttft_8b_13955170.txt results/stage0/G1/profile_indus.txt
@@ -179,8 +179,9 @@ vllm bench serve ...                               # 官方工具，同样的请
 **目的**：确认一次完整运行（3 个 worker + router + 负载 + 清理）在两组卡上都正确；决定能不能两组并行。
 
 ```
-scripts/run_matrix.sh start --batch B1_smoke --groups A,B --configs configs/smoke.yaml     # 6 次短运行
-scripts/run_one.sh --config configs/smoke.yaml --name smoke_8k --policy cache --seed 0 --group A --force   # 重复一次
+scripts/run_matrix.sh start --config configs/smoke.yaml --group A --configs 'smoke_8k_rps2,smoke_8k_whale'   # 每组一个 run_matrix
+scripts/run_matrix.sh start --config configs/smoke.yaml --group B --configs 'smoke_8k_drift'
+scripts/run_one.sh --config configs/smoke.yaml --name smoke_8k_rps2 --policy cache --seed 0 --group A --force   # 重复一次
 scripts/run_pair.sh --config configs/interference.yaml          # 干扰测试：单独跑一次 vs 两组同时跑一次
 python analysis/analyze.py experiment --config configs/smoke.yaml
 ```
@@ -210,7 +211,7 @@ SMOKE 的数字只用来检查流程，不进任何结果表。
 | （第二种 q_cap 定义） | 8K，文档数 = 1.5 张卡容量（会淘汰），速率 1–8 req/s | 远低于上一行；供试点讨论 P9 用 |
 
 ```
-scripts/run_e0.sh --steps profile,sweep,full
+scripts/run_e0.sh profile --group A; scripts/run_e0.sh sweep --group A --length 8192; scripts/run_e0.sh sweep --group B --length 2048 ...
 python tools/calibrate.py writeback ...        # 把容量和 q_cap 写回 configs/E0.yaml，其余配置自动算出文档数和请求数
 python load_gen.py plan --config configs/E1.yaml --all     # 检查所有配置都已填好，没有占位符
 python tools/check_kb.py configs/E3.yaml --compare-p9
@@ -262,7 +263,7 @@ python tools/check_kb.py configs/E3.yaml --compare-p9
 4 档速率（0.25 / 0.5 / 0.75 / 1.0 × 3 卡总 q_cap），每档约 240 秒；策略 P1–P6 共 7 种（P4 两个版本）。
 
 ```
-scripts/run_matrix.sh start --batch B4_E1s0 --groups A,B --configs configs/E1.yaml
+scripts/run_matrix.sh start --config configs/E1.yaml --group A --configs '<一半配置>'   # 另一半给 --group B
 python analysis/analyze.py experiment --config configs/E1.yaml
 python analysis/analyze.py e4 --config configs/E1.yaml
 ```
