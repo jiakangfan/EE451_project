@@ -23,39 +23,39 @@ q_len: 256
 control_period_s: 30
 cost_model: configs/cost_model_v0.yaml
 configs:
-  - {name: qcap_len512_rps008, num_docs: 111, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 8, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len512_rps017, num_docs: 111, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 17, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len512_rps025, num_docs: 111, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 25, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len512_rps034, num_docs: 111, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 34, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len512_rps051, num_docs: 111, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 51, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len512_rps068, num_docs: 111, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 68, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len2k_rps008, num_docs: 37, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 8, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len2k_rps016, num_docs: 37, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 16, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len2k_rps023, num_docs: 37, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 23, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len2k_rps031, num_docs: 37, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 31, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len2k_rps047, num_docs: 37, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 47, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len2k_rps062, num_docs: 37, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 62, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len8k_rps006, num_docs: 10, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 6, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len8k_rps012, num_docs: 10, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 12, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len8k_rps017, num_docs: 10, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 17, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len8k_rps023, num_docs: 10, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 23, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len8k_rps035, num_docs: 10, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 35, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len8k_rps046, num_docs: 10, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 46, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len16k_rps004, num_docs: 5, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 4, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len16k_rps009, num_docs: 5, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 9, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len16k_rps013, num_docs: 5, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 13, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len16k_rps017, num_docs: 5, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 17, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len16k_rps026, num_docs: 5, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 26, rate_unit: rps, duration_s: 180}
-  - {name: qcap_len16k_rps034, num_docs: 5, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 34, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len512_rps008, num_docs: 130, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 8, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len512_rps017, num_docs: 130, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 17, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len512_rps025, num_docs: 130, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 25, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len512_rps034, num_docs: 130, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 34, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len512_rps051, num_docs: 130, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 51, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len512_rps068, num_docs: 130, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 68, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len2k_rps008, num_docs: 43, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 8, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len2k_rps016, num_docs: 43, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 16, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len2k_rps023, num_docs: 43, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 23, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len2k_rps031, num_docs: 43, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 31, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len2k_rps047, num_docs: 43, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 47, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len2k_rps062, num_docs: 43, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.0, rate: 62, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len8k_rps006, num_docs: 12, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 6, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len8k_rps012, num_docs: 12, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 12, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len8k_rps017, num_docs: 12, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 17, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len8k_rps023, num_docs: 12, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 23, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len8k_rps035, num_docs: 12, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 35, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len8k_rps046, num_docs: 12, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 46, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len16k_rps004, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 4, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len16k_rps009, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 9, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len16k_rps013, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 13, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len16k_rps017, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 17, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len16k_rps026, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 26, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len16k_rps034, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 34, rate_unit: rps, duration_s: 180}
   # optional second q_cap definition (PLAN D3), 8K only
-  - {name: qcapfull_len8k_rps001, num_docs: 30, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 1, rate_unit: rps, duration_s: 180}
-  - {name: qcapfull_len8k_rps002, num_docs: 30, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 2, rate_unit: rps, duration_s: 180}
-  - {name: qcapfull_len8k_rps003, num_docs: 30, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 3, rate_unit: rps, duration_s: 180}
-  - {name: qcapfull_len8k_rps004, num_docs: 30, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 4, rate_unit: rps, duration_s: 180}
-  - {name: qcapfull_len8k_rps006, num_docs: 30, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 6, rate_unit: rps, duration_s: 180}
-  - {name: qcapfull_len8k_rps008, num_docs: 30, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 8, rate_unit: rps, duration_s: 180}
+  - {name: qcapfull_len8k_rps001, num_docs: 35, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 1, rate_unit: rps, duration_s: 180}
+  - {name: qcapfull_len8k_rps002, num_docs: 35, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 2, rate_unit: rps, duration_s: 180}
+  - {name: qcapfull_len8k_rps003, num_docs: 35, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 3, rate_unit: rps, duration_s: 180}
+  - {name: qcapfull_len8k_rps004, num_docs: 35, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 4, rate_unit: rps, duration_s: 180}
+  - {name: qcapfull_len8k_rps006, num_docs: 35, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 6, rate_unit: rps, duration_s: 180}
+  - {name: qcapfull_len8k_rps008, num_docs: 35, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 8, rate_unit: rps, duration_s: 180}
 policies: [rr]
 seeds: [0]
 calibration:
-  kv_capacity_tokens: null                                # PLACEHOLDER(E0): vLLM kv_cache_size_tokens per GPU
+  kv_capacity_tokens: 199664                                # PLACEHOLDER(E0): vLLM kv_cache_size_tokens per GPU
   q_cap: {512: null, 2048: null, 8192: null, 16384: null}  # PLACEHOLDER(E0): req/s per GPU, P99 <= slo_ms
