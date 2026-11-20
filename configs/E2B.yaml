@@ -14,12 +14,12 @@ slo_ms: 2000
 warmup_frac: 0.10
 q_len: 256
 control_period_s: 30
-cost_model: configs/cost_model_v0.yaml
+cost_model: configs/cost_model_indus_v1.yaml   # indus refit (B0); v0 = L40S, see PROGRESS
 calibration_from: configs/E0.yaml
 configs:
-  - {name: len512_s0.8_w0.6_r0.75_ws1.0, num_docs: 664, prefix_len: 512, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 3.0, expect_replication: true}
-  - {name: len512_s0.8_w0.6_r0.75_ws1.5, num_docs: 996, prefix_len: 512, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 4.5, expect_replication: true}
-  - {name: len8k_s0.8_w0.6_r0.75_ws1.0, num_docs: 60, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 3.0, expect_replication: true}
-  - {name: len8k_s0.8_w0.6_r0.75_ws1.5, num_docs: 91, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 4.5, expect_replication: true}
+  - {name: len512_s0.8_w0.6_r0.75_ws1.0, num_docs: 780, prefix_len: 512, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 3.0, expect_replication: true}
+  - {name: len512_s0.8_w0.6_r0.75_ws1.5, num_docs: 1170, prefix_len: 512, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 4.5, expect_replication: true}
+  - {name: len8k_s0.8_w0.6_r0.75_ws1.0, num_docs: 71, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 3.0, expect_replication: true}
+  - {name: len8k_s0.8_w0.6_r0.75_ws1.5, num_docs: 106, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 4.5, expect_replication: true}
 policies: [cacheroute, cacheroute_affinity]
 seeds: [0, 1, 2]
