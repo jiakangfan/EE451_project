@@ -1,0 +1,21 @@
+# E2L (2026-11-20, owner "Yes, right after"): H1 extended to long prefixes.  P7 CacheRoute vs P8 no
+# replication at 8K / 16K / 32K, Zipf 1.2, hot doc 60 %, level 0.6 x total q_cap, so the hot doc needs
+# u = 0.6 * 3 * 0.6 = 1.08 cards: P7 replicates it (k = 2) while nothing is overloaded (E2 at 0.75 was
+# overloaded for both policies at 8K).  num_docs = round(1.5 * C / (L + 256)), C = 199664.
+# 64K / 128K not run: need YaRN + larger max_model_len (different serving config; default 40960),
+# and only ~2 such docs fit per card.  32K q_cap from the E0 sweep added the same day.
+experiment: E2L
+model: Qwen/Qwen3-8B
+n_workers: 3
+slo_ms: 2000
+warmup_frac: 0.10
+q_len: 256
+control_period_s: 30
+cost_model: configs/cost_model_indus_v1.yaml   # same as E2 (P7/P8 do not use the queue term)
+calibration_from: configs/E0.yaml
+configs:
+  - {name: len8k_s1.2_w0.6_r0.6, num_docs: 35, prefix_len: 8192, zipf_s: 1.2, whale_share: 0.6, rate: 0.6, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
+  - {name: len16k_s1.2_w0.6_r0.6, num_docs: 18, prefix_len: 16384, zipf_s: 1.2, whale_share: 0.6, rate: 0.6, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
+  - {name: len32k_s1.2_w0.6_r0.6, num_docs: 9, prefix_len: 32768, zipf_s: 1.2, whale_share: 0.6, rate: 0.6, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
+policies: [cacheroute, cacheroute_affinity]
+seeds: [0, 1, 2]

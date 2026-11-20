@@ -51,6 +51,11 @@ configs:
   - {name: qcap_len16k_rps009, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 9, rate_unit: rps, duration_s: 180}
   - {name: qcap_len16k_rps013, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 13, rate_unit: rps, duration_s: 180}
   - {name: qcap_len16k_rps017, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 17, rate_unit: rps, duration_s: 180}
+  # 32K added 2026-11-20 for the long-prefix E2 extension (E2L); start grid from q_cap/hot-rate ratio ~0.65
+  - {name: qcap_len32k_rps002, num_docs: 3, prefix_len: 32768, zipf_s: 0.8, whale_share: 0.0, rate: 2, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len32k_rps003p5, num_docs: 3, prefix_len: 32768, zipf_s: 0.8, whale_share: 0.0, rate: 3.5, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len32k_rps005, num_docs: 3, prefix_len: 32768, zipf_s: 0.8, whale_share: 0.0, rate: 5, rate_unit: rps, duration_s: 180}
+  - {name: qcap_len32k_rps006p5, num_docs: 3, prefix_len: 32768, zipf_s: 0.8, whale_share: 0.0, rate: 6.5, rate_unit: rps, duration_s: 180}
   - {name: qcap_len16k_rps026, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 26, rate_unit: rps, duration_s: 180}
   - {name: qcap_len16k_rps034, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 34, rate_unit: rps, duration_s: 180}
   - {name: qcap_len16k_rps006p0, num_docs: 6, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.0, rate: 6, rate_unit: rps, duration_s: 180}
