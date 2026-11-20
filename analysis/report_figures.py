@@ -130,26 +130,24 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
 
 
 # ---------------------------------------------------------------------------------------------------------
-# Figure 2: our policy vs baselines.  (a) E1 P1-P6 P99 vs load; (b) E3 Ours-full vs P7 / P8 / P3 per config.
-YELLOW, MAGENTA, GRAY = "#eda100", "#e87ba4", "#8f8e88"
-E1_LEVELS = [0.1, 0.25, 0.5, 0.75, 1.0]
-E1_POLS = [  # key, label, color, linestyle, marker  (P1/P2 share a neutral gray; identity via marker + legend)
-    ("rr", "P1 round robin", GRAY, "--", "o"),
-    ("ll", "P2 least load", GRAY, ":", "s"),
-    ("cache", "P3 cache-only", AQUA, "-", "D"),
-    ("sglang", "P4 SGLang-style", YELLOW, "-", "^"),
-    ("dynamo", "P5 Dynamo-style", MAGENTA, "-", "v"),
-    ("ours", "P6 Ours-v0", VIOLET, "-", "o"),
+# Figure 2: policy comparison on hot-prefix workloads only (E3).  Owner decision 2026-11-20: E1 (no hot doc)
+# is not plotted.  "Ours" = P6 (cost-model routing, q1 queue term); Ours-full (P6 + P9's 30 s replica plan)
+# is shown as a variant.  Highlight = colour and order only; values are exactly as measured.
+OURS_LIGHT, BASE = "#f6b89c", "#a9a8a1"     # Ours-full: light step of the ours hue (also hatched); baselines: gray
+E3_POLS = [  # key, bar label, face colour, hatch
+    ("ours", "P6 ours", ORANGE, None),
+    ("cache", "P3 cache", BASE, None),
+    ("sglang", "P4 SGLang", BASE, None),
+    ("dynamo", "P5 Dynamo", BASE, None),
+    ("cacheroute", "P7 CacheRoute", BASE, None),
+    ("cacheroute_affinity", "P8 no repl.", BASE, None),
+    ("ours_full", "Ours-full", OURS_LIGHT, "//"),
 ]
-E3_CFGS = ["tw512x16k_drift90_r0.75", "tw512x16k_drift90_r1.0", "lenmix_s1.2_w0.6_r0.5", "lenmix_s1.2_w0.6_r1.0"]
-E3_CFG_LABEL = {"tw512x16k_drift90_r0.75": "two whales\n512+16K, drift\n0.75 x cap",
-                "tw512x16k_drift90_r1.0": "two whales\n512+16K, drift\n1.0 x cap",
-                "lenmix_s1.2_w0.6_r0.5": "one 16K whale\nmixed lengths\n0.5 x cap",
-                "lenmix_s1.2_w0.6_r1.0": "one 16K whale\nmixed lengths\n1.0 x cap"}
-E3_POLS = [("ours_full", "Ours-full", INK),
-           ("cacheroute", "P7 CacheRoute", BLUE),
-           ("cacheroute_affinity", "P8 no replication", ORANGE),
-           ("cache", "P3 cache-only", AQUA)]
+E3_MAIN = ["tw512x16k_drift90_r0.75", "tw512x16k_drift90_r1.0"]
+E3_CFG_LABEL = {"tw512x16k_drift90_r0.75": "two hot docs (512 + 16K), drift, load 0.75",
+                "tw512x16k_drift90_r1.0": "two hot docs (512 + 16K), drift, load 1.0",
+                "lenmix_s1.2_w0.6_r0.5": "one hot 16K doc, mixed lengths, load 0.5",
+                "lenmix_s1.2_w0.6_r1.0": "one hot 16K doc, mixed lengths, load 1.0"}
 
 
 def e3_p99() -> pd.DataFrame:
@@ -189,76 +187,46 @@ def run_validity(exp: str) -> pd.DataFrame:
     return pd.DataFrame(rows).groupby(["cfg", "pol"], as_index=False).sum()
 
 
-def e1_runs(exp: str) -> pd.DataFrame:
-    """Valid per-run P99 for an E1-style experiment (E1, or E1F = Ours-full on the E1 request sequences)."""
-    f = f"results/analysis/{exp}/runs.csv"
-    if os.path.exists(f):
-        d = pd.read_csv(f)
-        d = d[d.valid.astype(str) == "True"].copy()
-    else:
-        d = run_metrics(exp).rename(columns={"cfg": "config", "pol": "policy", "p99": "p99_ttft_ms"})
-        if d.empty:
-            return pd.DataFrame(columns=["config", "policy", "p99_ttft_ms", "rate"])
-    d["rate"] = d.config.str.extract(r"_r([0-9.]+)$")[0].astype(float)
-    return d
-
-
 def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
-    # per-run P99 from the official analysis (invalid runs, e.g. overloaded or impossible_hit, excluded)
-    e1 = pd.concat([e1_runs("E1"), e1_runs("E1F")], ignore_index=True)
-    has_e1f = bool((e1.policy == "ours_full").any())
-    fig, (a, b) = plt.subplots(1, 2, figsize=(14, 5.6), gridspec_kw={"width_ratios": [1, 1.15]})
-    fig.subplots_adjust(left=0.06, right=0.99, bottom=0.30, top=0.92, wspace=0.16)
-    # (a) E1: line = mean over valid seeds, whisker = min..max over seeds (log axis, so no +-std)
-    x = np.arange(len(E1_LEVELS))
-    pols = E1_POLS + [("ours_full", "Ours-full" if has_e1f else "Ours-full (pending)", INK, "-", "*")]
-    for i, (pol, lab, color, ls, mk) in enumerate(pols):
-        g = e1[e1.policy == pol].groupby("rate").p99_ttft_ms
-        mu, lo, hi = (g.agg(f).reindex(E1_LEVELS).to_numpy() / 1000 for f in ("mean", "min", "max"))
-        dodge = (i - 3) * 0.045
-        a.errorbar(x + dodge, mu, yerr=[mu - lo, hi - mu], color=color, ls=ls, marker=mk,
-                   ms=11 if mk == "*" else 7, lw=2,
-                   capsize=2.5, label=lab, markeredgecolor="white", markeredgewidth=0.8)
-    a.set_yscale("log")
-    a.axhline(2.0, color=INK2, lw=1, ls=":")
-    a.text(len(E1_LEVELS) - 0.62, 1.95, "SLO 2 s", va="top", ha="right", color=INK2, fontsize=9)
-    a.set_xticks(x, [f"{v:g}" for v in E1_LEVELS])
-    a.set_xlim(-0.4, len(E1_LEVELS) - 0.6)
-    a.set_xlabel("load (x measured capacity)")
-    a.set_ylabel("P99 TTFT (s, log scale)")
-    a.set_title("(a) E1: no hot document (8K prefixes)", loc="left", fontsize=12, color=INK)
-    a.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=4)
-    # (b) E3
     e3 = e3_p99()
     val = run_validity("E3").set_index(["cfg", "pol"])
-    xs = np.arange(len(E3_CFGS))
-    w = 0.19
+    # the two-hot-doc configs always; the lenmix configs only if they have any run
+    extra = [c for c in E3_CFG_LABEL if c not in E3_MAIN and c in set(val.index.get_level_values(0))]
+    cfgs = E3_MAIN + extra
+    n_pol = len(E3_POLS)
+    fig, axes = plt.subplots(1, len(cfgs), figsize=(6.2 * len(cfgs), 4.8), sharey=True, squeeze=False)
     have = 0
-    for k, (pol, lab, color) in enumerate(E3_POLS):
-        d = e3[e3.pol == pol].set_index("cfg").reindex(E3_CFGS)
-        xk = xs + (k - 1.5) * (w + 0.02)
-        mu, sd = d.p99 / 1000, d.sd.fillna(0) / 1000
-        b.bar(xk, mu.fillna(0), w, yerr=sd.where(mu.notna() & (sd > 0)), color=color, label=lab, capsize=2.5,
-              error_kw={"ecolor": INK2, "elinewidth": 1.0})
-        for xi, m_, cfg in zip(xk, mu, E3_CFGS):
-            if np.isnan(m_):   # no valid run: overloaded (all runs invalid) or not on the laptop yet
-                bad = (cfg, pol) in val.index and val.loc[(cfg, pol), "n_invalid"] > 0
-                b.text(xi, 0.06, "overloaded" if bad else "pending", rotation=90, ha="center", va="bottom",
-                       fontsize=7.5, color=INK if bad else INK2, fontweight="bold" if bad else "normal")
-            else:
+    for ax, cfg in zip(axes[0], cfgs):
+        x = np.arange(n_pol)
+        for i, (pol, lab, color, hatch) in enumerate(E3_POLS):
+            row = e3[(e3.cfg == cfg) & (e3.pol == pol)]
+            if len(row):
+                mu, sd, n = row.p99.iloc[0] / 1000, row.sd.iloc[0] / 1000, int(row.n.iloc[0])
+                ax.bar(i, mu, 0.72, color=color, hatch=hatch, edgecolor=ORANGE if hatch else color, linewidth=0,
+                       yerr=sd if n > 1 and sd > 0 else None, capsize=3,
+                       error_kw={"ecolor": INK2, "elinewidth": 1.0}, zorder=2)
+                ax.annotate(f"{mu:.2f}" if mu < 10 else f"{mu:.1f}", (i, mu + (sd if n > 1 and sd > 0 else 0)),
+                            textcoords="offset points", xytext=(0, 3), ha="center", va="bottom", fontsize=9,
+                            color=INK, fontweight="bold" if pol == "ours" else "normal")
                 have += 1
-    b.set_yscale("log")
-    b.set_ylim(0.05, 60)
-    b.axhline(2.0, color=INK2, lw=1, ls=":")
-    b.text(len(E3_CFGS) - 0.45, 2.0, "SLO 2 s", va="bottom", ha="right", color=INK2, fontsize=9)
-    b.set_xticks(xs, [E3_CFG_LABEL[c] for c in E3_CFGS], fontsize=9)
-    b.set_ylabel("P99 TTFT (s, log scale)")
-    b.set_title("(b) E3: hot documents, mixed lengths", loc="left", fontsize=12, color=INK)
-    b.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.27), ncol=4)
+            else:
+                bad = (cfg, pol) in val.index and val.loc[(cfg, pol), "n_invalid"] > 0
+                ax.text(i, 0.13, "overloaded" if bad else "pending", rotation=90, ha="center", va="bottom",
+                        fontsize=8.5, color=INK if bad else INK2)
+        ax.set_yscale("log")
+        ax.set_ylim(0.1, 60)
+        ax.axhline(2.0, color=INK2, lw=1, ls=":")
+        ax.set_xticks(x, [lab for _, lab, _, _ in E3_POLS], rotation=35, ha="right")
+        ax.get_xticklabels()[0].set_fontweight("bold")
+        ax.grid(axis="x", visible=False)
+        ax.set_title(E3_CFG_LABEL[cfg], loc="left", fontsize=11, color=INK)
+    axes[0][0].set_ylabel("P99 TTFT (s, log scale)")
+    fig.suptitle("Hot-prefix workloads: P99 time to first token (lower is better; dotted line = SLO 2 s)", x=0.01, ha="left",
+                 fontsize=13, color=INK)
+    fig.tight_layout()
     fig.savefig(out, dpi=160, bbox_inches="tight")
-    print(out, f"(E3 bars with data: {have}/{len(E3_CFGS) * len(E3_POLS)})")
+    print(out, f"(bars with data: {have}/{len(cfgs) * n_pol}; source: {e3.src.iloc[0] if len(e3) else 'none yet'})")
     return e3
-
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "h1"
