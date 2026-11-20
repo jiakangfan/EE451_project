@@ -26,6 +26,8 @@ configs:
   - {name: len2k_s1.2_w0.6_r0.75, num_docs: 130, prefix_len: 2048, zipf_s: 1.2, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
   - {name: len8k_s0.8_w0.6_r0.75, num_docs: 35, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
   - {name: len8k_s1.2_w0.6_r0.75, num_docs: 35, prefix_len: 8192, zipf_s: 1.2, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
+  # Zipf 0.5 added 2026-11-20 (owner via main session: "测一下0.5"); identical to the other 8K configs except s
+  - {name: len8k_s0.5_w0.6_r0.75, num_docs: 35, prefix_len: 8192, zipf_s: 0.5, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
   # 16K added 2026-11-20 (owner: extend H1 to longer prefixes under the same 0.75 condition); num_docs = round(1.5*C/(L+256))
   - {name: len16k_s0.8_w0.6_r0.75, num_docs: 18, prefix_len: 16384, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
   - {name: len16k_s1.2_w0.6_r0.75, num_docs: 18, prefix_len: 16384, zipf_s: 1.2, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
