@@ -1,0 +1,114 @@
+[WARN] E3/lm_nd44_r0.46: hottest key u = 1.0153 is within the margin (1, 1.15); k_b will flip between 1 and 2. whale_share >= 0.680 gives u >= 1.15
+[WARN] E3/lm_nd44_r0.46: doc 0 triggers k_b >= 2 in only 0.57 of periods (Poisson noise)
+[WARN] E3/lm_nd44_r0.47: hottest key u = 1.0374 is within the margin (1, 1.15); k_b will flip between 1 and 2. whale_share >= 0.665 gives u >= 1.15
+[WARN] E3/lm_nd44_r0.47: doc 0 triggers k_b >= 2 in only 0.69 of periods (Poisson noise)
+[WARN] E3/lm_nd44_r0.48: hottest key u = 1.0595 is within the margin (1, 1.15); k_b will flip between 1 and 2. whale_share >= 0.651 gives u >= 1.15
+[WARN] E3/lm_nd44_r0.48: doc 0 triggers k_b >= 2 in only 0.79 of periods (Poisson noise)
+[WARN] E3/lm_nd44_r0.5: hottest key u = 1.1036 is within the margin (1, 1.15); k_b will flip between 1 and 2. whale_share >= 0.625 gives u >= 1.15
+[WARN] E3/lm_nd44_r0.5: doc 0 triggers k_b >= 2 in only 0.92 of periods (Poisson noise)
+[WARN] E3/lm_nd68_r0.46: hottest key u = 1.0126 is within the margin (1, 1.15); k_b will flip between 1 and 2. whale_share >= 0.681 gives u >= 1.15
+[WARN] E3/lm_nd68_r0.46: doc 0 triggers k_b >= 2 in only 0.56 of periods (Poisson noise)
+[WARN] E3/lm_nd68_r0.47: hottest key u = 1.0346 is within the margin (1, 1.15); k_b will flip between 1 and 2. whale_share >= 0.667 gives u >= 1.15
+[WARN] E3/lm_nd68_r0.47: doc 0 triggers k_b >= 2 in only 0.68 of periods (Poisson noise)
+[WARN] E3/lm_nd68_r0.48: hottest key u = 1.0566 is within the margin (1, 1.15); k_b will flip between 1 and 2. whale_share >= 0.653 gives u >= 1.15
+[WARN] E3/lm_nd68_r0.48: doc 0 triggers k_b >= 2 in only 0.78 of periods (Poisson noise)
+[WARN] E3/lm_nd68_r0.5: hottest key u = 1.1006 is within the margin (1, 1.15); k_b will flip between 1 and 2. whale_share >= 0.627 gives u >= 1.15
+[WARN] E3/lm_nd68_r0.5: doc 0 triggers k_b >= 2 in only 0.92 of periods (Poisson noise)
+== E3/lm_nd44_r0.46  [absolute: rate 12.353 req/s, q_cap_eff 8.952]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000    7.412  1.0153  2     0.57
+      1    512  0.1234    1.525  0.0740  1     0.00
+      2   2048  0.0537    0.664  0.0415  1     0.00
+      3   8192  0.0330    0.408  0.0404  1     0.00
+      4  16384  0.0234    0.289  0.0396  1     0.00
+   num_req 4100, ~332 s = 11.1 periods
+   compare-p9 (theta 1.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 7.412 W 108.47->25.19 ms  lhs 18517.2 vs rhs 2864.1  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: WARN
+== E3/lm_nd44_r0.47  [absolute: rate 12.622 req/s, q_cap_eff 8.952]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000    7.573  1.0374  2     0.69
+      1    512  0.1234    1.558  0.0756  1     0.00
+      2   2048  0.0537    0.678  0.0424  1     0.00
+      3   8192  0.0330    0.417  0.0413  1     0.00
+      4  16384  0.0234    0.295  0.0404  1     0.00
+   num_req 4200, ~333 s = 11.1 periods
+   compare-p9 (theta 1.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 7.573 W 116.68->26.05 ms  lhs 20590.7 vs rhs 2864.1  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: WARN
+== E3/lm_nd44_r0.48  [absolute: rate 12.890 req/s, q_cap_eff 8.952]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000    7.734  1.0595  2     0.79
+      1    512  0.1234    1.591  0.0772  1     0.00
+      2   2048  0.0537    0.693  0.0433  1     0.00
+      3   8192  0.0330    0.426  0.0422  1     0.00
+      4  16384  0.0234    0.301  0.0413  1     0.00
+   num_req 4300, ~334 s = 11.1 periods
+   compare-p9 (theta 1.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 7.734 W 125.80->26.92 ms  lhs 22942.6 vs rhs 2864.1  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: WARN
+== E3/lm_nd44_r0.5  [absolute: rate 13.427 req/s, q_cap_eff 8.952]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000    8.056  1.1036  2     0.92
+      1    512  0.1234    1.657  0.0805  1     0.00
+      2   2048  0.0537    0.721  0.0451  1     0.00
+      3   8192  0.0330    0.443  0.0439  1     0.00
+      4  16384  0.0234    0.314  0.0430  1     0.00
+   num_req 4450, ~331 s = 11.0 periods
+   compare-p9 (theta 1.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 8.056 W 147.47->28.72 ms  lhs 28699.4 vs rhs 2864.1  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: WARN
+== E3/lm_nd68_r0.46  [absolute: rate 12.319 req/s, q_cap_eff 8.927]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000    7.392  1.0126  2     0.56
+      1    512  0.1163    1.433  0.0696  1     0.00
+      2   2048  0.0506    0.624  0.0390  1     0.00
+      3   8192  0.0311    0.384  0.0380  1     0.00
+      4  16384  0.0220    0.272  0.0372  1     0.00
+   num_req 4100, ~333 s = 11.1 periods
+   compare-p9 (theta 1.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 7.392 W 107.50->25.09 ms  lhs 18275.0 vs rhs 2864.1  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: WARN
+== E3/lm_nd68_r0.47  [absolute: rate 12.587 req/s, q_cap_eff 8.927]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000    7.552  1.0346  2     0.68
+      1    512  0.1163    1.464  0.0711  1     0.00
+      2   2048  0.0506    0.637  0.0398  1     0.00
+      3   8192  0.0311    0.392  0.0388  1     0.00
+      4  16384  0.0220    0.277  0.0380  1     0.00
+   num_req 4200, ~334 s = 11.1 periods
+   compare-p9 (theta 1.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 7.552 W 115.58->25.94 ms  lhs 20310.8 vs rhs 2864.1  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: WARN
+== E3/lm_nd68_r0.48  [absolute: rate 12.855 req/s, q_cap_eff 8.927]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000    7.713  1.0566  2     0.78
+      1    512  0.1163    1.496  0.0726  1     0.00
+      2   2048  0.0506    0.651  0.0407  1     0.00
+      3   8192  0.0311    0.400  0.0396  1     0.00
+      4  16384  0.0220    0.283  0.0388  1     0.00
+   num_req 4250, ~331 s = 11.0 periods
+   compare-p9 (theta 1.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 7.713 W 124.55->26.80 ms  lhs 22617.8 vs rhs 2864.1  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: WARN
+== E3/lm_nd68_r0.5  [absolute: rate 13.391 req/s, q_cap_eff 8.927]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000    8.034  1.1006  2     0.92
+      1    512  0.1163    1.558  0.0756  1     0.00
+      2   2048  0.0506    0.678  0.0424  1     0.00
+      3   8192  0.0311    0.417  0.0413  1     0.00
+      4  16384  0.0220    0.295  0.0404  1     0.00
+   num_req 4450, ~332 s = 11.1 periods
+   compare-p9 (theta 1.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 8.034 W 145.82->28.60 ms  lhs 28255.0 vs rhs 2864.1  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: WARN
+compare-p9 total: P9 differs from P7 on 0 decision(s) across 8 config(s)
+summary: 8 checked, 0 fail, 8 warn

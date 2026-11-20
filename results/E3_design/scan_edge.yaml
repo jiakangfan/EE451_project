@@ -1,0 +1,38 @@
+# E3 (H2): mixed prefix lengths, Zipf 1.2, whale 0.6, four load levels, plus the all-512 control.
+#
+# Main matrix (lenmix_*):
+#   prefix_len list: document d has length list[d mod 4]; the first element is the whale's length
+#   (document 0 = 16K on purpose: P9 can only differ from P7 on a long key that P7 wants to replicate).
+#   num_docs = 4 * round(1.5 * C / (4 * 7040))                                  PLACEHOLDER(E0)
+#              example C = 170000 -> 36
+#   rate     = x_total_qcap with q_cap_eff = 1 / sum_L(share_L / q_cap[L])  (traffic-weighted harmonic mean)
+#   num_req  = ceil50(max(1000, rate_rps * 330)) -> duration_s: 330
+#   Whale u = 0.6 * rate * 3 = 0.45 / 0.90 / 1.35 / 1.80 -> k_b = 1 / 1 / 2 / 2.  The two low levels
+#   cannot trigger replication (P7 = P8 = P9 there): expect_replication: false (PLAN D5).
+#
+# Control group (ctrl512_*): identical popularity, every prefix 512, only the two levels with
+#   k_b >= 2 and only P7 vs P9 (per-config `policies` override).  num_docs kept at 36 (same
+#   popularity), so the working set is only ~0.16 x single-GPU capacity.
+#
+# Optional (PLAN 5a / D1b, default not used): two whales of different length, e.g.
+#   whales: [{share: 0.4, prefix_len: 512}, {share: 0.4, prefix_len: 16384}]  at rate 1.0
+experiment: E3
+model: Qwen/Qwen3-8B
+n_workers: 3
+slo_ms: 2000
+warmup_frac: 0.10
+q_len: 256
+control_period_s: 30
+cost_model: configs/cost_model_indus_v1.yaml   # indus refit (B0); v0 = L40S, see PROGRESS
+calibration_from: configs/E0.yaml
+configs:
+  - {name: lm_nd44_r0.46, num_docs: 44, prefix_len: [16384, 512, 2048, 8192], zipf_s: 1.2, whale_share: 0.6, rate: 0.46, rate_unit: x_total_qcap, duration_s: 330, expect_replication: true}
+  - {name: lm_nd44_r0.47, num_docs: 44, prefix_len: [16384, 512, 2048, 8192], zipf_s: 1.2, whale_share: 0.6, rate: 0.47, rate_unit: x_total_qcap, duration_s: 330, expect_replication: true}
+  - {name: lm_nd44_r0.48, num_docs: 44, prefix_len: [16384, 512, 2048, 8192], zipf_s: 1.2, whale_share: 0.6, rate: 0.48, rate_unit: x_total_qcap, duration_s: 330, expect_replication: true}
+  - {name: lm_nd44_r0.5, num_docs: 44, prefix_len: [16384, 512, 2048, 8192], zipf_s: 1.2, whale_share: 0.6, rate: 0.5, rate_unit: x_total_qcap, duration_s: 330, expect_replication: true}
+  - {name: lm_nd68_r0.46, num_docs: 68, prefix_len: [16384, 512, 2048, 8192], zipf_s: 1.2, whale_share: 0.6, rate: 0.46, rate_unit: x_total_qcap, duration_s: 330, expect_replication: true}
+  - {name: lm_nd68_r0.47, num_docs: 68, prefix_len: [16384, 512, 2048, 8192], zipf_s: 1.2, whale_share: 0.6, rate: 0.47, rate_unit: x_total_qcap, duration_s: 330, expect_replication: true}
+  - {name: lm_nd68_r0.48, num_docs: 68, prefix_len: [16384, 512, 2048, 8192], zipf_s: 1.2, whale_share: 0.6, rate: 0.48, rate_unit: x_total_qcap, duration_s: 330, expect_replication: true}
+  - {name: lm_nd68_r0.5, num_docs: 68, prefix_len: [16384, 512, 2048, 8192], zipf_s: 1.2, whale_share: 0.6, rate: 0.5, rate_unit: x_total_qcap, duration_s: 330, expect_replication: true}
+policies: [cacheroute, ours_replicate]
+seeds: [0]
