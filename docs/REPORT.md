@@ -268,7 +268,7 @@
 
 （绝对速率来自 `results/E3_design/scan_two_whales__theta100.txt` 的 `tw_0.4_0.35` 行，和实际运行记录 `results/E3/*/*.meta.json` 的 `rate_rps`（25.56 / 34.08）一致。）`lenmix_*` 两个配置已停掉（没有跑 P6），owner 决定不放进图 2。
 
-**跑了哪些**：图 2 和主表只用 seed 0，所有策略同一份请求序列：P6、P3、P4、P5、P7 都已跑完（数据 commit `5aa71a4`、`ede179e`）。owner 决定不再补跑其他 seed。P8（不复制）是 E2 的对照组，owner 决定不放进 E3 的图和主表（它在 E3 也跑了，两次都过载，见下文）。
+**跑了哪些**：图 2 和主表只用 seed 0，所有策略同一份请求序列：P6、P3、P4、P5、P7 都已跑完（数据 commit `5aa71a4`、`ede179e`）。owner 决定不再补跑其他 seed。P8（不复制）是 E2 的对照组，owner 决定不放进 E3 的图和主表（它在 E3 也跑了，两次都过载，见下文）。P1 rr、P2 ll 没有在 E3 跑：它们在 E1 从 0.5 档起就已过载（第 3 节），E3 的 0.75、1.0 档只会更重，owner 决定不跑。
 
 ![图 2](../results/figures/report_ours_vs_baselines.png)
 
