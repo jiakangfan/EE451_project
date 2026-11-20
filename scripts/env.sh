@@ -36,6 +36,15 @@ if [[ -n "${CUDA_HOME:-}" && -d "$CUDA_HOME/bin" ]]; then
     case ":$PATH:" in *":$CUDA_HOME/bin:"*) ;; *) PATH="$CUDA_HOME/bin:$PATH" ;; esac
 fi
 
+# Triton / inductor compile C stubs and need Python.h.  indus has no python3-dev; the owner keeps
+# extracted headers in ~/python310_headers (his serve.sh sets CPATH the same way).  Read-only use.
+_pyh="${PYTHON_HEADERS:-$HOME/python310_headers/usr/include}"
+if [[ ! -f /usr/include/python3.10/Python.h && -f "$_pyh/python3.10/Python.h" ]]; then
+    export CPATH="$_pyh/python3.10:$_pyh${CPATH:+:$CPATH}"
+    export C_INCLUDE_PATH="$_pyh/python3.10:$_pyh${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
+fi
+unset _pyh
+
 # Two groups (owner decision 2026-11-19).  With n_workers < 3 a run uses the first n GPUs/ports of its
 # group, or the GPUs given by --gpus (must belong to the group).  GPU i of a group always pairs with
 # port i of that group.  There are no per-port overrides on purpose.
