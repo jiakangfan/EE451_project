@@ -1,0 +1,1026 @@
+{
+ "loadgen": {
+  "format": "loadgen-1",
+  "config_file": "configs/E3.yaml",
+  "config_name": "tw512x16k_drift90_r1.0",
+  "seed": 0,
+  "mode": "synthetic",
+  "url": "http://127.0.0.1:8010/v1/completions",
+  "resolved": {
+   "num_docs": 44,
+   "lens": [
+    16384,
+    512,
+    2048,
+    8192
+   ],
+   "zipf_s": 1.2,
+   "whale_share": 0.75,
+   "whales": [
+    {
+     "share": 0.4,
+     "prefix_len": 512,
+     "doc": 0
+    },
+    {
+     "share": 0.35,
+     "prefix_len": 16384,
+     "doc": 1
+    }
+   ],
+   "rate": 1.0,
+   "rate_unit": "x_total_qcap",
+   "n_workers": 3,
+   "q_cap_eff": 11.361387330502803,
+   "q_cap_by_len": {
+    "512": 20.6,
+    "2048": 16.0,
+    "8192": 10.1,
+    "16384": 7.3
+   },
+   "rate_rps": 34.08416199150841,
+   "num_req": 11250,
+   "duration_s": 330.0,
+   "q_len": 256,
+   "model": "Qwen/Qwen3-8B",
+   "len_share": {
+    "512": 0.43619291918279546,
+    "2048": 0.10839637640491943,
+    "8192": 0.061006180052058996,
+    "16384": 0.394404524360226
+   },
+   "working_set_tokens": 309760,
+   "working_set_x_single": 1.551406362689318,
+   "kv_capacity_tokens": 199664,
+   "drift": {
+    "period_s": 90.0,
+    "mode": "hot",
+    "same_len": true,
+    "rotating_ranks": [
+     0,
+     1
+    ]
+   },
+   "expect_replication": true,
+   "expected_duration_s": 330.06532485096096
+  },
+  "workload_sha256": "adf46a6344056f4261e12c85a6401295e737f9ba7cd84af466199071b5a88abf",
+  "key_stream_attempt": 0,
+  "selfcheck": {
+   "top_key": "rank0",
+   "top_share_cfg": 0.4,
+   "top_share_real": 0.3944,
+   "top_share_diff_pp": -0.5600000000000049,
+   "checked": [
+    {
+     "rank": 0,
+     "cfg": 0.4,
+     "real": 0.3944,
+     "diff_pp": -0.5600000000000049
+    },
+    {
+     "rank": 1,
+     "cfg": 0.35,
+     "real": 0.3496,
+     "diff_pp": -0.039999999999995595
+    }
+   ],
+   "pass": true,
+   "len_dist": {
+    "512": {
+     "n_docs": 11,
+     "req_share_cfg": 0.43619291918279546,
+     "req_share_real": 0.4318222222222222,
+     "token_share_real": 0.04326811744797079
+    },
+    "2048": {
+     "n_docs": 11,
+     "req_share_cfg": 0.10839637640491943,
+     "req_share_real": 0.11226666666666667,
+     "token_share_real": 0.033746994032598045
+    },
+    "8192": {
+     "n_docs": 11,
+     "req_share_cfg": 0.061006180052058996,
+     "req_share_real": 0.062488888888888885,
+     "token_share_real": 0.06887450642757474
+    },
+    "16384": {
+     "n_docs": 11,
+     "req_share_cfg": 0.394404524360226,
+     "req_share_real": 0.39342222222222223,
+     "token_share_real": 0.8541103820918564
+    }
+   },
+   "realised_rate_rps": 33.69034020386955,
+   "rate_rel_dev": -0.011554392557369342,
+   "drift_hot_by_epoch": [
+    [
+     0,
+     1
+    ],
+    [
+     33,
+     4
+    ],
+    [
+     25,
+     12
+    ],
+    [
+     17,
+     28
+    ]
+   ]
+  },
+  "send": {
+   "t_start_unix": 1795202023.5513556,
+   "t_end_unix": 1795202357.6496158,
+   "n_rows": 11250,
+   "n_dispatched": 11250,
+   "n_failed": 0,
+   "failed_frac": 0.0,
+   "fail_reasons": {
+    "timeout": 0,
+    "http_4xx": 0,
+    "http_5xx": 0,
+    "transport": 0,
+    "bad_chunk": 0,
+    "stream_error": 0,
+    "no_first_token": 0,
+    "no_usage": 0,
+    "shed": 0,
+    "aborted": 0
+   },
+   "lag_ms": {
+    "p50": 0.7236412493512034,
+    "p99": 2.1988706605043262,
+    "max": 48.575263819657266
+   },
+   "late_frac": 0.0,
+   "max_in_flight_seen": 279,
+   "n_token_mismatch": 0,
+   "n_missing_details": 0,
+   "cached_all_zero": false,
+   "aborted": null
+  },
+  "valid_loadgen": true,
+  "calibration_source": "/home/jiakang/ee451/router/configs/E0.yaml",
+  "numpy_version": "2.2.6",
+  "python_version": "3.10.12"
+ },
+ "format": "run-1",
+ "experiment": "E3",
+ "config_name": "tw512x16k_drift90_r1.0",
+ "policy": "ours_full",
+ "label": "ours_full",
+ "seed": 0,
+ "attempt": 1,
+ "backend": "vllm",
+ "git_commit": "00ff837eda4ba92c40dcf2277f2f5e1c986badc0",
+ "git_dirty_files": [
+  "?? results/E3/",
+  "?? results/stage0/day1/",
+  "?? results/stage0/day1b/",
+  "?? results/stage0/day1c/"
+ ],
+ "result_code_hash": "3b84064372d59dd82d040beb81f20a27e6ed86d8ec3624988924b7e6ca713876",
+ "config_file": "configs/E3.yaml",
+ "config_sha256": "71c9523bb0957bd314db595c04b85b203773c55eb3f9597336f2f1cbb68f2b20",
+ "config_copy": {
+  "experiment": "E3",
+  "model": "Qwen/Qwen3-8B",
+  "n_workers": 3,
+  "slo_ms": 2000,
+  "warmup_frac": 0.1,
+  "q_len": 256,
+  "control_period_s": 30,
+  "cost_model": "configs/cost_model_indus_q1.yaml",
+  "calibration_from": "configs/E0.yaml",
+  "config": {
+   "name": "tw512x16k_drift90_r1.0",
+   "num_docs": 44,
+   "prefix_len": [
+    16384,
+    512,
+    2048,
+    8192
+   ],
+   "zipf_s": 1.2,
+   "whales": [
+    {
+     "share": 0.4,
+     "prefix_len": 512
+    },
+    {
+     "share": 0.35,
+     "prefix_len": 16384
+    }
+   ],
+   "drift_period_s": 90,
+   "rate": 1.0,
+   "rate_unit": "x_total_qcap",
+   "duration_s": 330,
+   "working_set_target": 1.5,
+   "expect_replication": true,
+   "policies": [
+    "cache",
+    "ours",
+    "cacheroute",
+    "cacheroute_affinity",
+    "ours_replicate",
+    "ours_full"
+   ]
+  },
+  "calibration_resolved": {
+   "source": "configs/E0.yaml",
+   "kv_capacity_tokens": 199664,
+   "q_cap": {
+    "512": 20.6,
+    "2048": 16.0,
+    "8192": 10.1,
+    "16384": 7.3
+   }
+  }
+ },
+ "rate_rps": 34.08416199150841,
+ "q_cap_eff": 11.361387330502803,
+ "workload_sha256": "adf46a6344056f4261e12c85a6401295e737f9ba7cd84af466199071b5a88abf",
+ "num_req": 11250,
+ "expected_duration_s": 333.92360931718537,
+ "group": "B",
+ "n_workers": 3,
+ "gpus": [
+  3,
+  4,
+  5
+ ],
+ "ports": [
+  8011,
+  8012,
+  8013
+ ],
+ "router_port": 8010,
+ "model": "Qwen/Qwen3-8B",
+ "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+ "vllm_cmd_example": "env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=3 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8011 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details",
+ "vllm_flags_sha256": "5345ded1e99bc3d57defd1c29346c979138de9d2145116d2b0fcbec0fd7cbad0",
+ "vllm_version": "0.31.0",
+ "env_versions_sha256": "9d481903634772071a540c10472dc42371f7a91bb1e86297d1d31b7e0c568f5d",
+ "kv_capacity": {
+  "workers": [
+   {
+    "source": "metrics",
+    "cache_config_info": {
+     "_block_size_resolved": "True",
+     "block_size": "16",
+     "cache_dtype": "auto",
+     "effective_attention_block_size": "16",
+     "enable_mamba_shared_prefix_checkpoint": "False",
+     "enable_prefix_caching": "True",
+     "engine": "0",
+     "gpu_memory_utilization": "0.92",
+     "is_attention_free": "False",
+     "kv_cache_dtype_skip_layers": "[]",
+     "kv_cache_layout": "None",
+     "kv_cache_max_concurrency": "4.874609375",
+     "kv_cache_memory_bytes": "None",
+     "kv_cache_size_tokens": "199664",
+     "kv_offloading_backend": "native",
+     "kv_offloading_size": "None",
+     "kv_sharing_fast_prefill": "False",
+     "mamba_block_size": "None",
+     "mamba_cache_dtype": "auto",
+     "mamba_cache_mode": "none",
+     "mamba_page_size_padded": "None",
+     "mamba_ssm_cache_dtype": "auto",
+     "num_cpu_blocks": "None",
+     "num_gpu_blocks": "12479",
+     "num_gpu_blocks_override": "None",
+     "prefix_cache_retention_interval": "0",
+     "prefix_caching_hash_algo": "sha256",
+     "prefix_match_unit": "None",
+     "replayssm_buffer_len": "16",
+     "skip_page_size_padded": "None",
+     "sliding_window": "None",
+     "swa_bounded_replay": "True",
+     "use_kda_recoverssm": "False",
+     "use_replayssm": "False",
+     "user_specified_block_size": "False",
+     "user_specified_mamba_block_size": "False"
+    },
+    "kv_capacity_tokens": 199664,
+    "kv_from_log": 199664,
+    "kv_from_metrics": 199664,
+    "max_num_batched_tokens": null,
+    "snapshot": "b968826d9c46dd6066d109eabc6255188de91218",
+    "gpu_memory_utilization": 0.92,
+    "enable_prefix_caching": true,
+    "block_size": 16,
+    "gpu": "3",
+    "port": "8011",
+    "log": "/home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r1.0/ours_full_seed0/20261120T191256Z/worker_8011.log"
+   },
+   {
+    "source": "metrics",
+    "cache_config_info": {
+     "_block_size_resolved": "True",
+     "block_size": "16",
+     "cache_dtype": "auto",
+     "effective_attention_block_size": "16",
+     "enable_mamba_shared_prefix_checkpoint": "False",
+     "enable_prefix_caching": "True",
+     "engine": "0",
+     "gpu_memory_utilization": "0.92",
+     "is_attention_free": "False",
+     "kv_cache_dtype_skip_layers": "[]",
+     "kv_cache_layout": "None",
+     "kv_cache_max_concurrency": "4.874609375",
+     "kv_cache_memory_bytes": "None",
+     "kv_cache_size_tokens": "199664",
+     "kv_offloading_backend": "native",
+     "kv_offloading_size": "None",
+     "kv_sharing_fast_prefill": "False",
+     "mamba_block_size": "None",
+     "mamba_cache_dtype": "auto",
+     "mamba_cache_mode": "none",
+     "mamba_page_size_padded": "None",
+     "mamba_ssm_cache_dtype": "auto",
+     "num_cpu_blocks": "None",
+     "num_gpu_blocks": "12479",
+     "num_gpu_blocks_override": "None",
+     "prefix_cache_retention_interval": "0",
+     "prefix_caching_hash_algo": "sha256",
+     "prefix_match_unit": "None",
+     "replayssm_buffer_len": "16",
+     "skip_page_size_padded": "None",
+     "sliding_window": "None",
+     "swa_bounded_replay": "True",
+     "use_kda_recoverssm": "False",
+     "use_replayssm": "False",
+     "user_specified_block_size": "False",
+     "user_specified_mamba_block_size": "False"
+    },
+    "kv_capacity_tokens": 199664,
+    "kv_from_log": 199664,
+    "kv_from_metrics": 199664,
+    "max_num_batched_tokens": null,
+    "snapshot": "b968826d9c46dd6066d109eabc6255188de91218",
+    "gpu_memory_utilization": 0.92,
+    "enable_prefix_caching": true,
+    "block_size": 16,
+    "gpu": "4",
+    "port": "8012",
+    "log": "/home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r1.0/ours_full_seed0/20261120T191256Z/worker_8012.log"
+   },
+   {
+    "source": "metrics",
+    "cache_config_info": {
+     "_block_size_resolved": "True",
+     "block_size": "16",
+     "cache_dtype": "auto",
+     "effective_attention_block_size": "16",
+     "enable_mamba_shared_prefix_checkpoint": "False",
+     "enable_prefix_caching": "True",
+     "engine": "0",
+     "gpu_memory_utilization": "0.92",
+     "is_attention_free": "False",
+     "kv_cache_dtype_skip_layers": "[]",
+     "kv_cache_layout": "None",
+     "kv_cache_max_concurrency": "4.874609375",
+     "kv_cache_memory_bytes": "None",
+     "kv_cache_size_tokens": "199664",
+     "kv_offloading_backend": "native",
+     "kv_offloading_size": "None",
+     "kv_sharing_fast_prefill": "False",
+     "mamba_block_size": "None",
+     "mamba_cache_dtype": "auto",
+     "mamba_cache_mode": "none",
+     "mamba_page_size_padded": "None",
+     "mamba_ssm_cache_dtype": "auto",
+     "num_cpu_blocks": "None",
+     "num_gpu_blocks": "12479",
+     "num_gpu_blocks_override": "None",
+     "prefix_cache_retention_interval": "0",
+     "prefix_caching_hash_algo": "sha256",
+     "prefix_match_unit": "None",
+     "replayssm_buffer_len": "16",
+     "skip_page_size_padded": "None",
+     "sliding_window": "None",
+     "swa_bounded_replay": "True",
+     "use_kda_recoverssm": "False",
+     "use_replayssm": "False",
+     "user_specified_block_size": "False",
+     "user_specified_mamba_block_size": "False"
+    },
+    "kv_capacity_tokens": 199664,
+    "kv_from_log": 199664,
+    "kv_from_metrics": 199664,
+    "max_num_batched_tokens": null,
+    "snapshot": "b968826d9c46dd6066d109eabc6255188de91218",
+    "gpu_memory_utilization": 0.92,
+    "enable_prefix_caching": true,
+    "block_size": 16,
+    "gpu": "5",
+    "port": "8013",
+    "log": "/home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r1.0/ours_full_seed0/20261120T191256Z/worker_8013.log"
+   }
+  ],
+  "kv_capacity_tokens_min": 199664,
+  "kv_spread_frac": 0.0,
+  "max_num_batched_tokens": [],
+  "problems": [],
+  "warnings": []
+ },
+ "kv_cache_tokens": [
+  199664,
+  199664,
+  199664
+ ],
+ "cost_model": {
+  "path": "configs/cost_model_indus_q1.yaml",
+  "sha256": "2c26f54712d5e76f783e07e92427de2082b3e0ead6b120c7b7b0e38535fb894f",
+  "router_reported": {
+   "name": "indus_q1",
+   "form": "piecewise_max_q1",
+   "path": "configs/cost_model_indus_q1.yaml",
+   "coef": {
+    "floor_base": 30.2387,
+    "floor_per_tok": 0.0038379,
+    "compute_base": -7.1336,
+    "per_new_tok": 0.1359577,
+    "attn": 4.7956e-06,
+    "q_per_new_tok": 0.06636,
+    "q_per_req": 15.83506
+   },
+   "sha256": "2c26f54712d5e76f783e07e92427de2082b3e0ead6b120c7b7b0e38535fb894f"
+  }
+ },
+ "policy_params": {
+  "kv_capacity_tokens": 199664,
+  "tie_seed": 0,
+  "seed": 0,
+  "q_cap_by_len": {
+   "512": 20.6,
+   "2048": 16.0,
+   "8192": 10.1,
+   "16384": 7.3
+  },
+  "theta": 100
+ },
+ "q_cap_env": "11.361387330502803",
+ "control_period_s": 30.0,
+ "timing": {
+  "t_start": 1795201979.0,
+  "t_workers_up": 1795202019.0,
+  "t_router_up": 1795202022.0,
+  "t_load_start": 1795202022.0,
+  "t_load_end": 1795202357.0,
+  "t_stopped": 1795202363.0,
+  "t_over_s": 49.0,
+  "worker_startup_s": [
+   39,
+   39,
+   39
+  ]
+ },
+ "snapshots": {
+  "pre": {
+   "ts": 1795201978.0204306,
+   "target_gpus": [
+    3,
+    4,
+    5
+   ],
+   "gpus": [
+    {
+     "index": 0,
+     "uuid": "GPU-b94491f5-6d81-8791-413f-0ed5fcee672b",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 1,
+     "uuid": "GPU-192cebb2-766c-c4e2-1f86-178551d7d521",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 2,
+     "uuid": "GPU-57792efa-386a-b51f-bf46-896ae9370a77",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 3,
+     "uuid": "GPU-32078425-167f-22d9-f0db-f6745b8baa5d",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 4,
+     "uuid": "GPU-206952b5-626c-6ba5-9342-01456132a1be",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 5,
+     "uuid": "GPU-30095431-1505-3b74-2bc4-55ba99b33627",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 6,
+     "uuid": "GPU-129b7388-ebbb-73c0-91dc-8a58456aa828",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 7,
+     "uuid": "GPU-a2a1e5d9-315f-d79b-7dad-8fab5f80ca46",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    }
+   ],
+   "compute_apps": [],
+   "uptime": "11:12:59 up 8 days, 12:56,  3 users,  load average: 7.44, 3.89, 3.01",
+   "loadavg": [
+    7.44,
+    3.89,
+    3.01
+   ],
+   "disk_free_gb": 809.5,
+   "nvidia_smi_text": "Fri Nov 20 11:12:58 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:01:00.0 Off |                  Off |\n| 31%   37C    P8             26W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:23:00.0 Off |                  Off |\n| 30%   37C    P8             26W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   2  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:41:00.0 Off |                  Off |\n| 36%   52C    P8             36W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   3  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:61:00.0 Off |                  Off |\n| 31%   36C    P5             39W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   4  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:81:00.0 Off |                  Off |\n| 31%   37C    P5             51W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   5  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:A1:00.0 Off |                  Off |\n| 40%   55C    P5             56W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   6  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:C1:00.0 Off |                  Off |\n| 31%   35C    P5             60W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   7  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:E1:00.0 Off |                  Off |\n| 30%   35C    P5             50W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n"
+  },
+  "post": {
+   "ts": 1795202361.9262466,
+   "target_gpus": [
+    3,
+    4,
+    5
+   ],
+   "gpus": [
+    {
+     "index": 0,
+     "uuid": "GPU-b94491f5-6d81-8791-413f-0ed5fcee672b",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 45334,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 1,
+     "uuid": "GPU-192cebb2-766c-c4e2-1f86-178551d7d521",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 45306,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 2,
+     "uuid": "GPU-57792efa-386a-b51f-bf46-896ae9370a77",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 45306,
+     "mem_total_mib": 49140,
+     "util_pct": 100
+    },
+    {
+     "index": 3,
+     "uuid": "GPU-32078425-167f-22d9-f0db-f6745b8baa5d",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 4,
+     "uuid": "GPU-206952b5-626c-6ba5-9342-01456132a1be",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 5,
+     "uuid": "GPU-30095431-1505-3b74-2bc4-55ba99b33627",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 6,
+     "uuid": "GPU-129b7388-ebbb-73c0-91dc-8a58456aa828",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    },
+    {
+     "index": 7,
+     "uuid": "GPU-a2a1e5d9-315f-d79b-7dad-8fab5f80ca46",
+     "name": "NVIDIA RTX 6000 Ada Generation",
+     "mem_used_mib": 2,
+     "mem_total_mib": 49140,
+     "util_pct": 0
+    }
+   ],
+   "compute_apps": [
+    {
+     "gpu_uuid": "GPU-b94491f5-6d81-8791-413f-0ed5fcee672b",
+     "pid": 1101115,
+     "used_mib": 45324,
+     "name": "VLLM::EngineCore"
+    },
+    {
+     "gpu_uuid": "GPU-192cebb2-766c-c4e2-1f86-178551d7d521",
+     "pid": 1101045,
+     "used_mib": 45296,
+     "name": "VLLM::EngineCore"
+    },
+    {
+     "gpu_uuid": "GPU-57792efa-386a-b51f-bf46-896ae9370a77",
+     "pid": 1101038,
+     "used_mib": 45296,
+     "name": "VLLM::EngineCore"
+    }
+   ],
+   "uptime": "11:19:23 up 8 days, 13:02,  4 users,  load average: 2.49, 3.80, 3.47",
+   "loadavg": [
+    2.49,
+    3.8,
+    3.47
+   ],
+   "disk_free_gb": 809.5,
+   "nvidia_smi_text": "Fri Nov 20 11:19:22 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:01:00.0 Off |                  Off |\n| 30%   40C    P8             25W /  300W |   45334MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:23:00.0 Off |                  Off |\n| 30%   46C    P8             49W /  300W |   45306MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   2  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:41:00.0 Off |                  Off |\n| 42%   70C    P2            299W /  300W |   45306MiB /  49140MiB |    100%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   3  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:61:00.0 Off |                  Off |\n| 33%   54C    P0             84W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   4  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:81:00.0 Off |                  Off |\n| 31%   54C    P0             87W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   5  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:A1:00.0 Off |                  Off |\n| 30%   49C    P0             82W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   6  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:C1:00.0 Off |                  Off |\n| 30%   35C    P8             30W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   7  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:E1:00.0 Off |                  Off |\n| 30%   35C    P8             29W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A         1101115      C   VLLM::EngineCore                      45324MiB |\n|    1   N/A  N/A         1101045      C   VLLM::EngineCore                      45296MiB |\n|    2   N/A  N/A         1101038      C   VLLM::EngineCore                      45296MiB |\n+-----------------------------------------------------------------------------------------+\n"
+  }
+ },
+ "foreign_gpu_during_load": [],
+ "router_info_start": {
+  "workers": [
+   "http://127.0.0.1:8011",
+   "http://127.0.0.1:8012",
+   "http://127.0.0.1:8013"
+  ],
+  "policy": "ours_full",
+  "policy_params": {
+   "seed": 0,
+   "k_max": null,
+   "q_cap_by_len": {
+    "16384": 7.3,
+    "2048": 16.0,
+    "512": 20.6,
+    "8192": 10.1
+   },
+   "admit_budget": 1.0,
+   "admit_min_count": 1,
+   "admit_max_keys": null,
+   "rate_window_periods": 1,
+   "min_period_frac": 0.5,
+   "sticky": true,
+   "lpt_weight": "lambda_s",
+   "idle_metric": "in_flight",
+   "bootstrap": "p2c",
+   "theta": 100,
+   "cost_term": "cold",
+   "cold_cost_mode": "prefix",
+   "junk": true,
+   "rho_max": 0.95,
+   "kv_capacity_tokens": 199664
+  },
+  "router_params": {
+   "cache_model": "lru",
+   "kv_capacity_tokens": 199664,
+   "kv_block_tokens": 16,
+   "tie_break": "random",
+   "tie_seed": 0,
+   "pending_snap_zero": true
+  },
+  "params_raw": {
+   "kv_capacity_tokens": 199664,
+   "q_cap_by_len": {
+    "16384": 7.3,
+    "2048": 16.0,
+    "512": 20.6,
+    "8192": 10.1
+   },
+   "seed": 0,
+   "theta": 100,
+   "tie_seed": 0
+  },
+  "cost_model": {
+   "name": "indus_q1",
+   "form": "piecewise_max_q1",
+   "path": "configs/cost_model_indus_q1.yaml",
+   "coef": {
+    "floor_base": 30.2387,
+    "floor_per_tok": 0.0038379,
+    "compute_base": -7.1336,
+    "per_new_tok": 0.1359577,
+    "attn": 4.7956e-06,
+    "q_per_new_tok": 0.06636,
+    "q_per_req": 15.83506
+   },
+   "sha256": "2c26f54712d5e76f783e07e92427de2082b3e0ead6b120c7b7b0e38535fb894f"
+  },
+  "cache_model": {
+   "name": "lru",
+   "kv_capacity_tokens": 199664,
+   "kv_block_tokens": 16
+  },
+  "control_period_s": 30.0,
+  "q_cap": 11.361387330502803,
+  "router_log": "/home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r1.0/ours_full_seed0/20261120T191256Z/router.jsonl",
+  "log_done": true,
+  "has_ticker": true,
+  "ticker_started": false,
+  "first_arrival_ts": null,
+  "counters": {
+   "missing_req_id": 0,
+   "missing_doc_key": 0,
+   "missing_prefix_len": 0,
+   "bad_prefix_len": 0,
+   "prefix_len_clipped": 0,
+   "requests": 0,
+   "decisions": 0,
+   "bad_request": 0,
+   "policy_errors": 0,
+   "upstream_errors": 0,
+   "tick_errors": 0,
+   "control_rows": 0
+  },
+  "status_counts": {},
+  "parse_us": {
+   "mean": null,
+   "max": 0.0,
+   "n": 0
+  },
+  "decision_us": {
+   "mean": null,
+   "max": 0.0,
+   "n": 0
+  },
+  "log_us": {
+   "mean": null,
+   "max": 0.0,
+   "n": 0
+  },
+  "registered_policies": [
+   "cache",
+   "cacheroute",
+   "cacheroute_affinity",
+   "dynamo",
+   "hash",
+   "ll",
+   "lt",
+   "ours",
+   "ours_full",
+   "ours_replicate",
+   "p2c",
+   "rr",
+   "sglang",
+   "sglang_tuned"
+  ],
+  "policy_import_errors": {},
+  "state": {
+   "in_flight": [
+    0,
+    0,
+    0
+   ],
+   "pending_ms": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pending_tok": [
+    0,
+    0,
+    0
+   ],
+   "pending_cnt": [
+    0,
+    0,
+    0
+   ],
+   "cache_size": [
+    0,
+    0,
+    0
+   ],
+   "cache_evicted": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "router_info_end": {
+  "workers": [
+   "http://127.0.0.1:8011",
+   "http://127.0.0.1:8012",
+   "http://127.0.0.1:8013"
+  ],
+  "policy": "ours_full",
+  "policy_params": {
+   "seed": 0,
+   "k_max": null,
+   "q_cap_by_len": {
+    "16384": 7.3,
+    "2048": 16.0,
+    "512": 20.6,
+    "8192": 10.1
+   },
+   "admit_budget": 1.0,
+   "admit_min_count": 1,
+   "admit_max_keys": null,
+   "rate_window_periods": 1,
+   "min_period_frac": 0.5,
+   "sticky": true,
+   "lpt_weight": "lambda_s",
+   "idle_metric": "in_flight",
+   "bootstrap": "p2c",
+   "theta": 100,
+   "cost_term": "cold",
+   "cold_cost_mode": "prefix",
+   "junk": true,
+   "rho_max": 0.95,
+   "kv_capacity_tokens": 199664
+  },
+  "router_params": {
+   "cache_model": "lru",
+   "kv_capacity_tokens": 199664,
+   "kv_block_tokens": 16,
+   "tie_break": "random",
+   "tie_seed": 0,
+   "pending_snap_zero": true
+  },
+  "params_raw": {
+   "kv_capacity_tokens": 199664,
+   "q_cap_by_len": {
+    "16384": 7.3,
+    "2048": 16.0,
+    "512": 20.6,
+    "8192": 10.1
+   },
+   "seed": 0,
+   "theta": 100,
+   "tie_seed": 0
+  },
+  "cost_model": {
+   "name": "indus_q1",
+   "form": "piecewise_max_q1",
+   "path": "configs/cost_model_indus_q1.yaml",
+   "coef": {
+    "floor_base": 30.2387,
+    "floor_per_tok": 0.0038379,
+    "compute_base": -7.1336,
+    "per_new_tok": 0.1359577,
+    "attn": 4.7956e-06,
+    "q_per_new_tok": 0.06636,
+    "q_per_req": 15.83506
+   },
+   "sha256": "2c26f54712d5e76f783e07e92427de2082b3e0ead6b120c7b7b0e38535fb894f"
+  },
+  "cache_model": {
+   "name": "lru",
+   "kv_capacity_tokens": 199664,
+   "kv_block_tokens": 16
+  },
+  "control_period_s": 30.0,
+  "q_cap": 11.361387330502803,
+  "router_log": "/home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r1.0/ours_full_seed0/20261120T191256Z/router.jsonl",
+  "log_done": true,
+  "has_ticker": true,
+  "ticker_started": true,
+  "first_arrival_ts": 1795202023.6292417,
+  "counters": {
+   "missing_req_id": 0,
+   "missing_doc_key": 0,
+   "missing_prefix_len": 0,
+   "bad_prefix_len": 0,
+   "prefix_len_clipped": 0,
+   "requests": 11250,
+   "decisions": 11250,
+   "bad_request": 0,
+   "policy_errors": 0,
+   "upstream_errors": 0,
+   "tick_errors": 0,
+   "control_rows": 11
+  },
+  "status_counts": {
+   "200": 11250
+  },
+  "parse_us": {
+   "mean": 61.06,
+   "max": 692.07,
+   "n": 11250
+  },
+  "decision_us": {
+   "mean": 75.23,
+   "max": 2984.1,
+   "n": 11250
+  },
+  "log_us": {
+   "mean": 33.51,
+   "max": 5485.18,
+   "n": 22511
+  },
+  "registered_policies": [
+   "cache",
+   "cacheroute",
+   "cacheroute_affinity",
+   "dynamo",
+   "hash",
+   "ll",
+   "lt",
+   "ours",
+   "ours_full",
+   "ours_replicate",
+   "p2c",
+   "rr",
+   "sglang",
+   "sglang_tuned"
+  ],
+  "policy_import_errors": {},
+  "state": {
+   "in_flight": [
+    0,
+    0,
+    0
+   ],
+   "pending_ms": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "pending_tok": [
+    0,
+    0,
+    0
+   ],
+   "pending_cnt": [
+    0,
+    0,
+    0
+   ],
+   "cache_size": [
+    199664,
+    199664,
+    199664
+   ],
+   "cache_evicted": [
+    1067280,
+    939040,
+    1284624
+   ]
+  }
+ },
+ "worker_metrics_end": {
+  "8011": {
+   "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218\"}": 45417232.0,
+   "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218\"}": 44150272.0
+  },
+  "8012": {
+   "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218\"}": 23505168.0,
+   "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218\"}": 22366432.0
+  },
+  "8013": {
+   "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218\"}": 17306128.0,
+   "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218\"}": 15821824.0
+  }
+ },
+ "counts": {
+  "csv_rows": 11250,
+  "decision_lines": 11250,
+  "control_lines": 11
+ },
+ "loadgen_exit": 0,
+ "check_run": {
+  "rc": "1",
+  "advisory": true
+ },
+ "warmup_requests": "8011:200/0.029844 8011:200/0.025074 8012:200/0.027912 8012:200/0.023912 8013:200/0.030387 8013:200/0.025758",
+ "run_dir": "logs/runs/E3/tw512x16k_drift90_r1.0/ours_full_seed0/20261120T191256Z",
+ "valid": true,
+ "invalid_reasons": [],
+ "disturbed": false,
+ "disturbed_reasons": [],
+ "finalized_at": 1795202363.3114579
+}

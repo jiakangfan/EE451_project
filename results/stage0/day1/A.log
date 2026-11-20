@@ -1,0 +1,106 @@
+=== matrix start: group A, backend vllm, GPUs: first n_workers of 0 1 2 (ports from the group table) ===
+matrix plan: group A  backend vllm  configs configs/E3.yaml
+   1  seed=0  E3/tw512x16k_drift90_r0.75  cache                pending  -> RUN
+   2  seed=0  E3/tw512x16k_drift90_r0.75  ours                 pending  -> RUN
+   3  seed=0  E3/tw512x16k_drift90_r0.75  cacheroute           pending  -> RUN
+   4  seed=0  E3/tw512x16k_drift90_r0.75  ours_replicate       pending  -> RUN
+total 4, to run 4, estimated 0.5 h of wall clock
+Every run starts vLLM workers on these GPUs after its own preflight. GPU use must be approved by the owner first.
+
+>>> /home/jiakang/ee451/router/scripts/run_one.sh --config configs/E3.yaml --name tw512x16k_drift90_r0.75 --policy cache --seed 0 --group A --backend vllm
+[2026-11-20T18:40:34Z] === run_one E3/tw512x16k_drift90_r0.75 policy=cache seed=0 group=A backend=vllm ===
+[2026-11-20T18:40:34Z] === will start 3 vllm worker(s), group A ===
+[2026-11-20T18:40:34Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T18:40:34Z]   GPU 1 port 8002: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8002 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T18:40:34Z]   GPU 2 port 8003: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=2 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8003 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T18:40:34Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001,http://127.0.0.1:8002,http://127.0.0.1:8003 POLICY=cache COST_MODEL=configs/cost_model_indus_q1.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/cache_seed0/20261120T184033Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} Q_CAP=11.361387330502803 /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T18:40:34Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E3.yaml --name tw512x16k_drift90_r0.75 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/cache_seed0/20261120T184033Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/cache_seed0/20261120T184033Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T18:40:34Z]   num_req=8450 expected load 333s (+ ~2 min restart overhead); Q_CAP=11.361387330502803
+[2026-11-20T18:40:34Z]   results -> /home/jiakang/ee451/router/results/E3/tw512x16k_drift90_r0.75/cache_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/cache_seed0/20261120T184033Z
+[2026-11-20T18:41:17Z] worker(GPU 0) on port 8001 healthy after 39s
+[2026-11-20T18:41:17Z] worker(GPU 1) on port 8002 healthy after 0s
+[2026-11-20T18:41:19Z] worker(GPU 2) on port 8003 healthy after 2s
+KV capacity: [199664, 199664, 199664] (source ['metrics', 'metrics', 'metrics']), max_num_batched_tokens=[]
+[2026-11-20T18:41:22Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=040a638a26580d561e73d428267231083ffd1c488c6f895671ada48d7e7d8c6f
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] tw512x16k_drift90_r0.75 seed=0: ok=8450/8450 mean=265.1 p50=100.2 p99=2884.6 ms; lag p99=2.13 ms late_frac=0.0000
+[2026-11-20T18:46:59Z] stop: TERM router (pgid 1067208)
+[2026-11-20T18:47:00Z] stop: TERM worker8001 (pgid 1064066)
+[2026-11-20T18:47:00Z] stop: TERM worker8002 (pgid 1064076)
+[2026-11-20T18:47:00Z] stop: TERM worker8003 (pgid 1064084)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E3/tw512x16k_drift90_r0.75/cache_seed0.*
+[2026-11-20T18:47:04Z] run_one finished: exit 0
+
+>>> /home/jiakang/ee451/router/scripts/run_one.sh --config configs/E3.yaml --name tw512x16k_drift90_r0.75 --policy ours --seed 0 --group A --backend vllm
+[2026-11-20T18:47:05Z] === run_one E3/tw512x16k_drift90_r0.75 policy=ours seed=0 group=A backend=vllm ===
+[2026-11-20T18:47:05Z] === will start 3 vllm worker(s), group A ===
+[2026-11-20T18:47:05Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T18:47:05Z]   GPU 1 port 8002: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8002 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T18:47:05Z]   GPU 2 port 8003: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=2 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8003 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T18:47:05Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001,http://127.0.0.1:8002,http://127.0.0.1:8003 POLICY=ours COST_MODEL=configs/cost_model_indus_q1.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/ours_seed0/20261120T184705Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} Q_CAP=11.361387330502803 /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T18:47:05Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E3.yaml --name tw512x16k_drift90_r0.75 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/ours_seed0/20261120T184705Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/ours_seed0/20261120T184705Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T18:47:05Z]   num_req=8450 expected load 333s (+ ~2 min restart overhead); Q_CAP=11.361387330502803
+[2026-11-20T18:47:05Z]   results -> /home/jiakang/ee451/router/results/E3/tw512x16k_drift90_r0.75/ours_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/ours_seed0/20261120T184705Z
+[2026-11-20T18:47:50Z] worker(GPU 0) on port 8001 healthy after 41s
+[2026-11-20T18:47:50Z] worker(GPU 1) on port 8002 healthy after 0s
+[2026-11-20T18:47:50Z] worker(GPU 2) on port 8003 healthy after 0s
+KV capacity: [199664, 199664, 199664] (source ['metrics', 'metrics', 'metrics']), max_num_batched_tokens=[]
+[2026-11-20T18:47:53Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=040a638a26580d561e73d428267231083ffd1c488c6f895671ada48d7e7d8c6f
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] tw512x16k_drift90_r0.75 seed=0: ok=8450/8450 mean=172.4 p50=73.7 p99=2173.3 ms; lag p99=2.11 ms late_frac=0.0000
+[2026-11-20T18:53:30Z] stop: TERM router (pgid 1074094)
+[2026-11-20T18:53:31Z] stop: TERM worker8001 (pgid 1070967)
+[2026-11-20T18:53:31Z] stop: TERM worker8002 (pgid 1070980)
+[2026-11-20T18:53:31Z] stop: TERM worker8003 (pgid 1070991)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E3/tw512x16k_drift90_r0.75/ours_seed0.*
+[2026-11-20T18:53:35Z] run_one finished: exit 0
+
+>>> /home/jiakang/ee451/router/scripts/run_one.sh --config configs/E3.yaml --name tw512x16k_drift90_r0.75 --policy cacheroute --seed 0 --group A --backend vllm
+[2026-11-20T18:53:36Z] === run_one E3/tw512x16k_drift90_r0.75 policy=cacheroute seed=0 group=A backend=vllm ===
+[2026-11-20T18:53:36Z] === will start 3 vllm worker(s), group A ===
+[2026-11-20T18:53:36Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T18:53:36Z]   GPU 1 port 8002: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8002 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T18:53:36Z]   GPU 2 port 8003: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=2 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8003 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T18:53:36Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001,http://127.0.0.1:8002,http://127.0.0.1:8003 POLICY=cacheroute COST_MODEL=configs/cost_model_indus_q1.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/cacheroute_seed0/20261120T185336Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "q_cap_by_len": {"16384": 7.3, "2048": 16.0, "512": 20.6, "8192": 10.1}, "seed": 0, "tie_seed": 0} Q_CAP=11.361387330502803 /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T18:53:36Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E3.yaml --name tw512x16k_drift90_r0.75 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/cacheroute_seed0/20261120T185336Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/cacheroute_seed0/20261120T185336Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T18:53:36Z]   num_req=8450 expected load 333s (+ ~2 min restart overhead); Q_CAP=11.361387330502803
+[2026-11-20T18:53:36Z]   results -> /home/jiakang/ee451/router/results/E3/tw512x16k_drift90_r0.75/cacheroute_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E3/tw512x16k_drift90_r0.75/cacheroute_seed0/20261120T185336Z
+[2026-11-20T18:54:21Z] worker(GPU 0) on port 8001 healthy after 41s
+[2026-11-20T18:54:21Z] worker(GPU 1) on port 8002 healthy after 0s
+[2026-11-20T18:54:21Z] worker(GPU 2) on port 8003 healthy after 0s
+KV capacity: [199664, 199664, 199664] (source ['metrics', 'metrics', 'metrics']), max_num_batched_tokens=[]
+[2026-11-20T18:54:24Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=040a638a26580d561e73d428267231083ffd1c488c6f895671ada48d7e7d8c6f
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] tw512x16k_drift90_r0.75 seed=0: ok=8450/8450 mean=1289.1 p50=118.2 p99=10634.3 ms; lag p99=2.16 ms late_frac=0.0000
+[2026-11-20T19:00:01Z] stop: TERM router (pgid 1080936)
+[2026-11-20T19:00:01Z] stop: TERM worker8001 (pgid 1077762)
+[2026-11-20T19:00:01Z] stop: TERM worker8002 (pgid 1077777)
+[2026-11-20T19:00:01Z] stop: TERM worker8003 (pgid 1077785)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E3/tw512x16k_drift90_r0.75/cacheroute_seed0.*
+[2026-11-20T19:00:06Z] run_one finished: exit 0
+stop requested: exiting between runs
+=== matrix start: group A, backend vllm, GPUs: first n_workers of 0 1 2 (ports from the group table) ===
+matrix plan: group A  backend vllm  configs configs/E3.yaml
+   1  seed=0  E3/lenmix_s1.2_w0.6_r0.5  ours                 pending  -> RUN
+   2  seed=0  E3/lenmix_s1.2_w0.6_r0.5  cache                pending  -> RUN
+   3  seed=0  E3/lenmix_s1.2_w0.6_r0.5  cacheroute           pending  -> RUN
+   4  seed=0  E3/lenmix_s1.2_w0.6_r0.5  ours_replicate       pending  -> RUN
+total 4, to run 4, estimated 0.5 h of wall clock
+Every run starts vLLM workers on these GPUs after its own preflight. GPU use must be approved by the owner first.
+
+>>> /home/jiakang/ee451/router/scripts/run_one.sh --config configs/E3.yaml --name lenmix_s1.2_w0.6_r0.5 --policy ours --seed 0 --group A --backend vllm
+[2026-11-20T19:00:08Z] === run_one E3/lenmix_s1.2_w0.6_r0.5 policy=ours seed=0 group=A backend=vllm ===
+[2026-11-20T19:00:08Z] === will start 3 vllm worker(s), group A ===
+[2026-11-20T19:00:08Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T19:00:08Z]   GPU 1 port 8002: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8002 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T19:00:08Z]   GPU 2 port 8003: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=2 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8003 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T19:00:08Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001,http://127.0.0.1:8002,http://127.0.0.1:8003 POLICY=ours COST_MODEL=configs/cost_model_indus_q1.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E3/lenmix_s1.2_w0.6_r0.5/ours_seed0/20261120T190008Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} Q_CAP=8.951523299035227 /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T19:00:08Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E3.yaml --name lenmix_s1.2_w0.6_r0.5 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E3/lenmix_s1.2_w0.6_r0.5/ours_seed0/20261120T190008Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E3/lenmix_s1.2_w0.6_r0.5/ours_seed0/20261120T190008Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T19:00:08Z]   num_req=4450 expected load 336s (+ ~2 min restart overhead); Q_CAP=8.951523299035227
+[2026-11-20T19:00:08Z]   results -> /home/jiakang/ee451/router/results/E3/lenmix_s1.2_w0.6_r0.5/ours_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E3/lenmix_s1.2_w0.6_r0.5/ours_seed0/20261120T190008Z

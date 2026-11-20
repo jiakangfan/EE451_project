@@ -1,0 +1,11 @@
+[2026-11-20T18:40:33Z] day1 start; commit 3dd3a55; deadline Fri Nov 20 12:30:33 PM PST 2026
+[2026-11-20T18:40:33Z] [A] start configs/E3.yaml tw512x16k_drift90_r0.75 seeds 0 policies cache,ours,cacheroute,ours_replicate
+[2026-11-20T18:40:33Z] [B] start configs/E3.yaml tw512x16k_drift90_r1.0 seeds 0 policies cache,ours,cacheroute,ours_replicate
+[2026-11-20T19:00:07Z] [A] done configs/E3.yaml tw512x16k_drift90_r0.75 seeds 0: exit 2
+  total 4  done 3  valid 3  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:00:07Z] [A] start configs/E3.yaml lenmix_s1.2_w0.6_r0.5 seeds 0 policies cache,ours,cacheroute,ours_replicate
+[2026-11-20T19:00:07Z] [B] done configs/E3.yaml tw512x16k_drift90_r1.0 seeds 0: exit 2
+  total 4  done 3  valid 3  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:00:07Z] [B] start configs/E3.yaml lenmix_s1.2_w0.6_r1.0 seeds 0 policies cache,ours,cacheroute,ours_replicate
+[2026-11-20T19:00:08Z] signal: stopping our process group
+EXIT=143

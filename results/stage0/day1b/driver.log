@@ -1,0 +1,29 @@
+[2026-11-20T19:01:30Z] day1b start; commit 00ff837; deadline Fri Nov 20 12:30:33 PM PST 2026
+[2026-11-20T19:01:30Z] [A] start configs/E3.yaml tw512x16k_drift90_r0.75 seeds 0 policies ours_full,cacheroute_affinity
+[2026-11-20T19:01:30Z] [B] start configs/E3.yaml tw512x16k_drift90_r1.0 seeds 0 policies ours_full,cacheroute_affinity
+[2026-11-20T19:19:23Z] [B] done configs/E3.yaml tw512x16k_drift90_r1.0 seeds 0: exit 1
+  total 2  done 2  valid 1  invalid 1  skipped 0  (updated 0s ago)
+[2026-11-20T19:19:23Z] [B] start configs/E3.yaml lenmix_s1.2_w0.6_r1.0 seeds 0 policies ours_full,cacheroute,cacheroute_affinity,cache
+[2026-11-20T19:27:27Z] [A] done configs/E3.yaml tw512x16k_drift90_r0.75 seeds 0: exit 1
+  total 2  done 2  valid 0  invalid 2  skipped 0  (updated 0s ago)
+[2026-11-20T19:27:28Z] [A] start configs/E3.yaml lenmix_s1.2_w0.6_r0.5 seeds 0 policies ours_full,cacheroute,cacheroute_affinity,cache
+[2026-11-20T19:47:45Z] owner: stop lenmix after the current run, skip optional seed-1 steps
+[2026-11-20T19:53:05Z] [B] done configs/E3.yaml lenmix_s1.2_w0.6_r1.0 seeds 0: exit 1
+  total 4  done 4  valid 3  invalid 1  skipped 0  (updated 0s ago)
+[2026-11-20T19:53:05Z] [B] start configs/E3.yaml lenmix_s1.2_w0.6_r1.0 seeds 1 policies ours_full,cacheroute
+[2026-11-20T19:53:06Z] [B] skip seed-1 step (TERM matrix 1147338)
+[2026-11-20T19:53:06Z] [B] done configs/E3.yaml lenmix_s1.2_w0.6_r1.0 seeds 1: exit 2
+  total 2  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:53:24Z] [A] done configs/E3.yaml lenmix_s1.2_w0.6_r0.5 seeds 0: exit 0
+  total 4  done 4  valid 4  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:53:24Z] [A] start configs/E3.yaml tw512x16k_drift90_r0.75 seeds 1 policies ours_full,cacheroute
+[2026-11-20T19:53:25Z] [A] skip seed-1 step (TERM matrix 1148137)
+[2026-11-20T19:53:26Z] [A] done configs/E3.yaml tw512x16k_drift90_r0.75 seeds 1: exit 2
+  total 2  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:53:26Z] day1b done
+group A [stopped]  backend=vllm config=configs/E3.yaml
+  total 2  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+  2026-11-20T19:53:26Z	A	E3	tw512x16k_drift90_r0.75	cacheroute	1	1	30	1
+group B [stopped]  backend=vllm config=configs/E3.yaml
+  total 2  done 0  valid 0  invalid 0  skipped 0  (updated 20s ago)
+  2026-11-20T19:53:06Z	B	E3	lenmix_s1.2_w0.6_r1.0	ours_full	1	1	-15	0

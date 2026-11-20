@@ -56,9 +56,13 @@ def load_model(path: str | None = None) -> PrefillModel:
             d = yaml.safe_load(f) or {}
         form = d.get("form", "piecewise_max_v1")
         coef = d.get("coef") or {}
-        if form != "piecewise_max_v1" or set(coef) != set(V0_COEF):
+        # piecewise_max_q1 = v1 prefill + a router-side queue term; the analysis only needs prefill_ms
+        q1_extra = {"q_per_new_tok", "q_per_req"}
+        ok = (form == "piecewise_max_v1" and set(coef) == set(V0_COEF)) or \
+             (form == "piecewise_max_q1" and set(coef) == set(V0_COEF) | q1_extra)
+        if not ok:
             raise ValueError(f"unsupported cost model file {p}: form={form} coef keys={sorted(coef)}")
-        coef = {k: float(v) for k, v in coef.items()}
+        coef = {k: float(v) for k, v in coef.items() if k in V0_COEF}
         return PrefillModel(coef=coef, name=str(d.get("name", os.path.basename(p))), source=p)
     m = PrefillModel(coef=dict(V0_COEF))
     m.warnings.append(f"cost_model_file_missing:{path or DEFAULT_WORK_MODEL} (using builtin v0 coefficients)")
