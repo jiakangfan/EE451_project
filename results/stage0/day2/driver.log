@@ -1,0 +1,33 @@
+[2026-11-20T20:14:04Z] day2 start; commit 30eee91; deadline Fri Nov 20 01:49:04 PM PST 2026
+[2026-11-20T20:14:04Z] [A] start E0 q_cap sweep L=32768
+[2026-11-20T20:14:04Z] [B] start configs/E2L.yaml len8k_s1.2_w0.6_r0.6 seeds 0 
+[2026-11-20T20:26:55Z] [B] done configs/E2L.yaml len8k_s1.2_w0.6_r0.6 seeds 0: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T20:26:55Z] [B] start configs/E2L.yaml len16k_s1.2_w0.6_r0.6 seeds 0 
+[2026-11-20T20:39:57Z] [B] done configs/E2L.yaml len16k_s1.2_w0.6_r0.6 seeds 0: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T20:39:57Z] [B] start configs/E2L.yaml len8k_s1.2_w0.6_r0.6 seeds 1 
+[2026-11-20T20:43:18Z] [A] E0 sweep 32K exit 0: [2026-11-20T20:43:18Z] RESULT qcap_len L=32768: q_cap=4.6 bound=eq
+[2026-11-20T20:43:18Z] [A] calibration q_cap now:   q_cap: {512: 20.6, 2048: 16, 8192: 10.1, 16384: 7.3, 32768: 4.6}  # PLACEHOLDER(E0): req/s per GPU, P99 <= slo_ms
+[2026-11-20T20:43:18Z] [A] start configs/E2L.yaml len32k_s1.2_w0.6_r0.6 seeds 0 
+[2026-11-20T20:52:42Z] [B] done configs/E2L.yaml len8k_s1.2_w0.6_r0.6 seeds 1: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T20:52:42Z] [B] start configs/E2L.yaml len16k_s1.2_w0.6_r0.6 seeds 1 
+[2026-11-20T21:05:20Z] [B] done configs/E2L.yaml len16k_s1.2_w0.6_r0.6 seeds 1: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T21:05:20Z] [B] start configs/E2L.yaml len8k_s1.2_w0.6_r0.6 seeds 2 
+[2026-11-20T21:09:24Z] [A] done configs/E2L.yaml len32k_s1.2_w0.6_r0.6 seeds 0: exit 1
+  total 2  done 2  valid 0  invalid 2  skipped 0  (updated 0s ago)
+[2026-11-20T21:09:24Z] [A] start configs/E2L.yaml len32k_s1.2_w0.6_r0.6 seeds 1 
+[2026-11-20T21:18:01Z] [B] done configs/E2L.yaml len8k_s1.2_w0.6_r0.6 seeds 2: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T21:18:01Z] [B] start configs/E2L.yaml len16k_s1.2_w0.6_r0.6 seeds 2 
+[2026-11-20T21:30:42Z] [B] done configs/E2L.yaml len16k_s1.2_w0.6_r0.6 seeds 2: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T21:34:46Z] [A] done configs/E2L.yaml len32k_s1.2_w0.6_r0.6 seeds 1: exit 1
+  total 2  done 2  valid 0  invalid 2  skipped 0  (updated 0s ago)
+[2026-11-20T21:34:46Z] [A] start configs/E2L.yaml len32k_s1.2_w0.6_r0.6 seeds 2 
+[2026-11-20T21:49:05Z] deadline reached: asking both matrices to stop after their current run
+STOP requested for group A: the driver exits after the current run
+STOP requested for group B: the driver exits after the current run
+[2026-11-20T21:59:07Z] signal: stopping our process group

@@ -1,0 +1,4 @@
+[2026-11-20T20:14:04Z] watching all GPUs; driver pid 1175564; cap 6300s
+[2026-11-20T21:59:07Z] STOPPING OUR RUN: time cap 6300s reached
+[2026-11-20T21:59:07Z] our processes stopped; watcher exits
+[2026-11-20T21:59:07Z] watch_batch: stop requested
