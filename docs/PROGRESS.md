@@ -29,4 +29,10 @@
   `valid=true backend=fake`，端口释放，GPU 显存始终 2 MiB。结果只在 `results_fake/`。
 - **文件**：`tools/collect_env.sh`（新）、`env/versions.txt`、`env/topology.txt`、`env/reference_freeze_ee451_serving.txt`。
 - **MASTER_PLAN 改正**：B0/B1/B2/B4 的命令改成实际脚本用法（`--group`、smoke 配置名 `smoke_8k_rps2` 等）。
-- **下一步**：问 owner 后下载 Qwen3-8B（约 16 GB）；然后申请 B0 G1。
+- **模型下载**（owner 在聊天里回复"同意下载"，2026-11-19 22:30）：`Qwen/Qwen3-8B` revision `b968826d…`，`hf download` 在 tmux `ee451_dl` 里，
+  用时 20 分 37 秒，5 个 safetensors 共 16 GB，存在 `~/.cache/huggingface/hub/models--Qwen--Qwen3-8B/`。下载后根分区剩 757 GB（89%）。
+  校验：num_hidden_layers=36, num_key_value_heads=8, head_dim=128, bfloat16；1000 位数字 → 1000 token，8192 位随机数字 → 8192 token。
+  下载全程没有 GPU 进程（owner 中途问过，查 `nvidia-smi` 8 卡都是 2 MiB / 0%）。下载完关掉了 `ee451_dl`。
+- **批准规则更新**（owner 原话，经原会话转达）："不用 GPU 的话都不用问我，然后就是用之前先问我一下，然后确认一下有没有人在跑，然后还要给 [实验室管理员] 发邮件。"
+  → 第一批 B0 之前需要 owner 确认已给实验室管理员发邮件。
+- **下一步**：等 owner 确认邮件已发 + "同意 B0-G1"。
