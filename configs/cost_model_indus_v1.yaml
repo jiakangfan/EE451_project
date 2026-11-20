@@ -1,0 +1,19 @@
+# Prefill cost model refit on indus serial profiles (tools/fit_cost_model.py).
+# v0 (L40S) stays unchanged in configs/cost_model_v0.yaml (contract rule 5).
+# Decimals written out in full: PyYAML parses some scientific notation as strings.
+name: indus_v1
+form: piecewise_max_v1
+units: {n: tokens, c: tokens, out: ms}
+fit:                              # informational only; the code does not read it
+  source: [results/stage0/G1/ttft_8b_indus_run1.txt, results/stage0/G1/ttft_8b_indus_run2.txt, results/stage0/G1_recheck/ttft_8b_indus_run1.txt, results/stage0/G1_recheck/ttft_8b_indus_run2.txt]
+  model: Qwen/Qwen3-8B
+  gpu: "RTX 6000 Ada (indus, 300 W power cap)"
+  vllm: 0.31.0
+  concurrency: 1
+  worst_median_err_pct: 2.1
+coef:
+  floor_base: 30.2387
+  floor_per_tok: 0.0038379
+  compute_base: -7.1336
+  per_new_tok: 0.1359577
+  attn: 0.0000047956
