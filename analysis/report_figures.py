@@ -88,18 +88,32 @@ def e2_runs() -> pd.DataFrame:
     return d
 
 
-def h1_paired(d: pd.DataFrame) -> pd.DataFrame:
-    """Per (prefix, Zipf s, seed) where BOTH P7 and P8 runs are valid: mean / P99 TTFT of each."""
-    m = d.pivot_table(index=["L", "s", "seed"], columns="policy", values=["mean_ttft_ok_ms", "p99_ttft_ms"])
-    m.columns = [f"{v}|{pol}" for v, pol in m.columns]
-    return m.dropna().reset_index()
+def e2_steady() -> pd.DataFrame:
+    """Per valid E2 run (P7 / P8): mean client TTFT of successful requests in the SECOND HALF of the run
+    (owner decision 2026-11-20).  At long prefixes every run starts with empty caches and the first cold
+    prefills build a backlog that takes about half the run to drain for both policies; the official warm-up
+    (max(10%, first 30 s period)) is too short for that, so the whole-run mean mostly measures the start-up."""
+    rows = []
+    for _, r in e2_runs().iterrows():
+        d = pd.read_csv(f"results/E2/{r.config}/{r.policy}_seed{r.seed}.csv")
+        t0, t1 = d.t.min(), d.t.max()
+        late = d[(d.t >= t0 + 0.5 * (t1 - t0)) & (d.failed == 0) & d.ttft_ms.notna()]
+        hot = late.key == "d0000"
+        rows.append({"L": r.L, "s": r.s, "seed": r.seed, "policy": r.policy, "mean": late.ttft_ms.mean(),
+                     "hot": late[hot].ttft_ms.mean(), "other": late[~hot].ttft_ms.mean()})
+    return pd.DataFrame(rows)
+
+
+def h1_paired(d: pd.DataFrame, col: str = "mean") -> pd.DataFrame:
+    """Per (prefix, Zipf s, seed) where BOTH P7 and P8 runs are valid: `col` of each policy."""
+    m = d.pivot_table(index=["L", "s", "seed"], columns="policy", values=col).dropna()
+    return m.reset_index()
 
 
 def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
-    """Owner decision 2026-11-20: mean client TTFT of P7 (replicates the hot doc) vs P8 (no replication) per
+    """Mean client TTFT (second half of each run) of P7 (replicates the hot doc) vs P8 (no replication) per
     prefix length, E2 at load 0.75, one panel per Zipf s.  Only seed pairs where both runs are valid."""
-    d = e2_runs()
-    pr = h1_paired(d)
+    pr = h1_paired(e2_steady())
     lens = sorted(pr.L.unique(), key=_len_tokens)
     names = [L.upper() if L.endswith("k") else L for L in lens]
     info = load_info("E2")
@@ -107,15 +121,13 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
     u = sorted({round(v["hots"][0][2], 2) for v in info.values()})[0]
     pols = [("cacheroute", "P7 CacheRoute (copies the hot doc)", BLUE),
             ("cacheroute_affinity", "P8 no copies", AQUA)]
-    longest = lens[-1]
-    p99_long = d[d.L == longest].p99_ttft_ms
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.6), sharey=True)
     x = np.arange(len(lens))
     w = 0.38
     for ax, s_ in zip(axes, ["0.8", "1.2"]):
         q = pr[pr.s == s_]
         for k, (pol, lab, color) in enumerate(pols):
-            m = q.groupby("L")[f"mean_ttft_ok_ms|{pol}"].mean().reindex(lens) / 1000
+            m = q.groupby("L")[pol].mean().reindex(lens) / 1000
             xs = x + (k - 0.5) * w
             ax.bar(xs, m.fillna(0), w * 0.94, color=color, label=lab, zorder=2)
             for xi, v in zip(xs, m):
@@ -138,12 +150,13 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
         ax.set_xlabel("prefix length; total request rate over 3 GPUs")
     axes[0].set_ylabel("mean time to first token (s, log scale)")
     axes[0].legend(fontsize=9, loc="upper left")
-    fig.suptitle(f"Copying the hot document vs not, by prefix length (load 0.75 x capacity, hot doc = {u:g} "
-                 f"cards, mean of valid seed pairs)", x=0.01, ha="left", fontsize=12, color=INK)
+    fig.suptitle(f"Copying the hot document vs not (load 0.75 x capacity, hot doc = {u:g} cards): mean TTFT in "
+                 f"the second half of each run", x=0.01, ha="left", fontsize=12, color=INK)
     fig.tight_layout()
-    fig.text(0.01, -0.01, f"{longest.upper()}: near overload for both (P99 {p99_long.min() / 1000:.0f}-"
-             f"{p99_long.max() / 1000:.0f} s per valid run); longer prefixes overload both policies.",
-             ha="left", va="top", fontsize=9, color=INK2)
+    hot512 = info.get("len512_s0.8_w0.6_r0.75", {}).get("hots", [(512, float("nan"), 0)])[0][1]
+    fig.text(0.01, -0.01, f"512, no copies: the hot doc alone sends {hot512:.0f} req/s to one card, which can serve "
+             f"about 20.6 req/s, so its queue keeps growing.\nCached requests only compute the 256-token question, "
+             f"so TTFT barely grows with prefix length; 16K: near overload for both.", ha="left", va="top", fontsize=9, color=INK2)
     fig.savefig(out, dpi=160, bbox_inches="tight")
     print(out)
     return pr
