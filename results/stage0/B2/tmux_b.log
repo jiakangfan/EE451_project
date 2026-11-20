@@ -1,0 +1,7 @@
+[2026-11-20T08:39:08Z] B2 start; commit a1f3c33; A: profile s8192 s512 full8192; B: s2048 s16384
+[2026-11-20T08:39:08Z] [A] profile start
+[2026-11-20T08:39:08Z] [B] s2048 start
+[2026-11-20T08:39:09Z] [A] profile exit 11
+[2026-11-20T08:39:09Z] [A] profile failed (exit 11): chain A ends
+[2026-11-20T08:48:14Z] signal: stopping our process group
+EXIT=30

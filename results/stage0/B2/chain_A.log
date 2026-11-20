@@ -1,0 +1,90 @@
+[2026-11-20T08:36:57Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T08:36:57Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:36:57Z]   then: /home/jiakang/ee451/venv/bin/python real_ttft.py --url http://127.0.0.1:8001/v1/completions --model Qwen/Qwen3-8B --lengths 512,2048,8192,16384 --concurrency 1,2,4,8 --modes cold,hot,mixed --q-len 256 --repeats 5 --seed 0 --out /home/jiakang/ee451/router/results/E0/profile_conc.csv
+[2026-11-20T08:36:57Z]   output: /home/jiakang/ee451/router/results/E0/profile_conc.csv  (expected 5-10 min of load)
+=== preflight 2026-11-20T08:36:57Z  host=indus  user=jiakang  group=A  backend=vllm ===
+target GPUs: 0   worker ports: 8001   router port: 8000
+--- all GPUs (index, uuid, name, mem used/total MiB, util %) ---
+0, GPU-b94491f5-6d81-8791-413f-0ed5fcee672b, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+1, GPU-192cebb2-766c-c4e2-1f86-178551d7d521, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+2, GPU-57792efa-386a-b51f-bf46-896ae9370a77, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+3, GPU-32078425-167f-22d9-f0db-f6745b8baa5d, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+4, GPU-206952b5-626c-6ba5-9342-01456132a1be, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+5, GPU-30095431-1505-3b74-2bc4-55ba99b33627, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+6, GPU-129b7388-ebbb-73c0-91dc-8a58456aa828, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+7, GPU-a2a1e5d9-315f-d79b-7dad-8fab5f80ca46, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+--- compute processes (all GPUs) ---
+--- target GPU check ---
+GPU 0: idle
+--- ports ---
+PORT 8000: free
+PORT 8001: free
+--- load / disk ---
+ 00:36:57 up 8 days,  2:20,  3 users,  load average: 0.62, 1.02, 1.33
+disk free under repo: 756 GB
+--- tmux (ee451_ sessions only are ours) ---
+ee451_b2: 1 windows (created Fri Nov 20 00:36:57 2026)
+--- code ---
+git HEAD: a1f3c33  dirty files: 1
+vLLM: /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --gpu-memory-utilization 0.92 --enable-prefix-caching --host 127.0.0.1 --enable-prompt-tokens-details
+=== PREFLIGHT OK ===
+[2026-11-20T08:37:38Z] worker(GPU 0) on port 8001 healthy after 39s
+KV capacity: [199664] (source ['metrics']), max_num_batched_tokens=[]
+[2026-11-20T08:39:08Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T08:39:08Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:39:08Z]   then: /home/jiakang/ee451/venv/bin/python real_ttft.py --url http://127.0.0.1:8001/v1/completions --model Qwen/Qwen3-8B --lengths 512,2048,8192,16384 --concurrency 1,2,4,8 --modes cold,hot,mixed --q-len 256 --repeats 5 --seed 0 --out /home/jiakang/ee451/router/results/E0/profile_conc.csv
+[2026-11-20T08:39:08Z]   output: /home/jiakang/ee451/router/results/E0/profile_conc.csv  (expected 5-10 min of load)
+=== preflight 2026-11-20T08:39:08Z  host=indus  user=jiakang  group=A  backend=vllm ===
+target GPUs: 0   worker ports: 8001   router port: 8000
+--- all GPUs (index, uuid, name, mem used/total MiB, util %) ---
+0, GPU-b94491f5-6d81-8791-413f-0ed5fcee672b, NVIDIA RTX 6000 Ada Generation, 45306 MiB, 49140 MiB, 100 %
+1, GPU-192cebb2-766c-c4e2-1f86-178551d7d521, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+2, GPU-57792efa-386a-b51f-bf46-896ae9370a77, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+3, GPU-32078425-167f-22d9-f0db-f6745b8baa5d, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+4, GPU-206952b5-626c-6ba5-9342-01456132a1be, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+5, GPU-30095431-1505-3b74-2bc4-55ba99b33627, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+6, GPU-129b7388-ebbb-73c0-91dc-8a58456aa828, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+7, GPU-a2a1e5d9-315f-d79b-7dad-8fab5f80ca46, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+--- compute processes (all GPUs) ---
+GPU-b94491f5-6d81-8791-413f-0ed5fcee672b, 549929, 45296 MiB, VLLM::EngineCore
+--- target GPU check ---
+GPU 0: BUSY
+    GPU 0: compute process pid=549929 name='VLLM::EngineCore' mem=45296 MiB
+    GPU 0: memory.used=45306 MiB > 1024 MiB
+    GPU 0: utilization=100% > 5%
+--- ports ---
+PORT 8000: free
+PORT 8001: TAKEN  (ss: LISTEN 0      2048   127.0.0.1:8001 0.0.0.0:* users:(("vllm",pid=549720,fd=45)))
+--- load / disk ---
+ 00:39:09 up 8 days,  2:22,  4 users,  load average: 0.34, 0.77, 1.20
+disk free under repo: 756 GB
+--- tmux (ee451_ sessions only are ours) ---
+ee451_b2: 1 windows (created Fri Nov 20 00:36:57 2026)
+ee451_b2b: 1 windows (created Fri Nov 20 00:39:08 2026)
+--- code ---
+git HEAD: a1f3c33  dirty files: 1
+vLLM: /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --gpu-memory-utilization 0.92 --enable-prefix-caching --host 127.0.0.1 --enable-prompt-tokens-details
+=== PREFLIGHT FAILED: a target GPU is in use. Do NOT switch GPUs; report to the owner. ===
+[2026-11-20T08:39:09Z] preflight failed (rc=11): refusing to start
+profile valid=True hot_cached_frac=1.0 reasons=[] -> /home/jiakang/ee451/router/results/E0/profile_conc.csv
+[2026-11-20T08:47:06Z] stop: TERM worker8001 (pgid 549720)
+GPU memory released
+[2026-11-20T08:47:08Z] E0 sweep: qcap_len L=8192 group A backend vllm (single worker on the group's first GPU), max 10 runs
+[2026-11-20T08:47:08Z] step 1: run qcap_len8k_rps006
+[2026-11-20T08:47:08Z] === run_one E0/qcap_len8k_rps006 policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T08:47:08Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T08:47:08Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:47:08Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps006/rr_seed0/20261120T084708Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T08:47:08Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E0.yaml --name qcap_len8k_rps006 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps006/rr_seed0/20261120T084708Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps006/rr_seed0/20261120T084708Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T08:47:08Z]   num_req=1100 expected load 193s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T08:47:08Z]   results -> /home/jiakang/ee451/router/results/E0/qcap_len8k_rps006/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps006/rr_seed0/20261120T084708Z
+[2026-11-20T08:47:48Z] worker(GPU 0) on port 8001 healthy after 37s
+KV capacity: [199664] (source ['metrics']), max_num_batched_tokens=[]
+[2026-11-20T08:47:50Z] router on port 8000 healthy after 2s
+Terminated
+[2026-11-20T08:48:14Z] received SIGTERM: stopping this run
+[2026-11-20T08:48:14Z] cleanup: TERM load_gen (558219)
+[2026-11-20T08:48:15Z] stop: TERM router (pgid 558179)
+[2026-11-20T08:48:16Z] stop: TERM worker8001 (pgid 556776)
+GPU memory released
+[2026-11-20T08:48:17Z] run_one: ended without a result (exit 30); partial files stay in /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps006/rr_seed0/20261120T084708Z
