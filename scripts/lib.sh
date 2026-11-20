@@ -219,8 +219,8 @@ worker_cmd() {
         fi
     else
         # shellcheck disable=SC2206
-        local extra=($VLLM_EXTRA_FLAGS)
-        WCMD=(env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES="$gpu"
+        local extra=($VLLM_EXTRA_FLAGS) wenv=(${VLLM_WORKER_ENV:-})
+        WCMD=(env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES="$gpu" "${wenv[@]+"${wenv[@]}"}"
               "$VLLM_BIN" serve "$MODEL" --revision "$MODEL_REVISION" --tokenizer-revision "$MODEL_REVISION"
               --host "$VLLM_HOST" --port "$port" --gpu-memory-utilization "$GPU_MEM_UTIL"
               --enable-prefix-caching "${extra[@]+"${extra[@]}"}")
