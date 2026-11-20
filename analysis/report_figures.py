@@ -246,9 +246,7 @@ def run_validity(exp: str) -> pd.DataFrame:
 def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
     e3 = e3_p99()
     val = run_validity("E3").set_index(["cfg", "pol"])
-    # the two-hot-doc configs always; the lenmix configs only if they have any run
-    extra = [c for c in E3_CFG_LABEL if c not in E3_MAIN and c in set(val.index.get_level_values(0))]
-    cfgs = E3_MAIN + extra
+    cfgs = E3_MAIN      # owner decision 2026-11-20: tw configs only (lenmix stopped, no P6 run there)
     load = {**E3_DESIGN_LOAD, **load_info("E3")}
     n_pol = len(E3_POLS)
     fig, axes = plt.subplots(1, len(cfgs), figsize=(6.2 * len(cfgs), 4.8), sharey=True, squeeze=False)
@@ -265,7 +263,8 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
                 val_txt = f"{mu:.2f}" if mu < 10 else f"{mu:.1f}"
                 ax.annotate(f"{val_txt}\nn={n}", (i, mu + (sd if n > 1 and sd > 0 else 0)),
                             textcoords="offset points", xytext=(0, 3), ha="center", va="bottom", fontsize=8.5,
-                            color=INK, fontweight="bold" if pol == "ours" else "normal", linespacing=1.1)
+                            color=INK, fontweight="bold" if pol == "ours" else "normal", linespacing=1.1,
+                            bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.6}, zorder=4)
                 have += 1
             else:
                 bad = (cfg, pol) in val.index and val.loc[(cfg, pol), "n_invalid"] > 0
