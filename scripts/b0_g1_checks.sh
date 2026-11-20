@@ -16,7 +16,7 @@ source "$HERE/env.sh"
 cd "$EE451_ROOT" || exit 2
 export CUDA_VISIBLE_DEVICES=""
 
-BASE="http://127.0.0.1:8001"; OUT="results/stage0/G1"; GPU=0; BENCH=1
+BASE="http://127.0.0.1:8001"; OUT="results/stage0/G1"; GPU=0; BENCH=1; BENCH_SEED_BASE="${BENCH_SEED_BASE:-1000}"
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --url) BASE="${2%/}"; shift 2 ;;
@@ -94,12 +94,15 @@ if (( BENCH )); then
         for mode in cold hot; do
             if [[ $mode == cold ]]; then IN=$n; PRE=0; else IN=16; PRE=$((n - 16)); fi
             name="${mode}_$n"
+            # distinct seed per group: with one shared seed the random prompts of different groups start with the
+            # same tokens, and "cold" 8K hit ~2.3K cached tokens per request in the first G1 (51,136 hits).
+            SEED=$(( BENCH_SEED_BASE + n )); [[ $mode == hot ]] && SEED=$(( SEED + 1 ))
             prefix_counters > "$OUT/bench/metrics_before_$name.txt"
             "$VLLM_BIN" bench serve --backend vllm --base-url "$BASE" --endpoint /v1/completions \
                 --model "$MODEL" --tokenizer "$TOK" \
                 --dataset-name random --random-input-len "$IN" --random-prefix-len "$PRE" --random-output-len 1 \
                 --random-range-ratio 0 --ignore-eos --num-prompts 21 --num-warmups 1 --max-concurrency 1 \
-                --request-rate inf --seed 0 --percentile-metrics ttft --metric-percentiles 50,90,99 \
+                --request-rate inf --seed "$SEED" --percentile-metrics ttft --metric-percentiles 50,90,99 \
                 --save-result --save-detailed --result-dir "$OUT/bench" --result-filename "$name.json" \
                 > "$OUT/bench/$name.log" 2>&1 || log "  bench $name failed (see $OUT/bench/$name.log)"
             prefix_counters > "$OUT/bench/metrics_after_$name.txt"
