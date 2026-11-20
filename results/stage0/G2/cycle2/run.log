@@ -1,0 +1,4 @@
+[2026-11-20T07:50:18Z] worker(GPU 0) on port 8001 healthy after 37s
+[2026-11-20T07:50:18Z] worker(GPU 1) on port 8002 healthy after 0s
+[2026-11-20T07:50:18Z] worker(GPU 2) on port 8003 healthy after 0s
+[2026-11-20T07:50:19Z] workers up: group A GPUs 0 1 2 ports 8001 8002 8003; stop with: scripts/workers.sh stop --group A

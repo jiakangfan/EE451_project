@@ -1,7 +1,7 @@
 # ITF: simplified interference test (PLAN 5a): the same config run once alone on group A and
 # once on both groups at the same time.  All items are identical except the name, so for one seed
 # they produce the same workload_sha256 (the config name is not hashed).
-#   num_docs = round(1.5 * C / 8448), C = KV capacity measured at B1 (expected 34-36)   PLACEHOLDER(B1)
+#   num_docs = round(1.5 * C / 8448), C = KV capacity measured at B1 -> round(1.5 * 199664 / 8448) = 35 (B0-G2, 2026-11-19: 199,664 on GPUs 0-2)
 #   rate 6 rps x 400 s -> 2400 requests.  If itf_A_alone is invalid or P99 > 2 x SLO, halve `rate`
 #   on all three lines (names unchanged) and start again, once.
 experiment: ITF

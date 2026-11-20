@@ -1,0 +1,83 @@
+{
+ "ts": 1795160980.086958,
+ "target_gpus": [
+  0,
+  1,
+  2
+ ],
+ "gpus": [
+  {
+   "index": 0,
+   "uuid": "GPU-b94491f5-6d81-8791-413f-0ed5fcee672b",
+   "name": "NVIDIA RTX 6000 Ada Generation",
+   "mem_used_mib": 2,
+   "mem_total_mib": 49140,
+   "util_pct": 0
+  },
+  {
+   "index": 1,
+   "uuid": "GPU-192cebb2-766c-c4e2-1f86-178551d7d521",
+   "name": "NVIDIA RTX 6000 Ada Generation",
+   "mem_used_mib": 2,
+   "mem_total_mib": 49140,
+   "util_pct": 0
+  },
+  {
+   "index": 2,
+   "uuid": "GPU-57792efa-386a-b51f-bf46-896ae9370a77",
+   "name": "NVIDIA RTX 6000 Ada Generation",
+   "mem_used_mib": 2,
+   "mem_total_mib": 49140,
+   "util_pct": 0
+  },
+  {
+   "index": 3,
+   "uuid": "GPU-32078425-167f-22d9-f0db-f6745b8baa5d",
+   "name": "NVIDIA RTX 6000 Ada Generation",
+   "mem_used_mib": 2,
+   "mem_total_mib": 49140,
+   "util_pct": 0
+  },
+  {
+   "index": 4,
+   "uuid": "GPU-206952b5-626c-6ba5-9342-01456132a1be",
+   "name": "NVIDIA RTX 6000 Ada Generation",
+   "mem_used_mib": 2,
+   "mem_total_mib": 49140,
+   "util_pct": 0
+  },
+  {
+   "index": 5,
+   "uuid": "GPU-30095431-1505-3b74-2bc4-55ba99b33627",
+   "name": "NVIDIA RTX 6000 Ada Generation",
+   "mem_used_mib": 2,
+   "mem_total_mib": 49140,
+   "util_pct": 0
+  },
+  {
+   "index": 6,
+   "uuid": "GPU-129b7388-ebbb-73c0-91dc-8a58456aa828",
+   "name": "NVIDIA RTX 6000 Ada Generation",
+   "mem_used_mib": 2,
+   "mem_total_mib": 49140,
+   "util_pct": 0
+  },
+  {
+   "index": 7,
+   "uuid": "GPU-a2a1e5d9-315f-d79b-7dad-8fab5f80ca46",
+   "name": "NVIDIA RTX 6000 Ada Generation",
+   "mem_used_mib": 2,
+   "mem_total_mib": 49140,
+   "util_pct": 0
+  }
+ ],
+ "compute_apps": [],
+ "nvidia_smi_text": "Thu Nov 19 23:49:40 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:01:00.0 Off |                  Off |\n| 30%   43C    P3             68W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:23:00.0 Off |                  Off |\n| 30%   44C    P3             84W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   2  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:41:00.0 Off |                  Off |\n| 30%   42C    P0             83W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   3  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:61:00.0 Off |                  Off |\n| 30%   34C    P8             20W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   4  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:81:00.0 Off |                  Off |\n| 30%   36C    P8             21W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   5  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:A1:00.0 Off |                  Off |\n| 30%   35C    P8             23W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   6  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:C1:00.0 Off |                  Off |\n| 30%   36C    P8             29W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   7  NVIDIA RTX 6000 Ada Gene...    Off |   00000000:E1:00.0 Off |                  Off |\n| 30%   36C    P8             29W /  300W |       2MiB /  49140MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+ "uptime": "23:49:41 up 8 days,  1:32,  3 users,  load average: 2.54, 1.46, 0.85",
+ "loadavg": [
+  2.54,
+  1.46,
+  0.85
+ ],
+ "disk_free_gb": 812.8
+}

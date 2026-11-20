@@ -1,0 +1,1 @@
+reset_prefix_cache POST -> 404

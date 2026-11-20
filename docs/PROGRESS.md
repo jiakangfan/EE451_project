@@ -66,3 +66,18 @@
   | 对比 `vllm bench serve`（≤ 10%） | 第 1 次：8K 冷差 27%，原因是 benchmark 各组共用种子 0，"冷" 8K 请求命中了 51,136 个缓存 token（每个请求约 2.3K）。修法：每组用不同种子。补测：**冷 2K / 8K / 16K 差 −4.8% / −2.9% / −2.0%，热 2K −3.0%，热 8K −19.7%，热 16K −15.8%**。热请求两边命中数相同（21 × 8176），差距是固定的 15–17 ms。CPU 上量的分词时间：benchmark 那种随机 token 文本 16K 时比数字串多 18 ms、8K 时多 4.5 ms，能解释大部分。我们的负载全用数字 prompt，所以计时方式本身没问题 |
 - **关口状态**：bench 关口修了两次，热请求两格仍超过 10% → 按规则停下来问 owner。
 - **下一步**：owner 决定是否接受（建议接受，理由见上），然后 B0-G2。
+
+---
+
+## B0-G2：三卡检查（GPU 0–2）· 2026-11-19 23:48–23:50 PST
+
+- **批准**：owner 对 G1 结果回复"接受，继续"；属于 23:21 起的 6 小时连续运行授权。
+- **卡**：GPU 0–2。开始前 preflight OK，全机 0 个 GPU 进程；看守没有触发；结束后 3 张卡回到 2 MiB。
+- **结果**（commit `a783ad8`，数据 `results/stage0/G2/`）：
+  - 3 个 worker `/health` 都是 200；每张卡 `cached_tokens` 冷 0 / 热 8176，都 PASS。
+  - KV 容量 3 张卡、两轮都是 **199,664 token**，相差 0.00%。
+  - 3 个 worker 一起重启：启动 52 s / 40 s，停止 2 s / 2 s → 每次运行的重启开销约 45 s（计划按 2 min 估）。
+  - `POST /reset_prefix_cache` → 404（和预期一样，不能用它代替重启）。
+  - `/metrics` 计数器名：`vllm:prefix_cache_queries_total`、`vllm:prefix_cache_hits_total`（没有 `gpu_` 前缀），完整列表见 `metrics_names.txt`。
+- `configs/interference.yaml`：num_docs = round(1.5 × 199,664 / 8448) = 35（原值不变，去掉占位标记）。
+- **下一步**：B1。
