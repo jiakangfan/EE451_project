@@ -300,11 +300,46 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
     print(out, f"(bars with data: {have}/{len(cfgs) * n_pol}, seed 0)")
     return e3
 
+def fig_h1_slide(s_="0.8", out="results/figures/slide_h1_s08.png"):
+    """Slide version of Figure 1 (owner request 2026-11-20: one Zipf value, few words). Same data as fig_h1."""
+    pr = h1_paired(e2_steady())
+    q = pr[pr.s == s_]
+    lens = sorted(q.L.unique(), key=_len_tokens)
+    names = [L.upper() if L.endswith("k") else L for L in lens]
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    x = np.arange(len(lens))
+    w = 0.38
+    for k, (pol, lab, color) in enumerate([("cacheroute", "Copy (CacheRoute)", BLUE),
+                                            ("cacheroute_affinity", "No copy", AQUA)]):
+        m = q.groupby("L")[pol].mean().reindex(lens) / 1000
+        xs = x + (k - 0.5) * w
+        ax.bar(xs, m, w * 0.94, color=color, label=lab, zorder=2)
+        for xi, v in zip(xs, m):
+            ax.annotate(f"{v:.2f}" if v < 10 else f"{v:.1f}", (xi, v), textcoords="offset points",
+                        xytext=(0, 3), ha="center", va="bottom", fontsize=10, color=INK)
+    n = q.groupby("L").size().reindex(lens)
+    ax.set_xticks(x, [nm + ("*" if c < 3 else "") for nm, c in zip(names, n)], fontsize=12)
+    ax.set_yscale("log")
+    ax.set_ylim(0.04, 30)
+    ax.grid(axis="x", visible=False)
+    ax.set_ylabel("mean TTFT (s, log scale)")
+    ax.set_xlabel("prefix length (tokens)")
+    ax.legend(fontsize=10, loc="upper left", frameon=False)
+    fig.tight_layout()
+    if (n < 3).any():
+        fig.text(0.01, -0.01, "* 1 valid pair of runs", ha="left", va="top", fontsize=9, color=INK2)
+    fig.savefig(out, dpi=160, bbox_inches="tight")
+    print(out)
+    return q
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "h1"
     if what == "h1":
         pr = fig_h1()
         print(pr.round(0).to_string())
+    elif what == "h1slide":
+        print(fig_h1_slide().round(0).to_string())
     elif what == "compare":
         e3 = fig_compare()
         for k, v in sorted(e3.items()):
