@@ -281,6 +281,65 @@
     "q_cap": 7.3,
     "bound": "eq",
     "non_monotonic": false
+   },
+   "32768": {
+    "levels": [
+     {
+      "name": "qcap_len32k_rps002",
+      "rate": 2.0,
+      "status": "pass",
+      "p99": 241.724,
+      "p50": 148.753,
+      "attempts": 1
+     },
+     {
+      "name": "qcap_len32k_rps003p5",
+      "rate": 3.5,
+      "status": "pass",
+      "p99": 294.364,
+      "p50": 149.362,
+      "attempts": 1
+     },
+     {
+      "name": "qcap_len32k_rps004p2",
+      "rate": 4.2,
+      "status": "pass",
+      "p99": 306.775,
+      "p50": 149.827,
+      "attempts": 1
+     },
+     {
+      "name": "qcap_len32k_rps004p6",
+      "rate": 4.6,
+      "status": "pass",
+      "p99": 405.198,
+      "p50": 148.027,
+      "attempts": 1
+     },
+     {
+      "name": "qcap_len32k_rps005",
+      "rate": 5.0,
+      "status": "fail",
+      "p99": 2073.778,
+      "p50": 152.427,
+      "attempts": 1
+     },
+     {
+      "name": "qcap_len32k_rps006p5",
+      "rate": 6.5,
+      "status": "none",
+      "attempts": 0
+     }
+    ],
+    "decision": {
+     "action": "done",
+     "q_cap": 4.6,
+     "bound": "eq",
+     "non_monotonic": false
+    },
+    "q_cap": 4.6,
+    "bound": "eq",
+    "non_monotonic": false
    }
   },
   "qcapfull_len": {
