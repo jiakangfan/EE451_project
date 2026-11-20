@@ -157,13 +157,12 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
 # is shown as a variant.  Highlight = colour and order only; values are exactly as measured.
 OURS_LIGHT, BASE = "#f6b89c", "#a9a8a1"     # Ours-full: light step of the ours hue (also hatched); baselines: gray
 E3_POLS = [  # key, bar label, face colour, hatch
-    ("ours", "P6 ours", ORANGE, None),
-    ("cache", "P3 cache", BASE, None),
-    ("sglang", "P4 SGLang", BASE, None),
-    ("dynamo", "P5 Dynamo", BASE, None),
-    ("cacheroute", "P7 CacheRoute", BASE, None),
-    ("cacheroute_affinity", "P8 no repl.", BASE, None),
-]   # Ours-full / P9 dropped from the figure (owner decision 2026-11-20); mentioned in the report text only
+    ("ours", "Ours\n(P6)", ORANGE, None),
+    ("cache", "Cache\n(P3)", BASE, None),
+    ("sglang", "SGLang\n(P4)", BASE, None),
+    ("dynamo", "Dynamo\n(P5)", BASE, None),
+    ("cacheroute", "CacheRoute\n(P7)", BASE, None),
+]   # owner decisions 2026-11-20: Ours-full / P9 dropped; P8 (no-replication control) belongs to E2, not this figure
 E3_MAIN = ["tw512x16k_drift90_r0.75", "tw512x16k_drift90_r1.0"]
 E3_CFG_LABEL = {"tw512x16k_drift90_r0.75": "two hot docs (512 + 16K), rotating every 90 s",
                 "tw512x16k_drift90_r1.0": "two hot docs (512 + 16K), rotating every 90 s",
@@ -253,7 +252,7 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
     cfgs = E3_MAIN      # owner decision 2026-11-20: tw configs only (lenmix stopped, no P6 run there)
     load = {**E3_DESIGN_LOAD, **load_info("E3")}
     n_pol = len(E3_POLS)
-    fig, axes = plt.subplots(1, len(cfgs), figsize=(5.6 * len(cfgs), 4.8), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(cfgs), figsize=(5.2 * len(cfgs), 4.2), sharey=True, squeeze=False)
     have = 0
     for ax, cfg in zip(axes[0], cfgs):
         x = np.arange(n_pol)
@@ -275,23 +274,17 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
         ax.set_ylim(0.1, 60)
         ax.set_xlim(-0.6, n_pol - 0.4)
         ax.axhline(2.0, color=INK2, lw=1, ls=":")
-        ax.set_xticks(x, [lab for _, lab, _, _ in E3_POLS], rotation=35, ha="right")
+        ax.set_xticks(x, [lab for _, lab, _, _ in E3_POLS])
         ax.get_xticklabels()[0].set_fontweight("bold")
         ax.grid(axis="x", visible=False)
-        ax.set_title(E3_CFG_LABEL[cfg], loc="left", fontsize=11, color=INK, pad=34)
-        ax.text(0, 1.015, _load_text(load[cfg]), transform=ax.transAxes, fontsize=9, color=INK2, va="bottom")
+        lv = load[cfg]
+        ax.set_title(f"Load {float(lv['level'])} x capacity ({lv['rate']:.1f} req/s)", loc="left", fontsize=11, color=INK)
     axes[0][0].set_ylabel("P99 TTFT (s, log scale)")
-    fig.suptitle("Hot-prefix workloads (E3, seed 0 for every policy): P99 time to first token, lower is better "
-                 "(dotted line = SLO 2 s)", x=0.01, ha="left", fontsize=12, color=INK)
+    fig.suptitle("P99 time to first token with two hot documents (512 + 16K tokens) - lower is better",
+                 x=0.01, ha="left", fontsize=12, color=INK)
     fig.tight_layout()
-    fig.text(0.01, -0.02,
-             "Benchmark: our synthetic generator (load_gen.py, configs/E3.yaml): 44 docs, lengths 16K/512/2K/8K, Zipf s = 1.2;\n"
-             "hot docs 512 = 40% and 16K = 35% of requests, swapped every 90 s; request = doc prefix + 256-token question,\n"
-             "1 output token; Poisson arrivals, 330 s per run. Setup: Qwen3-8B, vLLM 0.31.0, 3x RTX 6000 Ada, 1 worker per GPU.\n"
-             "Load = level x 3 GPUs x q_cap (q_cap = 11.36 req/s per GPU for this length mix, measured in E0).\n"
-             "P3 = GPU with most cache; P4/P5 = our re-implementations of SGLang-/Dynamo-style routing;\n"
-             "P6 = per request, pick GPU with lowest predicted TTFT; P7 = CacheRoute (30 s replication plan); P8 = P7 without copies.",
-             ha="left", va="top", fontsize=8.5, color=INK2)
+    fig.text(0.01, -0.01, "Synthetic workload, Qwen3-8B on 3 GPUs, seed 0.  Dotted line = 2 s SLO.",
+             ha="left", va="top", fontsize=9, color=INK2)
     fig.savefig(out, dpi=160, bbox_inches="tight")
     print(out, f"(bars with data: {have}/{len(cfgs) * n_pol}, seed 0)")
     return e3
