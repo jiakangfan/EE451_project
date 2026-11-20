@@ -285,13 +285,12 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
                  "(dotted line = SLO 2 s)", x=0.01, ha="left", fontsize=12, color=INK)
     fig.tight_layout()
     fig.text(0.01, -0.02,
-             "Benchmark: our synthetic generator (load_gen.py, configs/E3.yaml) - 44 docs, lengths 16K/512/2K/8K, "
-             "Zipf s = 1.2; hot docs: 512 = 40%, 16K = 35% of requests, swapped every 90 s; each request = doc prefix "
-             "+ 256-token question, 1 output token; Poisson arrivals, 330 s/run.\n"
-             "Setup: Qwen3-8B, vLLM 0.31.0, 3x RTX 6000 Ada (1 worker per GPU). Load = level x 3 GPUs x q_cap "
-             "(q_cap = 11.36 req/s/GPU for this length mix, measured in E0). "
-             "P3 = most cached GPU; P4/P5 = our re-implementations of SGLang/Dynamo-style routing; "
-             "P6 = per-request predicted-TTFT choice; P7 = CacheRoute (30 s replication plan); P8 = P7 without copies.",
+             "Benchmark: our synthetic generator (load_gen.py, configs/E3.yaml): 44 docs, lengths 16K/512/2K/8K, Zipf s = 1.2;\n"
+             "hot docs 512 = 40% and 16K = 35% of requests, swapped every 90 s; request = doc prefix + 256-token question,\n"
+             "1 output token; Poisson arrivals, 330 s per run. Setup: Qwen3-8B, vLLM 0.31.0, 3x RTX 6000 Ada, 1 worker per GPU.\n"
+             "Load = level x 3 GPUs x q_cap (q_cap = 11.36 req/s per GPU for this length mix, measured in E0).\n"
+             "P3 = GPU with most cache; P4/P5 = our re-implementations of SGLang-/Dynamo-style routing;\n"
+             "P6 = per request, pick GPU with lowest predicted TTFT; P7 = CacheRoute (30 s replication plan); P8 = P7 without copies.",
              ha="left", va="top", fontsize=8.5, color=INK2)
     fig.savefig(out, dpi=160, bbox_inches="tight")
     print(out, f"(bars with data: {have}/{len(cfgs) * n_pol}, seed 0)")
