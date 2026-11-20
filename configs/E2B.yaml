@@ -1,0 +1,25 @@
+# E2B: capacity-pressure variant of E2 (only if E2 lands in branch B; PLAN D1c).
+#
+#   num_docs = round(x * n_workers * C / (L + 256)), x = working set / TOTAL KV capacity   PLACEHOLDER(E0)
+#              example C = 170000, 3 workers: 512 -> 664 (x=1.0), 996 (x=1.5); 8K -> 60, 91
+#   x = 0.5 is E2 itself (1.5 x single = 0.5 x total): not rerun, reuse the E2 results.
+#   working_set_target is relative to ONE GPU, so x = 1.0 -> 3.0 and x = 1.5 -> 4.5.
+#   Zipf 0.8 only (flatter tail = more live documents = more pressure).  Under pressure 0.75 may
+#   already overload; then rerun with --rate and note it.
+#   num_req = ceil50(max(1000, rate_rps * 330)) -> duration_s: 330
+experiment: E2B
+model: Qwen/Qwen3-8B
+n_workers: 3
+slo_ms: 2000
+warmup_frac: 0.10
+q_len: 256
+control_period_s: 30
+cost_model: configs/cost_model_v0.yaml
+calibration_from: configs/E0.yaml
+configs:
+  - {name: len512_s0.8_w0.6_r0.75_ws1.0, num_docs: 664, prefix_len: 512, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 3.0, expect_replication: true}
+  - {name: len512_s0.8_w0.6_r0.75_ws1.5, num_docs: 996, prefix_len: 512, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 4.5, expect_replication: true}
+  - {name: len8k_s0.8_w0.6_r0.75_ws1.0, num_docs: 60, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 3.0, expect_replication: true}
+  - {name: len8k_s0.8_w0.6_r0.75_ws1.5, num_docs: 91, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 4.5, expect_replication: true}
+policies: [cacheroute, cacheroute_affinity]
+seeds: [0, 1, 2]

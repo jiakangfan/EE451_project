@@ -1,0 +1,504 @@
+
+===== PAGE 1 =====
+EE451 Experiment Plan: Cost-Aware Prefix
+Replication
+Nov 19, 2026 · @carl
+概述
+研究问题： 在长前缀、小规模（单节点 3× L40S）的 KV-cache-aware 路由中，只按负载决定前缀
+复制份数的规则（CacheRoute）在什么条件下失效？把冷启动代价算进复制决策，能否降低 P99
+TTFT？
+范围： 按 TA 反馈缩小到 cache locality vs load balancing。不做 P/D 分离和拓扑实验，因为粗算
+KV 传输只占 prefill 的约 8–14%，且 CARC 单节点没有 NVLink。
+两个贡献：
+1. C1： 在长前缀、小规模设置下重新评估 CacheRoute（Meta，2026 年 8 月 preprint）的复
+制规则，测出它失效的条件。不称为"复现"
+，原文主实验是 60× H100 + 70B 模型。
+2. C2： 提出 cost-aware replication：用实测的 prefill 模型判断复制一份前缀是否划算，并与
+CacheRoute 对比。
+假设
+H1（C1）：只看负载的复制在长前缀下失效
+CacheRoute 给每个 key 分配的目标卡数只由请求速率决定：
+```latex
+k_b = \max\left(1, \left\lceil \lambda_b / q_{\mathrm{cap}}
+\right\rceil\right)
+```
+新副本一开始是冷的，第一次请求要付完整的 prefill 代价 prefill
+ms(n, 0)。我们的 Qwen3-8B 实
+_
+测中，8K 前缀冷算约 680 ms，hot 约 43 ms。原文可复用前缀只有约 180 token，冷启动代价可以
+忽略，所以这一点在原文中测不出来。
+-
+-
+预测： 前缀越长，CacheRoute 复制相对单副本 affinity 的 P99 TTFT 收益越小；在 8K 前
+缀、中等负载下，复制收益接近 0 甚至为负；在 ≤ 512 token 前缀下，复制有明显收益。
+证伪条件： 短前缀和长前缀下，复制带来的 P99 TTFT 改善幅度相同。
+===== PAGE 2 =====
+-
+支撑线索： 原文 8B ablation 中，按负载比例复制减轻了不均衡，但没有提升容量，原文未
+解释原因。
+H2（C2）：把冷启动代价算进复制决策更优
+只有当一个控制周期 T 内预计省下的排队时间超过冷启动代价时，才为 key b 增加一份副本：
+```latex
+\lambda_b \cdot T \cdot \left(W_b^{\mathrm{1\,copy}} -
+W_b^{\mathrm{2\,copies}}\right) > \mathrm{prefill\_ms}(n_b, 0)
+```
+其中 W 是由路由器 pending_
+ms 模型估计的每请求平均等待时间，n
+_
+b 是该 key 的前缀长度。
+-
+-
+预测： 在热度倾斜、前缀长度混合（512–16K）的负载下，我们的策略 P99 TTFT ≤
+CacheRoute，且差距随前缀长度差异增大而增大；所有前缀都短且等长时，两者趋同。
+证伪条件： 在长且混合的前缀负载下，相对 CacheRoute 没有改善。
+附带测量（回应 TA）：cost model 在并发下的准确度
+不作为假设，作为 E4 的测量：离线 profile 的 prefill
+_
+ms(n, c) 加上 pending_
+ms，在 continuous
+batching 下的预测误差随负载如何变化，以及有多少调度决策是在误差范围内做出的。
+指标
+主指标用 P99 TTFT 和 SLO 下的最大可持续 QPS，不用 completion time 和 token 吞吐量。原因
+是路由和 cache 命中只影响 prefill，也就是 TTFT；completion time 还包含 decode，而 decode
+和路由无关，会稀释差别。CacheRoute 原文同样以 "p99 SLO 下的 QPS" 为主指标，便于对照。
+指标 定义 测量方式 作用
+P99 TTFT (ms) 请求发出到首个 token 的第 99 百
+分位
+load
+_gen 端计时 主指标
+最大可持续 QPS 满足 P99 TTFT ≤ SLO 的最高到达
+扫 RATE，取最后一个达标点 主指标（"吞吐量"）
+率
+P50 / mean TTFT (ms) 中位数和均值 同上 辅助
+Served KV hit rate (%) 按 token 加权的命中比例：Σ
+cached
+tokens / Σ
+_
+prompt
+tokens
+_
+vLLM usage 中的 cached
+_
+tokens 解释 locality
+===== PAGE 3 =====
+ID P1 P2 P3 P4 P5 P6 P7 指标 负载不均衡度 复制开销 预测误差 路由开销 (ms) 定义 测量方式 作用
+各 worker 累计 prefill 时间的 max
+/ mean
+router 日志 解释 balance
+冷启动次数，以及冷启动花掉的总
+prefill 时间 (ms)
+router 日志 + cached
+的请求
+_
+tokens = 0
+检验 H1/H2
+预测 TTFT 与实测 TTFT 的 MAPE
+和 P90 绝对误差
+router 日志按 req_
+id 对齐
+load
+_gen
+E4，回应 TA
+单次路由决策耗时 router 内计时 健全性检查
+SLO 假设： P99 TTFT ≤ 2000 ms（8K 冷启动约 680 ms，留出排队余量）。如需更严格的值，可改
+为 1000 ms。
+对比策略
+所有策略都在同一个 router.py 里实现，跑在同一组 vLLM worker 上，满足 TA 提出的"同一
+backend、同一 GPU 预算"
+。SOTA 策略是按论文和文档重新实现的版本，slides 里要标明
+"reimplementation"
+。
+策略 类别 决策规则 Round robin 基础 轮流分配 Least load 基础 选 in
+_
+flight 最少的 worker Cache only 基础 选前缀匹配最长的 worker，平局
+选 in
+_
+flight 少的
+SGLang-style SOTA 重实现 负载均衡时走 cache-aware，命
+中率 > 0.5 则选匹配最长的；负载
+不均（差值 > abs 阈值且比值 > rel
+阈值）时走 shortest queue
+Dynamo-style SOTA 重实现 cost = w × 需 prefill 的 block 数 +
+active block 数，block = 16 token
+，w = 1.0
+Ours-v0 我们（单副本） est = pending_
+ms + prefill
+_
+c)，选最小
+ms(n,
+CacheRoute SOTA 重实现，C1 对象 每周期按 λ
+b 排序准入，k
+b =
+_
+_
+max(1, ⌈λ
+_
+b / q_
+cap⌉)，LPT 放置；
+来源
+已实现 rr
+已实现 ll
+已实现 cache
+SGLang router 文档
+Dynamo KV Router 文档
+已实现 ours
+CacheRoute 论文
+===== PAGE 4 =====
+ID P8 P9 策略 类别 决策规则 来源
+周期内在 T(b) 中选最空闲的；未
+准入流量用 power-of-two
+CacheRoute-affinity 消融 同 P7，但强制 k
+_
+b = 1 同上
+Ours-replicate 我们，C2 同 P7 的框架，但复制份数由 H2
+的代价不等式决定
+本项目
+说明： P4 的默认阈值是按请求数设定的（abs = 32）。我们只有 2–3 个 worker、到达率低，默认值
+几乎不会触发，所以同时跑默认值和按我们负载调小的阈值（例如 abs = 2）两个版本。真实
+Dynamo 前端可作为可选的健全性检查，不进主表。
+实验设置
+项目 设定 备注
+硬件 CARC 单节点 3× L40S 48 GB，每
+卡 1 个 vLLM worker
+拿不到 3 卡时退回 2 卡，并在结
+果中注明
+模型 Qwen3-8B，BF16 与已有 profile 数据一致
+软件 vLLM（固定版本）+ 自研 FastAPI
+router
+记录 pip freeze、驱动、CUDA
+版本
+vLLM 配置 开启 prefix caching；固定
+gpu
+_
+memory_
+utilization 和
+max
+num
+batched
+tokens
+_
+_
+_
+从启动日志记录 KV cache 容量（
+token 数）
+前缀（key） 随机数字串，Qwen 分词下 1 位数
+字 = 1 token
+已由 real
+ttft 验证 tokens = n
+_
+请求 前缀 + 256 token 随机问题，
+max
+tokens = 1
+_
+聚焦 TTFT
+到达过程 Poisson，速率 RATE 扫描
+热度分布 Zipf，倾斜参数 s ∈ {0, 0.8, 1.2} s = 0 即均匀
+前缀长度 {512, 2K, 8K}，以及混合 {512, 2K,
+8K, 16K}
+E2 / E3
+文档数 使工作集约为单卡 KV 容量的 1.5
+倍
+由 E0 测出的容量反推
+===== PAGE 5 =====
+策略 P99 TTFT (ms) P1 Round robin
+P2 Least load
+项目 设定 备注
+Cost model prefill
+_
+ttft
+8b
+ms(n, c) 拟合自
+13955170.txt
+_
+_
+已有
+可复现规则（每条都要遵守）：
+1. 每种策略使用完全相同的请求序列（固定 seed）。
+2. 每次运行前重启所有 vLLM worker，清空 prefix cache，避免前一个策略暖好的 cache 被
+后一个策略捡到。
+3. 前 10% 的请求作为 warm-up，不计入指标。
+4. 每个配置跑 3 个 seed，报告均值 ± 标准差。
+5.
+fake_worker.py 只用于调试 router 逻辑，不产生任何报告数字。它用的就是 prefill
+ms
+_
+本身，拿它验证 cost model 是循环论证。
+实验与结果表
+E0 标定（其余实验的前提）
+测出 KV 容量和单卡负载拐点 q_
+cap（单 worker 下扫 RATE，P99 TTFT 超过 SLO 前的最高 RATE）
+，并在单 worker 并发下复核 prefill
+ms。
+_
+参数 值 来源
+每卡 KV 容量 (token) vLLM 启动日志
+每卡可放 8K 文档数 容量 / 8448
+q_
+cap，8K 前缀 (req/s) 单卡 RATE 扫描
+q_
+cap，512 前缀 (req/s) 单卡 RATE 扫描
+并发下 prefill
+ms MAPE (%) 单卡 RATE 扫描
+_
+E1 基础与 SOTA 对比
+设定：8K 前缀，Zipf s = 0.8，工作集 = 1.5× 单卡容量；RATE 扫 4 档（0.25 / 0.5 / 0.75 / 1.0 × 3 卡
+总 q_
+cap），下表填中等负载（0.75）那一档。
+P50 TTFT (ms) 最大 QPS @ SLO KV hit (%) 不均衡度
+===== PAGE 6 =====
+前缀长度 512 512 2K 2K 8K 8K 策略 P99 TTFT (ms) P50 TTFT (ms) 最大 QPS @ SLO KV hit (%) 不均衡度
+P3 Cache only
+P4 SGLang-style（默认 / 调小阈
+值）
+P5 Dynamo-style
+P6 Ours-v0
+E2 检验 H1：前缀长度对 CacheRoute 复制的影响
+设定：负载固定在 0.75 × 总 q_
+cap，扫前缀长度 × Zipf。Δ = P7 相对 P8 的 P99 TTFT 改善（%），正
+数表示复制有帮助。
+Zipf s P8 affinity P99 (ms) P7 CacheRoute P99 (ms) Δ (%) 冷启动次数 冷启动总时间 (ms)
+0.8
+1.2
+0.8
+1.2
+0.8
+1.2
+H1 成立的样子：Δ 随前缀长度增大而下降，在 8K 时接近 0 或为负。
+E3 检验 H2：cost-aware 复制
+设定：混合前缀长度 {512, 2K, 8K, 16K}，Zipf s = 1.2，RATE 扫 4 档。
+策略 P99 TTFT (ms) 最大 QPS @ SLO KV hit (%) 复制次数 冷启动总时间 (ms)
+P6 Ours-v0
+P7 CacheRoute
+P8 CacheRoute-affinity
+P9 Ours-replicate
+对照组：同一设置但所有前缀均为 512，预期 P7 与 P9 趋同。
+===== PAGE 7 =====
+E4 cost model 准确度（回应 TA）
+复用 E1 中 P6 的运行日志，不需要额外跑。
+差的决策占比。
+"噪声决策"
+= 两个 worker 的估计差小于 P90 绝对误
+RATE（× 总 q_
+cap） MAPE (%) P90 绝对误差 (ms) 噪声决策占比 (%)
+0.25
+0.5
+0.75
+1.0
+主图： 各策略 P99 TTFT 随 RATE 变化的折线图（E1、E3 各一张）；E2 的 Δ 随前缀长度变化的折线
+图；E4 的预测值 vs 实测值散点图。
+完整流程与情况预案
+我最担心的不是结果为负，而是复制根本不会被触发：Zipf s = 1.2、24 篇文档时，最热文档约占
+34% 流量；总负载取 0.75 × 3 × q_
+cap 时，它只有约 0.76 × q_
+cap，按 CacheRoute 公式 k = 1，P7
+会退化成 P8。所以 E2、E3 必须加一个"巨鲸 key"（单篇文档占 40–60% 流量），这一点下面作为
+前置检查。另外，冷启动只是每个副本一次性的代价，热 key 在一个 30 s 周期内会有几十个请求
+来摊薄它，因此纯冷启动版本的 H1 被证伪的可能性不小，下面的预案把这种情况当作主要分支
+之一
+。
+概率是我基于已有数据的主观估计，用来排优先级，不是结论。
+E0 标定
+结果 估计概率 判断标准 调整
+容量在预期内 高 每卡 KV 约 16–18 万 token，约 20
+篇 8K 文档
+按实测值设文档数
+q_
+cap 不唯一 很可能 命中全热时一个 8K 请求约 43 ms
+，全冷约 680 ms，拐点相差十几
+倍
+q_
+cap 按"单 worker + affinity"的
+混合负载测，分前缀长度各测一次
+，并在报告中写明定义
+并发下 prefill
+15%）
+ms 误差小（MAPE <
+中 单卡并发 1/2/4/8 时的实测 vs 预
+保持原系数
+_
+测
+误差中等（15–40%） 中 同上 加一个并发项重新拟合，新旧两版
+都报告
+===== PAGE 8 =====
+结果 估计概率 判断标准 调整
+误差大（> 40%）或系统性偏差 低到中 同上 用并发 profile 数据重新拟合整个
+模型，P6、P9 改用新模型，旧模型
+的失败作为 E4 的结果
+只拿到 2 张卡 未知 节点分配结果 R = 2 继续，复制份数上限为 2，在
+结论中注明
+完全拿不到 GPU 低 周五前无节点 用离散事件模拟器跑 E1–E3，参数
+用已有 profile，结果明确标为模
+拟
+E1 基础与 SOTA 对比
+结果 估计概率 判断标准 调整
+预期结果：cache-aware 类（
+P3–P6）明显优于 P1、P2，且彼此
+接近
+约 55% P99 差距 > 2×，P3–P6 之间差距
+在 seed 方差内
+作为 baseline 图，进入 E2
+所有策略几乎一样 约 15% 各策略 P99 差 < 10% 工作集放进了单卡或负载太低：按
+E0 的容量把工作集调到 1.5–2×，
+提高 RATE
+P6 比 P3 或 P5 差 约 20% P6 的 P99 显著更高 先查 E4：模型误差导致选错卡。这
+是 TA 关心的点，如实报告并转为
+E4 的主结论
+P2 在高倾斜、高负载下胜过
+cache 类
+约 10–20% 高负载档 P2 的 P99 最低 正面发现：说明热点聚集需要分流
+，直接作为 E2/E3 的动机
+高负载下全部过载 中 所有策略 P99 超出 SLO 数倍 舍弃过载档，只保留 SLO 附近的
+RATE
+E2 检验 H1
+前置检查： 运行前先离线算出每个周期的 k
+b。若所有 k
+_
+_
+b = 1，必须提高巨鲸 key 的流量份额，
+直到 k
+b ≥ 2，否则 E2 没有意义。
+_
+结果 估计概率（加巨鲸后） 判断标准 调整
+A：H1 成立 约 30% Δ 随前缀长度下降，8K 时 ≤ 0 按原计划进入 E3
+===== PAGE 9 =====
+结果 估计概率（加巨鲸后） 判断标准 调整
+B：复制一直有用，与长度无关（H1
+被证伪）
+约 45% 各长度 Δ 都显著为正 说明冷启动被摊薄了。加一个容量
+压力维度：工作集 = 0.5 / 1.0 /
+1.5× 总容量。
+一份 8K 副本约 1.2
+GB，约占单卡 KV 的 5%，会挤掉
+其他文档。把 H1 改为"复制的主
+要代价是挤占容量，而不是冷启
+动"
+，在高容量压力下重测
+C：结果被噪声淹没 约 25% seed 间方差大于 Δ 每个点加到 5 个 seed、请求数加
+倍；仍不显著就报告"小规模下无
+可测差异"
+E3 检验 H2
+结果 估计概率 判断标准 调整
+A：P9 优于 P7 约 30% P99 下降或最大 QPS 上升超出方
+主要贡献成立
+差
+B：P9 与 P7 相同 约 45% 差距在方差内 先统计两者有多少比例的复制决
+策不同。若几乎相同，说明代价项
+在该区间不改变决策，报告"代价
+项在什么参数下才会改变决策"
+，
+作为边界刻画
+C：P9 比 P7 差 约 25% P9 的 P99 更高 多半是模型低估了排队收益导致
+复制不足：对照 E4 的误差，加一
+个保守版本（阈值乘 0.5）再测
+E2 走了 B 分支 视 E2 而定 — H2 的代价项改为"挤占容量导致
+的额外未命中"
+，在高容量压力设
+定下比较 P9 与 P7
+E4 cost model 准确度
+结果 估计概率 判断标准 调整
+A：各负载下都准 约 25% MAPE < 15% 一页说明模型可靠，加强 P6、P9
+的可信度
+B：误差随负载上升 约 55% 低负载准，高负载 MAPE 明显变
+大
+主要的预期结果：标出模型开始失
+效的负载，并报告噪声决策占比
+===== PAGE 10 =====
+结果 估计概率 判断标准 调整
+C：低负载就不准 约 20% 低负载 MAPE > 30% profile 条件和实际不符（例如 256
+token 问题或 chunked prefill）：用
+E0 并发数据重新拟合
+最低可交付版本
+如果时间或 GPU 不够，周二至少要有：E0 的容量和 q_
+cap，E1 的单 seed RATE 扫描，E2 的 8K
+与 512 两个点，以及 E4 的误差曲线。四者都来自真机，足够支撑"问题、基线、一个检验、一个
+TA 关心的分析"这条主线。
+流程总览
+[embedded content: 实验流程 · 3 个判断点，E2 的 3 个分支]
+三个判断点（GPU、策略差距、k
+，周二都有可交付的结果。
+b）都先在便宜的地方拦住问题；真正的分岔在 E2，无论哪个分支
+_
+给 agent 的执行说明
+代码在 repo EE451_project（已有 router.py、load
+_gen.py、real
+_
+ttft.py、fake
+_
+worker.py）。按顺
+序完成：
+1. router.py
+1. worker 列表改为由环境变量传入，支持 2–3 个 worker。
+2. 从 HTTP header X-Doc-Key 读取 key（文档 id）和 X-Req-Id，不要往请求 body
+里加字段，以免 vLLM 拒收。
+3. 每次决策写一行 JSONL：时间戳、req_
+id、key、policy、选中的 worker、每个
+worker 的 est、in
+_
+flight、pending_
+ms、决策耗时。
+4. 新增策略 P4、P5、P7、P8、P9（规则见"对比策略"表）。P7/P8/P9 的 λ
+b 用上一个控
+_
+制周期（T = 30 s）的计数估计，第一个周期用 power-of-two。
+2. load
+_gen.py
+1. 支持 Zipf 热度（参数 s）和混合前缀长度。
+2. 请求带上 X-Doc-Key、X-Req-Id 两个 header，并加 stream_options:
+{include_usage: true}，记录 prompt
+tokens 和 cached
+tokens（参考
+_
+_
+real
+_
+ttft.py）。
+3. CSV 列：req_
+id, t, key, prefix
+len, ttft
+_
+_
+ms, prompt
+tokens, cached
+tokens。
+_
+_
+2. run
+matrix.sl（Slurm 脚本）：对每个 (实验, 配置, 策略, seed)：启动 3 个 vLLM worker（端
+_
+口 8001–8003，各自 CUDA
+VISIBLE
+DEVICES）→ 轮询 /health → 以对应 POLICY 启动
+_
+_
+router → 跑 load
+_gen → 关闭全部进程。结果存到 results/<实验>/<配置>/<策略
+>
+_seed<k>.csv，router 日志同名 .jsonl。
+3. analyze.py：按 req_
+id 对齐 CSV 和 JSONL，去掉前 10% warm-up，计算"指标"表中所有
+指标，填充上面的结果表并输出折线图和散点图。
+===== PAGE 11 =====
+4. 执行顺序： E0 → E1 → E2 → E3。E4 不需要额外运行。每完成一个实验就提交结果，不要
+等全部跑完。
+禁止事项： 不用 fake
+worker 产生报告数字；不跨策略复用同一组未重启的 worker；不修改已拟
+_
+合的 prefill
+ms 系数，除非 E0 显示需要重新拟合，且要单独记录。
+_
+周二前的优先级与风险
+周日前必须完成 E0、E1、E2；E3 有初步结果即可；E4 由 E1 日志直接得出。
+运行预算（粗估）： 每次运行含 worker 重启约 4 分钟。完整矩阵 E1 约 84 次、E2 约 36 次、E3 约
+50 次，合计约 11–12 个节点小时。时间不够时，RATE 扫描先只跑 1 个 seed，只在中等负载点跑
+满 3 个 seed。
+风险 影响 应对
+拿不到 3× L40S 节点 复制和 LPT 的选择空间更小 退回 2 卡，结果中注明；提前排队
+申请资源
+E2 测不出 H1 C2 失去动机 如实报告"小规模下 CacheRoute
+复制规则表现良好"
+，C2 改为在混
+合长度负载下的补充探索
+工作集放进单卡 各策略结果趋同 按 E0 实测容量重设文档数
+vLLM 拒收自定义字段 请求失败 key 只通过 HTTP header 传递
+运行排队时间长 来不及出结果 把 E1–E3 合并成一个 sbatch 作
+业连续执行

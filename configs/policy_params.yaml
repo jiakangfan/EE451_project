@@ -1,0 +1,32 @@
+# Fixed per-policy POLICY_PARAMS (merged by scripts/run_one.sh into the POLICY_PARAMS JSON:
+# router reserved keys < P7-P9 run keys < this file's entry for the policy < --policy-params).
+# Changing this file changes the experiment conditions; key names must match the policy's
+# PARAMS (see policies/*.py), unknown keys make the router refuse to start.
+#
+# Router-level reserved keys (any policy; defaults shown, legacy value in brackets):
+#   cache_model: lru [prefix]   kv_capacity_tokens: null (E0 fills in)   kv_block_tokens: 16
+#   tie_break: random [first]   tie_seed: 0 (run_one.sh sets = seed)     pending_snap_zero: true [false]
+rr: {}
+ll: {}
+cache: {}
+ours: {}
+sglang:
+  cache_threshold: 0.5
+  balance_abs_threshold: 32
+  balance_rel_threshold: 1.0001
+  low_match_fallback: min_cache
+sglang_tuned:
+  cache_threshold: 0.5
+  # PLACEHOLDER (contract example value). PLAN D7: fix by a pre-registered rule before E1
+  # (e.g. P90 of P2's per-worker in_flight at the 0.75 load level, floored, >= 1), then freeze.
+  balance_abs_threshold: 2
+  balance_rel_threshold: 1.0001
+  low_match_fallback: min_cache
+dynamo:
+  overlap_score_weight: 1.0
+  block_size: 16
+  prefill_scope: potential
+  active_dedup: true
+cacheroute: {}
+cacheroute_affinity: {}
+ours_replicate: {}

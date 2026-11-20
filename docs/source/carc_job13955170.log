@@ -1,0 +1,63 @@
+# CARC 作业 13955170 的输出（产生 ttft_8b_13955170.txt 的那次 profile），由 repo 所有者从 CARC 取回，原样保存。
+# 2026-11-10，节点 b17-14.hpc.usc.edu，1× L40S。vllm 指标行里的长 model_name 标签已原样保留。
+Tue Nov 10 09:41:59 PST 2026
+b17-14.hpc.usc.edu
+Tue Nov 10 09:41:59 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.159.04             Driver Version: 580.159.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA L40S                    On  |   00000000:C4:00.0 Off |                    0 |
+| N/A   37C    P0             60W /  350W |       0MiB /  46068MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+n i tokens cold_ms cold_cached hot_ms hot_cached
+1024 0 1024 77.3 0 30.4 1008
+1024 1 1024 77.4 0 29.7 1008
+1024 2 1024 76.7 0 29.7 1008
+1024 3 1024 77.4 0 29.4 1008
+1024 4 1024 77.0 0 29.5 1008
+2048 0 2048 147.6 0 31.7 2032
+2048 1 2048 148.0 0 31.6 2032
+2048 2 2048 148.3 0 31.5 2032
+2048 3 2048 148.4 0 31.6 2032
+2048 4 2048 148.1 0 31.6 2032
+4096 0 4096 311.4 0 35.9 4080
+4096 1 4096 311.1 0 35.4 4080
+4096 2 4096 310.1 0 36.1 4080
+4096 3 4096 312.7 0 35.5 4080
+4096 4 4096 310.6 0 35.3 4080
+8192 0 8192 679.7 0 42.9 8176
+8192 1 8192 677.4 0 42.8 8176
+8192 2 8192 677.1 0 42.6 8176
+8192 3 8192 679.1 0 42.7 8176
+8192 4 8192 679.4 0 43.0 8176
+16384 0 16384 1591.6 0 57.2 16368
+16384 1 16384 1593.4 0 57.7 16368
+16384 2 16384 1597.7 0 57.2 16368
+16384 3 16384 1594.4 0 57.1 16368
+16384 4 16384 1606.4 0 57.8 16368
+vllm:kv_cache_usage_perc{engine="0",model_name="/home1/jiakangf/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 0.0
+vllm:prefix_cache_queries_total{engine="0",model_name="/home1/jiakangf/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 317540.0
+vllm:prefix_cache_queries_created{engine="0",model_name="/home1/jiakangf/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 1.7943325585958107e+09
+vllm:prefix_cache_hits_total{engine="0",model_name="/home1/jiakangf/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 158320.0
+vllm:prefix_cache_hits_created{engine="0",model_name="/home1/jiakangf/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 1.7943325585958228e+09
+vllm:external_prefix_cache_queries_total{engine="0",model_name="/home1/jiakangf/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 0.0
+vllm:external_prefix_cache_queries_created{engine="0",model_name="/home1/jiakangf/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 1.794332558595834e+09
+vllm:external_prefix_cache_hits_total{engine="0",model_name="/home1/jiakangf/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 0.0
+vllm:external_prefix_cache_hits_created{engine="0",model_name="/home1/jiakangf/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 1.7943325585958474e+09
+vllm:cache_config_info{_block_size_resolved="True",block_size="16",cache_dtype="auto",effective_attention_block_size="16",enable_mamba_shared_prefix_checkpoint="False",enable_prefix_caching="True",engine="0",gpu_memory_utilization="0.92",is_attention_free="False",kv_cache_dtype_skip_layers="[]",kv_cache_layout="None",kv_cache_max_concurrency="4.3859375",kv_cache_memory_bytes="None",kv_cache_size_tokens="179648",kv_offloading_backend="native",kv_offloading_size="None",kv_sharing_fast_prefill="False",mamba_block_size="None",mamba_cache_dtype="auto",mamba_cache_mode="none",mamba_page_size_padded="None",mamba_ssm_cache_dtype="auto",num_cpu_blocks="None",num_gpu_blocks="11228",num_gpu_blocks_override="None",prefix_cache_retention_interval="0",prefix_caching_hash_algo="sha256",prefix_match_unit="None",replayssm_buffer_len="16",skip_page_size_padded="None",sliding_window="None",swa_bounded_replay="True",use_kda_recoverssm="False",use_replayssm="False",user_specified_block_size="False",user_specified_mamba_block_size="False"} 1.0
+pid, used_gpu_memory [MiB]
+2720776, 42422 MiB
+Tue Nov 10 09:42:54 PST 2026

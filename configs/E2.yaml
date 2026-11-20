@@ -1,0 +1,30 @@
+# E2 (H1): prefix length x Zipf, load fixed at 0.75 x total q_cap, one whale document.
+#
+#   num_docs    = round(1.5 * C / (L + 256))                                   PLACEHOLDER(E0)
+#                 example C = 170000: 512 -> 332, 2K -> 111, 8K -> 30
+#   whale_share = 1.35 / (0.75 * n_workers) = 0.6 with 3 workers (whale arrival rate 1.35 x q_cap,
+#                 k_b = 2; plan 03 Q11 needs >= 0.51 at this level).  With 2 workers it would be 0.9.
+#   num_req     = ceil50(max(1000, rate_rps * 330)) -> duration_s: 330 (10 controlled periods)
+#
+# Optional, default OFF (PLAN 5a / D1a): hotspot drift.  To try it in the pilot add e.g.
+#   drift_period_s: 90, drift_mode: hot
+# to a config line (and give it a new name, e.g. len8k_s1.2_w0.6_r0.75_drift90): every 90 s the
+# whale role moves to a different (never-hot-before) document of the same length.
+experiment: E2
+model: Qwen/Qwen3-8B
+n_workers: 3
+slo_ms: 2000
+warmup_frac: 0.10
+q_len: 256
+control_period_s: 30
+cost_model: configs/cost_model_v0.yaml
+calibration_from: configs/E0.yaml
+configs:
+  - {name: len512_s0.8_w0.6_r0.75, num_docs: 332, prefix_len: 512, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
+  - {name: len512_s1.2_w0.6_r0.75, num_docs: 332, prefix_len: 512, zipf_s: 1.2, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
+  - {name: len2k_s0.8_w0.6_r0.75, num_docs: 111, prefix_len: 2048, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
+  - {name: len2k_s1.2_w0.6_r0.75, num_docs: 111, prefix_len: 2048, zipf_s: 1.2, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
+  - {name: len8k_s0.8_w0.6_r0.75, num_docs: 30, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
+  - {name: len8k_s1.2_w0.6_r0.75, num_docs: 30, prefix_len: 8192, zipf_s: 1.2, whale_share: 0.6, rate: 0.75, rate_unit: x_total_qcap, duration_s: 330, working_set_target: 1.5, expect_replication: true}
+policies: [cacheroute, cacheroute_affinity]
+seeds: [0, 1, 2]

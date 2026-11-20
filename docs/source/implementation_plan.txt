@@ -1,0 +1,399 @@
+
+===== PAGE 1 =====
+EE451 Implementation Plan
+Nov 19, 2026 · @carl
+目标与交付物
+在现有 repo（EE451_project）上扩展出一套可复现的实验系统：3 个 vLLM worker + 自研
+router + 负载生成器 + Slurm 编排 + 分析脚本，用来跑理论文档中的 E0–E4。本文只写计划，不
+写代码，由 code agent 实现。
+交付物：
+1. 扩展后的 router，支持 9 种路由策略和逐决策日志。
+2. 负载生成器，支持合成负载和真实 trace 回放。
+3.
+一键运行单次实验和整个实验矩阵的 Slurm 脚本。
+4. 分析脚本，输出理论文档中各结果表和图。
+5.
+results/ 下的原始数据和 docs/RUNBOOK.md（如何复现）。
+完成标准： 任意一个实验配置，用一条命令就能在 CARC 上从零跑完并产出结果表；同一配置重
+跑两次，P99 TTFT 差异在 10% 以内。
+依赖包、工具与 benchmark
+所有版本在阶段 0 固定后写入 env/versions.txt，之后不再升级。vLLM 版本必须与已有
+profile（ttft
+8b
+13955170.txt）所用版本一致。
+_
+_
+Python 包
+包 用途 版本要求
+vllm 推理后端，开启 prefix caching 与已有 profile 相同；需支持
+Qwen3
+torch vLLM 依赖 随 vLLM 安装，不单独指定
+fastapi、uvicorn router 服务 已在用
+httpx router 转发、负载生成器发请求 已在用
+numpy、scipy Zipf 采样、曲线拟合、统计检验 任意近期版本
+pandas 结果汇总、表格输出 任意近期版本
+===== PAGE 2 =====
+包 用途 版本要求
+matplotlib 画图 任意近期版本
+pyyaml 实验矩阵配置文件 任意近期版本
+transformers 只用 Qwen3 tokenizer，给真实
+trace 计 token 数
+与 vLLM 兼容的版本
+datasets、huggingface
+_
+hub 下载 LMCache agentic traces 任意近期版本
+pytest router 逻辑单元测试 任意近期版本
+系统工具
+工具 用途
+Slurm（sbatch、salloc） 在 CARC 申请 3× L40S 节点并批量运行
+uv 或 Apptainer 构建 Python 环境。CARC 系统 glibc 较旧，若
+vLLM wheel 装不上，改用 Apptainer 容器
+nvidia-smi 记录 GPU 型号、驱动、拓扑
+git 每次运行记录 commit hash，保证可追溯
+Benchmark 与参考实现
+名称 用途 用在哪里
+自研合成负载（load
+_gen.py 扩展） 主实验负载：可控的前缀长度、
+Zipf 倾斜、巨鲸 key
+E0–E3
+vLLM benchmark CLI 单 worker 吞吐和延迟的健全性检
+查，验证我们的计时与官方工具一
+致
+阶段 0
+LMCache agentic traces 真实多轮长前缀负载，验证结论在
+真实数据上成立
+E3 补充
+PrefixBench-H100 负载设计和评估方法的参考，不直
+接运行
+写报告时参考
+vLLM Production Stack router round-robin、prefix-aware 策略
+的参考实现
+P1–P3 对照
+===== PAGE 3 =====
+名称 用途 用在哪里
+KVRouting（ICLR 2026） 与我们 P6 思路相近的学术方法，
+可选移植为额外 baseline
+可选 P10
+CacheRoute 论文 无公开代码，按论文 Algorithm 1
+重新实现
+P7、P8
+目标代码结构
+保留现有文件的位置和接口，在旁边新增目录。fake_worker.py 只用于单元测试，不进入任
+何实验流程。
+路径 状态 内容
+router.py 修改 入口不变；策略移到 policies/
+，增加日志和 header 解析
+policies/ 新增 每个策略一个模块，P1–P9（可选
+P10），统一接口：输入请求和各
+worker 状态，输出选中的 worker
+cost_model.py 新增 从 router.py 抽出 prefill
+ms(n, c)
+_
+，系数从配置文件读取，便于 E0
+重新拟合后替换
+load_gen.py 修改 增加 Zipf、巨鲸 key、混合前缀长
+度、trace 回放模式，输出新 CSV
+格式
+real_ttft.py 保留 扩展为可指定并发度，用于 E0
+tools/check_kb.py 新增 离线计算给定负载配置下每个周
+期的 k
+b，用于 E2 前置检查
+_
+tools/fit_cost_model.py 新增 用 E0 并发数据重新拟合
+prefill
+ms 系数
+_
+configs/ 新增 每个实验一个 YAML：负载参数、
+策略列表、RATE 档位、seed
+slurm/run_one.sl 新增 单次运行：起 worker → 起 router
+→ 跑负载 → 关闭
+===== PAGE 4 =====
+路径 slurm/run_matrix.sl analysis/analyze.py tests/ results/ docs/RUNBOOK.md 阶段 0 环境搭建
+步骤 0.1 构建环境 0.2 申请节点 0.3 启动 worker 0.4 复现已有 profile 0.5 官方工具校验 0.6 写 RUNBOOK 状态 内容
+新增 按 YAML 遍历所有组合，可断点续
+跑
+新增 对齐日志、算指标、输出表格和图
+新增 用 fake
+worker 测 router 逻辑
+_
+新增 按 实验/配置/策略
+始数据
+seed 存放原
+_
+新增 从零复现的步骤
+要做什么 期望结果
+用 uv 建虚拟环境安装上表的包；
+装不上则改用 Apptainer 镜像
+GPU 节点上能 import vllm；
+env/versions.txt 记录所有包
+版本、驱动、CUDA
+申请单节点 3× L40S；拿不到则
+2× L40S
+nvidia-smi 显示 3 张 L40S，记
+录拓扑到 env/topology.txt
+每张卡起一个 vLLM worker（端口
+8001–8003），开启 prefix
+caching，固定
+gpu
+_
+memory_
+utilization 和
+max
+num
+batched
+tokens
+_
+_
+_
+3 个 /health 均返回成功；从启动
+日志记录每卡 KV cache 容量，预
+计约 16–18 万 token
+在单个 worker 上跑 real
+_
+ttft.py 与 ttft
+8b
+13955170.txt 偏差 ≤
+_
+_
+5%：8K 冷约 680 ms，热约 43 ms
+用 vLLM benchmark CLI 在单
+worker 上跑一组固定负载
+官方工具测得的 TTFT 与我们
+load
+_gen 测得的一致（偏差 ≤
+10%），证明我们的计时可信
+把以上步骤写成可直接执行的说
+明
+新成员按 RUNBOOK 能在 30 分
+钟内把 3 个 worker 跑起来
+===== PAGE 5 =====
+阶段 1 router 扩展
+步骤 要做什么 1.1 worker 数可配置 worker 地址列表从环境变量或配
+置读取
+1.2 请求标识 从 HTTP header 读取 X-Doc-Key
+（文档 id）和 X-Req-Id，不改请求
+body
+1.3 决策日志 每次路由写一行 JSONL：时间戳、
+req_
+id、key、策略名、选中的
+worker、每个 worker 的预测
+TTFT、in
+_
+flight、pending_
+ms、决
+策耗时
+1.4 抽出 cost model prefill
+_
+配置读
+ms 移到独立模块，系数从
+1.5 策略接口 统一的策略接口；把现有 rr、ll、
+cache、ours 迁移为 P1、P2、P3、
+P6
+1.6 新增 SOTA 策略 P4 SGLang-style（默认阈值和调
+小阈值两个版本），P5
+Dynamo-style
+1.7 CacheRoute P7：每 30 s 用上一周期计数估计
+各 key 速率，按速率准入，计算
+k
+b，LPT 放置，周期内在分配集
+_
+合中选最空闲的；未准入 key 走
+power-of-two。P8：同 P7 但 k
+b
+_
+固定为 1
+1.8 我们的策略 P9：框架同 P7，但每增加一份副
+本前判断"周期内省下的排队时间
+> 冷启动代价"
+，满足才复制
+1.9 可选 P10 参考 KVRouting 仓库移植其路由
+策略
+1.10 单元测试 用 fake
+_
+典型场景
+worker 覆盖每个策略的
+期望结果
+2 或 3 个 worker 都能正常转发
+vLLM 正常接收所有请求，无字段
+校验报错
+日志行数等于请求数；单次决策耗
+时 < 1 ms
+默认系数下与现有结果完全一致
+迁移后行为与迁移前一致（单元测
+试对比）
+规则与理论文档"对比策略"表一
+致
+给定已知速率时，生成的路由表
+与手算结果一致
+冷启动代价设为 0 时，P9 退化为
+P7（单元测试验证）
+只在时间允许时做，不阻塞其他步
+骤
+全部通过；测试只验证逻辑，不产
+生实验数字
+===== PAGE 6 =====
+阶段 2 负载生成
+步骤 2.1 参数化合成负载 2.2 负载统计自检 2.3 请求发送 2.4 新 CSV 格式 2.5 k
+b 前置检查 _
+2.6 trace 回放 阶段 3 运行编排
+步骤 3.1 单次运行脚本 3.2 实验矩阵 要做什么 load
+_gen 从 YAML 读取：文档数、
+前缀长度（单一或混合列表）、Zipf
+参数 s、巨鲸 key 流量份额、
+RATE、请求数、seed
+生成后打印实际热度分布和前缀
+长度分布
+每个请求带 X-Doc-Key、
+X-Req-Id header，开启 usage 统
+计
+列：req_
+id、发送时刻、key、前缀
+长度、ttft
+_
+ms、prompt
+tokens、
+_
+cached
+tokens、是否失败
+_
+tools/check
+_
+kb.py 读同一 YAML，
+离线算每个周期的 k
+b
+_
+读取 LMCache agentic traces：一
+个会话作为一个 key，用 Qwen3
+tokenizer 计 token，按原始时间间
+隔回放，可整体缩放速率
+要做什么 run
+one.sl：起 3 个 worker → 轮
+_
+询 /health → 以指定策略起
+router → 跑 load
+_gen → 关闭所
+有进程。每次都重启 worker，清空
+prefix cache
+run
+matrix.sl 读 YAML，遍历 配置
+_
+× 策略 × seed；已有结果的组合自
+动跳过
+期望结果
+同一 seed 生成的请求序列逐字
+节相同
+最热 key 份额与设定值偏差 ≤ 2
+个百分点
+每个请求都拿到 prompt
+_
+和 cached
+tokens
+tokens
+_
+失败请求占比 < 0.5%，否则该次
+运行标记为无效
+E2、E3 的每个配置至少有一个
+key 的 k
+b ≥ 2，否则报错并提示
+_
+调高巨鲸份额
+回放的 token 数与 trace 统计一
+致；能按 RATE 缩放
+期望结果
+单次运行约 4 分钟；产出 CSV、
+JSONL、本次的 git commit hash
+和配置副本
+中断后重新提交能从断点继续，
+不重复已完成的运行
+===== PAGE 7 =====
+步骤 3.3 E0 标定脚本 3.4 cost model 重新拟合 3.5 资源预算 阶段 4 数据分析
+步骤 4.1 数据对齐 4.2 指标计算 4.3 健全性检查 4.4 结果表 4.5 图 要做什么 单 worker 下并发度 1、2、4、8 的
+TTFT 测量；单 worker 的 RATE 扫
+描找 q_
+cap
+若 E0 误差 > 15%，用
+fit
+cost
+_
+_
+model.py 加入并发项重
+新拟合，生成新系数文件
+把 E1–E3 合并成一个长作业连续
+执行，减少排队
+要做什么 按 req_
+id 合并 load
+_gen 的 CSV
+和 router 的 JSONL；去掉前 10%
+warm-up 请求
+按理论文档"指标"表计算
+P99/P50 TTFT、SLO 下最大 QPS
+、按 token 加权的命中率、负载不
+均衡度、复制次数和冷启动总时
+间、预测误差
+自动检查：请求数是否等于设定值
+；rr 的命中率是否接近理论值；失
+败率是否 < 0.5%
+按理论文档 E0–E4 的表格格式输
+出 Markdown 和 CSV
+各策略 P99 TTFT 随 RATE 的折线
+图（E1、E3）；E2 的 Δ 随前缀长度变
+化；E4 预测值 vs 实测值散点图
+期望结果
+输出 KV 容量、按前缀长度分别的
+q_
+cap、并发下 cost model 的误
+差
+新旧两套系数都保留，实验时可通
+过配置切换
+完整矩阵约 11–12 个节点小时；先
+跑每个点 1 个 seed，再补齐到 3
+个
+期望结果
+合并后无缺失行；对不上的请求单
+独列出
+每个 配置 × 策略 输出一行，多
+seed 给出均值 ± 标准差
+任何检查不通过，该次运行标为无
+效并在汇总中提示
+可以直接粘贴进理论文档的空表
+PNG 输出到 results/figures/，可
+直接放进 slides
+===== PAGE 8 =====
+执行顺序与验收
+由 code agent 按依赖顺序自主执行，并在每个关口自行验收：通过就进入下一步，不通过就修复
+后重新验收，不需要等人工确认。不设固定时间节点，原则是越早完成越好，留出时间准备
+presentation。能并行的步骤并行，需要 GPU 的长作业尽量排在夜间。
+顺序 内容 依赖 agent 自行验收的标准
+1 提交 GPU 节点申请；搭环境（0.1） 无 能 import vllm；申请已在队列中
+2a router 扩展（阶段 1） 1 全部单元测试通过；P9 在冷启动
+代价为 0 时退化为 P7
+2b 负载生成（阶段 2） 1 同一 seed 序列一致；E2、E3 配置
+通过 k
+b 前置检查
+_
+3 节点上的环境验证（0.2–0.5） 1，拿到节点 profile 复现偏差 ≤ 5%；与官方
+benchmark 偏差 ≤ 10%
+4 单次运行打通（3.1） 2a、2b、3 一次运行产出合法的 CSV 和
+JSONL，失败率 < 0.5%
+5 E0 标定，必要时重新拟合 cost
+model（3.3、3.4）
+4 得到 KV 容量、q_
+cap、模型误差，
+并据此更新 configs/
+6 E1、E2，先 1 个 seed 5 结果表和图生成，健全性检查全部
+通过
+7 E3，版本由 E2 的结果分支决定 6 同上
+8 补齐到 3 个 seed；可选 trace 回
+6、7 同一配置重跑 P99 差异 ≤ 10%
+放
+9 最终分析输出，E4 由 E1 日志算出 8 所有结果表填满，图可直接放进
+slides
+需要人工介入的情况（只有这三种）： E2 结果出来后，agent 报告落在哪个分支和对应的 E3 方案
+，由团队确认；连续两次修复后仍无法通过同一关口；GPU 节点长时间拿不到，需要决定是否改用
+2 卡或模拟器。
+汇报方式： 每通过一个关口，agent 在 docs/PROGRESS.md 记录完成内容、关键数字和对应的数
+据文件路径。
+如果进度落后： 优先保证 E0、E1、E2、E4 完整，先砍掉 3 seed 补跑和 trace 回放。
+===== PAGE 9 =====
+通用验收规则： 任何报告中的数字都必须来自真实 vLLM 运行，并能追溯到具体的 git commit、
+配置文件和原始数据文件。

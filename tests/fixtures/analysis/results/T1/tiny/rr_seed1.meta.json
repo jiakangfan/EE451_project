@@ -1,0 +1,18 @@
+{
+ "_comment": "SYNTHETIC TEST FIXTURE (plan 06 T11). Hand-written test data; must never appear in reported results.",
+ "synthetic": true,
+ "backend": "fake",
+ "format": "run-1",
+ "experiment": "T1",
+ "config_name": "tiny",
+ "policy": "rr",
+ "seed": 1,
+ "group": "A",
+ "valid": true,
+ "disturbed": false,
+ "n_workers": 2,
+ "rate_rps": 2.0,
+ "num_req": 20,
+ "workload_sha256": "fixture-seed1",
+ "git_commit": "0000000fixture"
+}

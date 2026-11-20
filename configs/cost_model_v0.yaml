@@ -1,0 +1,18 @@
+# Existing prefill cost model (L40S fit). DO NOT EDIT the coefficients (contract rule 5).
+# A refit goes into a NEW file (cost_model_indus_v1.yaml, ...) selected with COST_MODEL.
+# Decimals are written out in full: PyYAML parses some scientific notation as strings.
+name: v0
+form: piecewise_max_v1            # selects the class in cost_model.FORMS
+units: {n: tokens, c: tokens, out: ms}
+fit:                              # informational only; the code does not read it
+  source: ttft_8b_13955170.txt
+  model: Qwen/Qwen3-8B
+  gpu: L40S
+  vllm: 0.31.0
+  concurrency: 1
+coef:
+  floor_base: 28
+  floor_per_tok: 0.0018
+  compute_base: 5
+  per_new_tok: 0.067
+  attn: 0.0000036

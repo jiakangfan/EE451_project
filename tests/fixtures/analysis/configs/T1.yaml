@@ -1,0 +1,22 @@
+# SYNTHETIC TEST FIXTURE (plan 06 T11) -- hand-written test data, never a real experiment.
+experiment: T1
+model: Qwen/Qwen3-8B
+n_workers: 2
+slo_ms: 300
+warmup_frac: 0.10
+q_len: 256
+control_period_s: 30
+configs:
+  - name: tiny
+    num_docs: 3
+    prefix_len: 512
+    zipf_s: 0.0
+    whale_share: 0.0
+    rate: 2.0
+    rate_unit: rps
+    num_req: 20
+policies: [rr]
+seeds: [0, 1]
+calibration:
+  kv_capacity_tokens: 100000
+  q_cap: {512: null, 2048: null, 8192: null, 16384: null}

@@ -1,0 +1,25 @@
+# SMOKE: bring-up only (B1 / fake backend).  Numbers from these runs never go into any report.
+# Tiny runs; control_period_s is 10 s so P7-P9 see several periods quickly.
+# The inline calibration below is FAKE (q_cap 2.0 for every length) so that rate_unit x_total_qcap
+# and P7 replication can be exercised before E0; it is deliberately not taken from configs/E0.yaml.
+#   smoke_8k_whale: whale rate 0.6 * 4 = 2.4 rps > fake q_cap 2.0 -> k_b = 2 (replication triggers)
+#   smoke_8k_drift: same, with the whale role moving to another document every 30 s
+#   smoke_512_fake: short prefixes, for the fake_worker backend
+experiment: SMOKE
+model: Qwen/Qwen3-8B
+n_workers: 3
+slo_ms: 2000
+warmup_frac: 0.10
+q_len: 256
+control_period_s: 10
+cost_model: configs/cost_model_v0.yaml
+configs:
+  - {name: smoke_8k_rps2, num_docs: 30, prefix_len: 8192, zipf_s: 0.8, whale_share: 0.0, rate: 2, rate_unit: rps, num_req: 200}
+  - {name: smoke_8k_whale, num_docs: 30, prefix_len: 8192, zipf_s: 1.2, whale_share: 0.6, rate: 4, rate_unit: rps, num_req: 400, expect_replication: true}
+  - {name: smoke_8k_drift, num_docs: 30, prefix_len: 8192, zipf_s: 1.2, whale_share: 0.6, rate: 4, rate_unit: rps, num_req: 400, drift_period_s: 30, drift_mode: hot, expect_replication: true}
+  - {name: smoke_512_fake, num_docs: 50, prefix_len: 512, zipf_s: 0.8, whale_share: 0.0, rate: 10, rate_unit: rps, num_req: 200}
+policies: [rr, cache, cacheroute]
+seeds: [0]
+calibration:
+  kv_capacity_tokens: null
+  q_cap: {512: 2.0, 2048: 2.0, 8192: 2.0, 16384: 2.0}   # FAKE values, smoke only
