@@ -28,6 +28,10 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 URL="$BASE/v1/completions"
+# Offline + pinned revision: the HF cache has no refs/main, so tokenizer loads by repo name fail.  Give the
+# bench the snapshot directory instead (the served model name stays $MODEL).
+TOK="${HF_HOME:-$HOME/.cache/huggingface}/hub/models--${MODEL//\//--}/snapshots/$MODEL_REVISION"
+[[ -d "$TOK" ]] || TOK="$MODEL"
 mkdir -p "$OUT/bench"
 log() { echo "[$(date -u +%FT%TZ)] $*" | tee -a "$OUT/g1.log"; }
 
@@ -92,7 +96,7 @@ if (( BENCH )); then
             name="${mode}_$n"
             prefix_counters > "$OUT/bench/metrics_before_$name.txt"
             "$VLLM_BIN" bench serve --backend vllm --base-url "$BASE" --endpoint /v1/completions \
-                --model "$MODEL" --tokenizer "$MODEL" \
+                --model "$MODEL" --tokenizer "$TOK" \
                 --dataset-name random --random-input-len "$IN" --random-prefix-len "$PRE" --random-output-len 1 \
                 --random-range-ratio 0 --ignore-eos --num-prompts 21 --num-warmups 1 --max-concurrency 1 \
                 --request-rate inf --seed 0 --percentile-metrics ttft --metric-percentiles 50,90,99 \
@@ -131,22 +135,23 @@ for r in (1, 2):
         if len(s) != 7 or not s[0].isdigit(): continue
         ours.setdefault((int(s[0]), "cold"), []).append(float(s[3]))
         ours.setdefault((int(s[0]), "hot"), []).append(float(s[5]))
-worst = 0.0
+worst = 0.0; missing = 0
 print(f"{'cell':>12} {'ours_ms':>8} {'bench_ms':>8} {'dev%':>6} {'bench_in_len':>12}")
 for n in (2048, 8192, 16384):
     for mode in ("cold", "hot"):
         p = f"{out}/bench/{mode}_{n}.json"
         if not os.path.exists(p) or (n, mode) not in ours:
-            print(f"{mode}_{n:>6}  missing"); continue
+            print(f"{mode}_{n:>6}  missing"); missing += 1; continue
         d = json.load(open(p))
         t = d.get("ttfts") or []
         t = [x * 1000 if x < 50 else x for x in t[1:]]          # seconds -> ms
-        if not t: print(f"{mode}_{n:>6}  no ttfts"); continue
+        if not t: print(f"{mode}_{n:>6}  no ttfts"); missing += 1; continue
         b = statistics.median(t); o = statistics.median(ours[(n, mode)])
         dev = (o - b) / b * 100; worst = max(worst, abs(dev))
         il = d.get("input_lens") or []
         print(f"{mode+'_'+str(n):>12} {o:8.1f} {b:8.1f} {dev:6.1f} {statistics.mean(il) if il else float('nan'):12.0f}")
-print("bench check (|dev| <= 10% in all cells):", "PASS" if worst <= 10 else f"FAIL (worst {worst:.1f}%)")
+print("bench check (|dev| <= 10% in all 6 cells):",
+      f"FAIL ({missing} cells missing)" if missing else ("PASS" if worst <= 10 else f"FAIL (worst {worst:.1f}%)"))
 EOF
 fi
 log "done; files in $OUT"
