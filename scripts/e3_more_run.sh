@@ -28,13 +28,13 @@ E3=configs/E3.yaml
 queue_A() {
     local c=tw512x16k_drift90_r0.75
     step A $E3 $c 1 ours; step A $E3 $c 1 cache
-    step A $E3 $c 2 ours; step A $E3 $c 2 cache; step A $E3 $c 2 cacheroute
+    step A $E3 $c 2 ours; step A $E3 $c 2 cache          # P7 extra seeds dropped (owner: P7 is ~7x slower, seed 0 is enough)
     step A $E3 $c 0 dynamo; step A $E3 $c 0 sglang
 }
 queue_B() {
     local c=tw512x16k_drift90_r1.0
-    step B $E3 $c 1 ours; step B $E3 $c 1 cache; step B $E3 $c 1 cacheroute
-    step B $E3 $c 2 ours; step B $E3 $c 2 cache; step B $E3 $c 2 cacheroute
+    step B $E3 $c 1 ours; step B $E3 $c 1 cache
+    step B $E3 $c 2 ours; step B $E3 $c 2 cache
     step B $E3 $c 0 dynamo; step B $E3 $c 0 sglang
 }
 ( while (( $(date +%s) < DEADLINE_EPOCH )); do sleep 30; done
