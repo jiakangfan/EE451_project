@@ -88,70 +88,65 @@ def e2_runs() -> pd.DataFrame:
     return d
 
 
+def h1_paired(d: pd.DataFrame) -> pd.DataFrame:
+    """Per (prefix, Zipf s, seed) where BOTH P7 and P8 runs are valid: mean / P99 TTFT of each."""
+    m = d.pivot_table(index=["L", "s", "seed"], columns="policy", values=["mean_ttft_ok_ms", "p99_ttft_ms"])
+    m.columns = [f"{v}|{pol}" for v, pol in m.columns]
+    return m.dropna().reset_index()
+
+
 def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
-    """Owner decision 2026-11-20: main panel = MEAN client TTFT of P7 (replicates) vs P8 (no replication) per
-    prefix length, E2 at load 0.75, pooled over 3 seeds x 2 Zipf s (6 runs); small panel = P99.
-    E2L (load 0.6) is described in the report text only."""
+    """Owner decision 2026-11-20: mean client TTFT of P7 (replicates the hot doc) vs P8 (no replication) per
+    prefix length, E2 at load 0.75, one panel per Zipf s.  Only seed pairs where both runs are valid."""
     d = e2_runs()
-    lens = sorted(d.L.unique(), key=_len_tokens)
+    pr = h1_paired(d)
+    lens = sorted(pr.L.unique(), key=_len_tokens)
     names = [L.upper() if L.endswith("k") else L for L in lens]
     info = load_info("E2")
     rate = {re.match(r"len(\w+?)_", c).group(1): v["rate"] for c, v in info.items()}
     u = sorted({round(v["hots"][0][2], 2) for v in info.values()})[0]
-    pols = [("cacheroute", "P7 CacheRoute (replicates hot doc)", BLUE),
-            ("cacheroute_affinity", "P8 no replication (hot doc on 1 card)", AQUA)]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(12, 4.8), gridspec_kw={"width_ratios": [1.7, 1]})
+    pols = [("cacheroute", "P7 CacheRoute (copies the hot doc)", BLUE),
+            ("cacheroute_affinity", "P8 no copies", AQUA)]
+    longest = lens[-1]
+    p99_long = d[d.L == longest].p99_ttft_ms
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.6), sharey=True)
     x = np.arange(len(lens))
     w = 0.38
-    for k, (pol, lab, color) in enumerate(pols):
-        m = d[d.policy == pol].groupby("L").mean_ttft_ok_ms.mean().reindex(lens) / 1000
-        xs = x + (k - 0.5) * w
-        a.bar(xs, m, w * 0.94, color=color, label=lab, zorder=2)
-        for xi, v in zip(xs, m):
-            a.annotate(f"{v * 1000:.0f} ms", (xi, v), textcoords="offset points", xytext=(0, 3), ha="center",
-                       va="bottom", fontsize=9, color=INK)
-    # crossover note above every prefix length where no replication (P8) is faster on average
-    for xi, L, nm in zip(x, lens, names):
-        q = d[d.L == L].pivot_table(index=["s", "seed"], columns="policy", values="mean_ttft_ok_ms").dropna()
-        if q.empty or q.cacheroute_affinity.mean() >= q.cacheroute.mean():
-            continue
-        n_win, n = int((q.cacheroute_affinity < q.cacheroute).sum()), len(q)
-        gain = 1 - q.cacheroute_affinity.mean() / q.cacheroute.mean()
-        top = q.max().max() / 1000
-        a.annotate(f"{nm}: no replication\n{gain:.0%} faster\n({n_win}/{n} seed pairs)", (xi, top * 1.9),
-                   ha="center", va="bottom", fontsize=9.5, color=INK, fontweight="bold")
-    a.set_yscale("log")
-    a.set_ylim(0.04, max(40, d.mean_ttft_ok_ms.max() / 1000 * 15))   # room for the notes above tall groups
-    a.set_xlim(-0.6, len(lens) - 0.4)
-    a.set_xticks(x, [f"{nm}\n{rate[Lk]:.1f} req/s" for nm, Lk in zip(names, lens)])
-    a.grid(axis="x", visible=False)
-    a.set_xlabel("prefix length (tokens); total request rate over 3 GPUs")
-    a.set_ylabel("mean time to first token (s, log scale)")
-    a.set_title("(a) Mean TTFT: replication wins at short prefixes, loses at long ones", loc="left", fontsize=11.5,
-                color=INK, pad=20)
-    a.text(0, 1.015, f"E2: load 0.75 x capacity, hot doc (60% of requests) = {u:g} cards; "
-           f"mean of 6 runs (3 seeds x Zipf s 0.8 / 1.2)", transform=a.transAxes, fontsize=9, color=INK2,
-           va="bottom")
-    a.legend(fontsize=9, loc="upper left")
-    # (b) P99, secondary
-    for k, (pol, lab, color) in enumerate(pols):
-        m = d[d.policy == pol].groupby("L").p99_ttft_ms.mean().reindex(lens) / 1000
-        b.plot(x + (k - 0.5) * 0.08, m, color=color, marker="o" if k == 0 else "s", ms=7, lw=2, label=lab)
-    b.set_yscale("log")
-    b.axhline(2.0, color=INK2, lw=1, ls=":")
-    b.text(-0.35, 2.0, "SLO 2 s", va="bottom", ha="left", color=INK2, fontsize=8.5)
-    b.set_xlim(-0.5, len(lens) - 0.5)
-    b.set_xticks(x, names)
-    b.set_xlabel("prefix length (tokens)")
-    b.set_ylabel("P99 TTFT (s, log scale)")
-    b.set_title("(b) P99 (same runs)", loc="left", fontsize=11.5, color=INK, pad=20)
-    lo, hi = d[d.L == lens[-1]].p99_ttft_ms.agg(["min", "max"]) / 1000
-    b.text(0, 1.015, f"{names[-1]}: both overloaded ({lo:.1f}-{hi:.0f} s per run), order flips run to run",
-           transform=b.transAxes, fontsize=9, color=INK2, va="bottom")
+    for ax, s_ in zip(axes, ["0.8", "1.2"]):
+        q = pr[pr.s == s_]
+        for k, (pol, lab, color) in enumerate(pols):
+            m = q.groupby("L")[f"mean_ttft_ok_ms|{pol}"].mean().reindex(lens) / 1000
+            xs = x + (k - 0.5) * w
+            ax.bar(xs, m.fillna(0), w * 0.94, color=color, label=lab, zorder=2)
+            for xi, v in zip(xs, m):
+                if not np.isnan(v):
+                    ax.annotate(f"{v:.2f}" if v < 10 else f"{v:.1f}", (xi, v), textcoords="offset points",
+                                xytext=(0, 3), ha="center", va="bottom", fontsize=8.5, color=INK)
+        ticks = []
+        for L, nm in zip(lens, names):
+            n = int((q.L == L).sum())
+            t = f"{nm}\n{rate[L]:.1f} req/s"
+            if n < 3:
+                t += f"\n({n} valid pair{'s' if n != 1 else ''})"
+            ticks.append(t)
+        ax.set_xticks(x, ticks)
+        ax.set_yscale("log")
+        ax.set_ylim(0.04, 60)
+        ax.set_xlim(-0.6, len(lens) - 0.4)
+        ax.grid(axis="x", visible=False)
+        ax.set_title(f"Zipf s = {s_}", loc="left", fontsize=12, color=INK)
+        ax.set_xlabel("prefix length; total request rate over 3 GPUs")
+    axes[0].set_ylabel("mean time to first token (s, log scale)")
+    axes[0].legend(fontsize=9, loc="upper left")
+    fig.suptitle(f"Copying the hot document vs not, by prefix length (load 0.75 x capacity, hot doc = {u:g} "
+                 f"cards, mean of valid seed pairs)", x=0.01, ha="left", fontsize=12, color=INK)
     fig.tight_layout()
+    fig.text(0.01, -0.01, f"{longest.upper()}: near overload for both (P99 {p99_long.min() / 1000:.0f}-"
+             f"{p99_long.max() / 1000:.0f} s per valid run); longer prefixes overload both policies.",
+             ha="left", va="top", fontsize=9, color=INK2)
     fig.savefig(out, dpi=160, bbox_inches="tight")
     print(out)
-    return d
+    return pr
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -295,8 +290,8 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "h1"
     if what == "h1":
-        d = fig_h1()
-        print(d.groupby(["L", "policy"])[["mean_ttft_ok_ms", "p99_ttft_ms"]].mean().round(0).to_string())
+        pr = fig_h1()
+        print(pr.round(0).to_string())
     elif what == "compare":
         e3 = fig_compare()
         for k, v in sorted(e3.items()):
