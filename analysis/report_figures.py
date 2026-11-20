@@ -141,20 +141,54 @@ def e3_p99() -> pd.DataFrame:
     return out
 
 
+def run_validity(exp: str) -> pd.DataFrame:
+    """Per (cfg, pol): number of valid and invalid (e.g. aborted for overload) runs.
+    Prefers results/analysis/<exp>/summary.csv, else reads the raw meta.json files."""
+    f = f"results/analysis/{exp}/summary.csv"
+    if os.path.exists(f):
+        d = pd.read_csv(f)
+        return pd.DataFrame({"cfg": d.config, "pol": d.policy, "n_valid": d.n_seeds_valid,
+                             "n_invalid": d.n_seeds - d.n_seeds_valid - d.n_missing})
+    rows = []
+    for meta in glob.glob(f"results/{exp}/*/*.meta.json"):
+        cfg = meta.split("/")[-2]
+        pol = os.path.basename(meta)[:-len(".meta.json")].rsplit("_seed", 1)[0]
+        ok = bool(json.load(open(meta)).get("valid", True))
+        rows.append({"cfg": cfg, "pol": pol, "n_valid": int(ok), "n_invalid": int(not ok)})
+    if not rows:
+        return pd.DataFrame(columns=["cfg", "pol", "n_valid", "n_invalid"])
+    return pd.DataFrame(rows).groupby(["cfg", "pol"], as_index=False).sum()
+
+
+def e1_runs(exp: str) -> pd.DataFrame:
+    """Valid per-run P99 for an E1-style experiment (E1, or E1F = Ours-full on the E1 request sequences)."""
+    f = f"results/analysis/{exp}/runs.csv"
+    if os.path.exists(f):
+        d = pd.read_csv(f)
+        d = d[d.valid.astype(str) == "True"].copy()
+    else:
+        d = run_metrics(exp).rename(columns={"cfg": "config", "pol": "policy", "p99": "p99_ttft_ms"})
+        if d.empty:
+            return pd.DataFrame(columns=["config", "policy", "p99_ttft_ms", "rate"])
+    d["rate"] = d.config.str.extract(r"_r([0-9.]+)$")[0].astype(float)
+    return d
+
+
 def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
     # per-run P99 from the official analysis (invalid runs, e.g. overloaded or impossible_hit, excluded)
-    e1 = pd.read_csv("results/analysis/E1/runs.csv")
-    e1 = e1[e1.valid.astype(str) == "True"].copy()
-    e1["rate"] = e1.config.str.extract(r"_r([0-9.]+)$")[0].astype(float)
+    e1 = pd.concat([e1_runs("E1"), e1_runs("E1F")], ignore_index=True)
+    has_e1f = bool((e1.policy == "ours_full").any())
     fig, (a, b) = plt.subplots(1, 2, figsize=(14, 5.6), gridspec_kw={"width_ratios": [1, 1.15]})
     fig.subplots_adjust(left=0.06, right=0.99, bottom=0.30, top=0.92, wspace=0.16)
     # (a) E1: line = mean over valid seeds, whisker = min..max over seeds (log axis, so no +-std)
     x = np.arange(len(E1_LEVELS))
-    for i, (pol, lab, color, ls, mk) in enumerate(E1_POLS):
+    pols = E1_POLS + [("ours_full", "Ours-full" if has_e1f else "Ours-full (pending)", INK, "-", "*")]
+    for i, (pol, lab, color, ls, mk) in enumerate(pols):
         g = e1[e1.policy == pol].groupby("rate").p99_ttft_ms
         mu, lo, hi = (g.agg(f).reindex(E1_LEVELS).to_numpy() / 1000 for f in ("mean", "min", "max"))
-        dodge = (i - 2.5) * 0.05
-        a.errorbar(x + dodge, mu, yerr=[mu - lo, hi - mu], color=color, ls=ls, marker=mk, ms=7, lw=2,
+        dodge = (i - 3) * 0.045
+        a.errorbar(x + dodge, mu, yerr=[mu - lo, hi - mu], color=color, ls=ls, marker=mk,
+                   ms=11 if mk == "*" else 7, lw=2,
                    capsize=2.5, label=lab, markeredgecolor="white", markeredgewidth=0.8)
     a.set_yscale("log")
     a.axhline(2.0, color=INK2, lw=1, ls=":")
@@ -164,9 +198,10 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
     a.set_xlabel("load (x measured capacity)")
     a.set_ylabel("P99 TTFT (s, log scale)")
     a.set_title("(a) E1: no hot document (8K prefixes)", loc="left", fontsize=12, color=INK)
-    a.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3)
+    a.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=4)
     # (b) E3
     e3 = e3_p99()
+    val = run_validity("E3").set_index(["cfg", "pol"])
     xs = np.arange(len(E3_CFGS))
     w = 0.19
     have = 0
@@ -176,9 +211,11 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
         mu, sd = d.p99 / 1000, d.sd.fillna(0) / 1000
         b.bar(xk, mu.fillna(0), w, yerr=sd.where(mu.notna() & (sd > 0)), color=color, label=lab, capsize=2.5,
               error_kw={"ecolor": INK2, "elinewidth": 1.0})
-        for xi, m_ in zip(xk, mu):
-            if np.isnan(m_):
-                b.text(xi, 0.06, "pending", rotation=90, ha="center", va="bottom", fontsize=7.5, color=INK2)
+        for xi, m_, cfg in zip(xk, mu, E3_CFGS):
+            if np.isnan(m_):   # no valid run: overloaded (all runs invalid) or not on the laptop yet
+                bad = (cfg, pol) in val.index and val.loc[(cfg, pol), "n_invalid"] > 0
+                b.text(xi, 0.06, "overloaded" if bad else "pending", rotation=90, ha="center", va="bottom",
+                       fontsize=7.5, color=INK if bad else INK2, fontweight="bold" if bad else "normal")
             else:
                 have += 1
     b.set_yscale("log")

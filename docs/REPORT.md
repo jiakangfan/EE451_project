@@ -109,7 +109,7 @@
 - sglang_tuned 的阈值 2 是合约示例值，原定的"按 ll 在 0.75 档的 in_flight 定"因 ll 过载没法用，需团队确认。
 - **P4、P5 是我们自己的重写版本，没有和官方实现核对**，下关于 SGLang / Dynamo 的结论前要先核实。
 - `E1/len8k_s0.8_r0.5/ours_seed1` 出现 1 次"不可能的命中"（`impossible_hit`：文档 d0027 在 worker 1 上完全命中，但它从没被发到过 worker 1），原因不明，保守起见判无效（`results/analysis/E1/sanity.md`）。所以 P6 在 0.5 档只有 2 个 seed。**请团队看一下。**
-- **Ours-full 没有在 E1 上跑过。**
+- **Ours-full 在 E1 负载上的结果（实验 E1F）还没拿到**：实验会话今天 12:00–12:40 用和 E1 完全相同的请求序列跑（`configs/E1F.yaml`，结果写到 `results/E1F/`），先跑 5 个档位的 seed 0，有时间再跑 seed 1–2。数字：TBD-E1F。
 
 ---
 
@@ -241,18 +241,20 @@
 
 ![图 2](../results/figures/report_ours_vs_baselines.png)
 
-*图 2（`python analysis/report_figures.py compare` → `results/figures/report_ours_vs_baselines.png`）。(a) E1 P1–P6 的 P99 随负载变化，线 = 有效 seed 的平均，竖线 = seed 最小到最大（数据同第 3 节表格）。缺点 = 该档所有运行都过载无效（P1/P2 在 ≥ 0.5 档）；0.25 档只有 seed 0；P6 在 0.5 档 2 个 seed；P4-tuned 没画（见表格）。**Ours-full 没有在 E1 上跑过。** (b) E3 各配置的 P99：Ours-full、P7、P8、P3，seed 0。**E3 数据拉回笔记本后重新运行脚本即可更新，目前标 "pending"。***
+*图 2（`python analysis/report_figures.py compare` → `results/figures/report_ours_vs_baselines.png`）。(a) E1 P1–P6 的 P99 随负载变化，线 = 有效 seed 的平均，竖线 = seed 最小到最大（数据同第 3 节表格）。缺点 = 该档所有运行都过载无效（P1/P2 在 ≥ 0.5 档）；0.25 档只有 seed 0；P6 在 0.5 档 2 个 seed；P4-tuned 没画（见表格）。黑色星号 = Ours-full（E1F，数据回来前图例显示 "pending"）。(b) E3 各配置的 P99：Ours-full、P7、P8、P3，seed 0。"overloaded" = 该方法在这个配置上所有运行都因过载被中止（无效），不是缺数据；"pending" = 结果还没拉回笔记本。数据回来后重新运行脚本即可更新。*
 
 **结果（占位）**：
 
 | 配置 | Ours-full P99 | P7 P99 | P8 P99 | P3 P99 | Ours-full 相对 P7 | 实际最大副本数 Ours-full / P7 |
 |---|---|---|---|---|---|---|
-| tw512x16k_drift90_r0.75 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 |
-| tw512x16k_drift90_r1.0 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 |
+| tw512x16k_drift90_r0.75 | TBD-E3 | TBD-E3 | **过载无效**（试了 2 次都被中止） | TBD-E3 | TBD-E3 | TBD-E3 |
+| tw512x16k_drift90_r1.0 | TBD-E3 | TBD-E3 | **过载无效**（试了 2 次都被中止） | TBD-E3 | TBD-E3 | TBD-E3 |
 | lenmix_s1.2_w0.6_r0.5 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 |
 | lenmix_s1.2_w0.6_r1.0 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 | TBD-E3 |
 
 另外要填：总等待时间（同 E2 的口径）、冷启动次数、P6 参考行（tw 两个配置）。
+
+已知（实验会话转告）：P8（不复制）在两个 tw 配置上都过载，load_gen 中止，各试 2 次都无效。我们的理解（推测，等 E3 数据确认）：这里 16K 热门文档的请求率超过了一张卡的容量（0.75 档 u ≈ 1.23，1.0 档更高；`results/E3_design/scan_two_whales__theta100.txt`），只放一张卡就会排队排爆。这和 E2"长前缀复制有害"不矛盾：E2 说的是复制有代价，不是永远不该复制；该不该复制要看省下的排队够不够抵冷启动，这正是 Ours-full 想做的判断。
 
 **结论**：TBD-E3。
 
@@ -286,14 +288,13 @@
 5. **E2 8K 在 0.75 档过载**，P99 很嘈杂；E1 0.1 档尾部样本只有 9 个。
 6. E1 有 1 次运行出现原因不明的 `impossible_hit`，已判无效，**需团队确认**。
 7. 所有分支判定（E2 分支 A、E4 分支 B）都是**机械归类，需团队确认**。
-8. Ours-full 只在 E3 上跑，没有在 E1/E2 上跑；E3 只有 seed 0。
+8. Ours-full 在 E3 和 E1F 上跑，没有在 E2 上跑（E2 是用来定 θ 的，不能用来评价它）；E3 只有 seed 0，E1F 至少有 seed 0。
 
 **下一步**（按重要性）
-1. 填完 E3（本报告第 7 节和图 2(b)）。
-2. **E2 加更长的前缀**（owner 提出：16K、64K、128K），并选一个两种策略都不过载的负载（热门文档 u 刚超过 1 的档位），让"长前缀时不复制更好"更明显。需要上卡，已转给实验会话安排（E3 跑完之后）。可行性要注意：
-   - 16K、32K 可以直接跑：Qwen3-8B 默认最大长度 40,960 token（`docs/plans/00_contracts.md`）。
-   - 64K、128K 超过默认长度，要开 YaRN 长上下文设置并调大 `max_model_len`，等于换了一套服务配置，需要团队同意。
-   - 每张卡缓存 199,664 token：一篇 64K 文档占 32%，一篇 128K 文档占 64%，一张卡只放得下 1 篇。"工作集 = 1.5 倍缓存"这种设计在 128K 时只剩 2–3 篇文档，每秒能接的请求很可能不到 1 个，一次冷启动要几十秒，实验设计要重新想。
+1. 填完 E3 和 E1F（本报告第 3、7 节和图 2）。
+2. **E2 加更长的前缀**，让"长前缀时不复制更好"更明显。owner 提出跑 16K、64K、128K；实验会话的计划（**等 owner 批准，还没跑**）：
+   - 只跑 **16K 和 32K**，再用同样的档位重跑 8K；负载 0.6 × 容量，让热门文档 u ≈ 1.08（刚超过一张卡，但谁都不过载，P99 会干净很多）；P7 / P8 × 3 个 seed，Zipf s = 1.2；先花约 20 分钟测 32K 的 q_cap。
+   - **为什么不跑 64K、128K**：Qwen3-8B 默认最大长度是 40,960 token（`docs/plans/00_contracts.md`），16K、32K 能直接跑；64K、128K 要开 YaRN 长上下文设置并调大 `max_model_len`，等于换了一套服务配置（结果和其他实验不可比）。而且每张卡缓存只有 199,664 token：一篇 64K 文档占 32%，一篇 128K 文档占 64%，每张卡只放得下 1–2 篇，"工作集 = 1.5 倍缓存、一个热门文档"的设计就不成立了（总共只剩两三篇文档，每秒能接的请求不到 1 个，一次冷启动要几十秒）。
 3. 用 q1 公式在 E1 上重跑 P6（`configs/E1Q.yaml`，15 次，约 50 分钟），看 P6 高负载 P99 能不能接近 P3。
 4. E3 关键配置补 seed 1–2。
 5. 改 P9 的负载模型（算上其他文档的未命中和冷启动堵塞），去掉对 θ 的依赖。
