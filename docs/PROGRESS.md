@@ -35,4 +35,10 @@
   下载全程没有 GPU 进程（owner 中途问过，查 `nvidia-smi` 8 卡都是 2 MiB / 0%）。下载完关掉了 `ee451_dl`。
 - **批准规则更新**（owner 原话，经原会话转达）："不用 GPU 的话都不用问我，然后就是用之前先问我一下，然后确认一下有没有人在跑，然后还要给 [实验室管理员] 发邮件。"
   → 第一批 B0 之前需要 owner 确认已给实验室管理员发邮件。
-- **下一步**：等 owner 确认邮件已发 + "同意 B0-G1"。
+- **G1 脚本**（不用 GPU 时写好、测好）：`scripts/b0_g1_checks.sh` 对一个已启动的 worker 依次做 cached_tokens 冷/热检查、`/metrics` 快照、
+  `real_ttft.py` 第 1 轮、`vllm bench serve` 6 组、`real_ttft.py` 第 2 轮、和 L40S profile 及 bench 对比。用假 worker 在笔记本和 indus 上
+  （只用 CPU）各跑通一次，修了两个问题：
+  1. `real_ttft.py` 种子固定，第 2 轮会重发第 1 轮的 prompt，"冷"请求全部命中 → 第 2 轮改用 `--seed 1`。
+  2. 离线 + 固定 revision 时 HF 缓存里没有 `refs/main`，bench 按仓库名加载 tokenizer 会失败 → 改用 snapshot 目录。
+     （vLLM worker 本身用 `--revision`/`--tokenizer-revision`，不受影响。）
+- **下一步**：owner 说邮件还没发（2026-11-19 23:05）。等 owner 确认邮件已发 + "同意 B0-G1"。
