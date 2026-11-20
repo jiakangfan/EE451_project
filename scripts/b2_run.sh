@@ -14,8 +14,8 @@ cd "$EE451_ROOT" || exit 2
 OUT="results/stage0/B2"; mkdir -p "$OUT"
 log() { echo "[$(date -u +%FT%TZ)] $*" | tee -a "$OUT/driver.log"; }
 trap 'log "signal: stopping our process group"; trap - INT TERM HUP; kill -TERM -- -$$ 2>/dev/null; wait; exit 30' INT TERM HUP
-STEPS_A="${B2_STEPS_A:-profile s8192 s512 full8192}"
-STEPS_B="${B2_STEPS_B:-s2048 s16384}"
+STEPS_A="${B2_STEPS_A-profile s8192 s512 full8192}"   # set-but-empty = run nothing
+STEPS_B="${B2_STEPS_B-s2048 s16384}"
 log "B2 start; commit $(git rev-parse --short HEAD); A: $STEPS_A; B: $STEPS_B"
 
 chain() {   # chain GROUP STEPS...
