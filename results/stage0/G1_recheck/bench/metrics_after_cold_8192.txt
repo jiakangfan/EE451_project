@@ -1,0 +1,2 @@
+vllm:prefix_cache_queries_total{engine="0",model_name="/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 604260.0
+vllm:prefix_cache_hits_total{engine="0",model_name="/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 219376.0

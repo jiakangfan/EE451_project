@@ -1,0 +1,8 @@
+| n | ref cold (ms) | new cold (ms) | cold dev | ref hot (ms) | new hot (ms) | hot dev | hot cached>0 | pass |
+|---|---|---|---|---|---|---|---|---|
+| 1024 | 77.3 | 140.1 | +81.2% | 29.7 | 35.0 | +17.8% | yes | FAIL |
+| 2048 | 148.1 | 287.3 | +94.0% | 31.6 | 39.3 | +24.4% | yes | FAIL |
+| 4096 | 311.1 | 606.5 | +95.0% | 35.5 | 46.8 | +31.8% | yes | FAIL |
+| 8192 | 679.1 | 1285.2 | +89.3% | 42.8 | 63.0 | +47.2% | yes | FAIL |
+| 16384 | 1594.4 | 2922.6 | +83.3% | 57.2 | 93.9 | +64.2% | yes | FAIL |
+overall: FAIL -> refit on indus data (cost_model_indus_v1.yaml), keep v0 as well

@@ -1,0 +1,25 @@
+{
+ "cold": {
+  "ttft_ms": 1260.2664899313822,
+  "usage": {
+   "prompt_tokens": 8192,
+   "total_tokens": 8193,
+   "completion_tokens": 1,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  }
+ },
+ "hot": {
+  "ttft_ms": 73.24330403935164,
+  "usage": {
+   "prompt_tokens": 8192,
+   "total_tokens": 8193,
+   "completion_tokens": 1,
+   "prompt_tokens_details": {
+    "cached_tokens": 8176
+   }
+  }
+ },
+ "pass": true
+}

@@ -1,0 +1,8 @@
+        cell  ours_ms bench_ms   dev% bench_in_len
+   cold_2048    279.6    297.6   -6.0         2048
+    hot_2048     39.0     39.8   -1.9         2048
+   cold_8192   1268.4    999.5   26.9         8192
+    hot_8192     62.5     75.7  -17.5         8192
+  cold_16384   2863.1   2910.5   -1.6        16384
+   hot_16384     93.8    101.4   -7.5        16384
+bench check (|dev| <= 10% in all 6 cells): FAIL (worst 26.9%)

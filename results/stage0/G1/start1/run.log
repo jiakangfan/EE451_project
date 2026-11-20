@@ -1,0 +1,2 @@
+[2026-11-20T07:27:04Z] worker(GPU 0) on port 8001 healthy after 84s
+[2026-11-20T07:27:04Z] workers up: group A GPUs 0 ports 8001; stop with: scripts/workers.sh stop --group A

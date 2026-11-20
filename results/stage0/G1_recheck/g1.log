@@ -1,0 +1,80 @@
+[2026-11-20T07:33:43Z] B0/G1 checks against http://127.0.0.1:8001 (GPU 0), out=results/stage0/G1_recheck, commit 299bad4
+[2026-11-20T07:33:43Z] step 1: cached_tokens cold/hot
+cold: ttft_ms=1243.5 usage={"prompt_tokens": 8192, "total_tokens": 8193, "completion_tokens": 1, "prompt_tokens_details": {"cached_tokens": 0}}
+hot: ttft_ms=65.2 usage={"prompt_tokens": 8192, "total_tokens": 8193, "completion_tokens": 1, "prompt_tokens_details": {"cached_tokens": 8176}}
+cached_tokens check: PASS
+[2026-11-20T07:33:44Z] step 2: /metrics snapshot
+# HELP vllm:prefix_cache_queries_total Prefix cache queries, in terms of number of queried tokens.
+# TYPE vllm:prefix_cache_queries_total counter
+vllm:prefix_cache_queries_total{engine="0",model_name="/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 16384.0
+# HELP vllm:prefix_cache_queries_created Prefix cache queries, in terms of number of queried tokens.
+# TYPE vllm:prefix_cache_queries_created gauge
+vllm:prefix_cache_queries_created{engine="0",model_name="/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 1.7951600215411768e+09
+# HELP vllm:prefix_cache_hits_total Prefix cache hits, in terms of number of cached tokens.
+# TYPE vllm:prefix_cache_hits_total counter
+vllm:prefix_cache_hits_total{engine="0",model_name="/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 8176.0
+# HELP vllm:prefix_cache_hits_created Prefix cache hits, in terms of number of cached tokens.
+# TYPE vllm:prefix_cache_hits_created gauge
+vllm:prefix_cache_hits_created{engine="0",model_name="/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 1.7951600215411925e+09
+# HELP vllm:external_prefix_cache_queries_total External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.
+# TYPE vllm:external_prefix_cache_queries_total counter
+vllm:external_prefix_cache_queries_total{engine="0",model_name="/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 0.0
+# HELP vllm:external_prefix_cache_queries_created External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.
+# TYPE vllm:external_prefix_cache_queries_created gauge
+vllm:external_prefix_cache_queries_created{engine="0",model_name="/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 1.795160021541208e+09
+# HELP vllm:external_prefix_cache_hits_total External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.
+# TYPE vllm:external_prefix_cache_hits_total counter
+vllm:external_prefix_cache_hits_total{engine="0",model_name="/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 0.0
+# HELP vllm:external_prefix_cache_hits_created External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.
+# TYPE vllm:external_prefix_cache_hits_created gauge
+vllm:external_prefix_cache_hits_created{engine="0",model_name="/home/jiakang/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218"} 1.795160021541227e+09
+vllm:cache_config_info{_block_size_resolved="True",block_size="16",cache_dtype="auto",effective_attention_block_size="16",enable_mamba_shared_prefix_checkpoint="False",enable_prefix_caching="True",engine="0",gpu_memory_utilization="0.92",is_attention_free="False",kv_cache_dtype_skip_layers="[]",kv_cache_layout="None",kv_cache_max_concurrency="4.874609375",kv_cache_memory_bytes="None",kv_cache_size
+[2026-11-20T07:33:44Z] step 3: real_ttft run 1
+  n=1024 cold=135.2 hot=33.9
+  n=2048 cold=276.8 hot=38.3
+  n=4096 cold=578.1 hot=46.3
+  n=8192 cold=1251.7 hot=59.9
+  n=16384 cold=2813.5 hot=92.3
+[2026-11-20T07:34:11Z] step 4: vllm bench serve
+  cold_2048: Mean TTFT (ms):                          283.48    
+  cold_2048: Median TTFT (ms):                        296.07    
+  hot_2048: Mean TTFT (ms):                          40.20     
+  hot_2048: Median TTFT (ms):                        39.98     
+  cold_8192: Mean TTFT (ms):                          1246.94   
+  cold_8192: Median TTFT (ms):                        1300.85   
+  hot_8192: Mean TTFT (ms):                          75.53     
+  hot_8192: Median TTFT (ms):                        75.56     
+  cold_16384: Mean TTFT (ms):                          2650.27   
+  cold_16384: Median TTFT (ms):                        2920.12   
+  hot_16384: Mean TTFT (ms):                          111.55    
+  hot_16384: Median TTFT (ms):                        109.90    
+[2026-11-20T07:36:45Z] step 5: real_ttft run 2
+[2026-11-20T07:37:13Z] step 6: compare with the L40S profile (tools/compare_profile.py)
+--- run 1
+| n | ref cold (ms) | new cold (ms) | cold dev | ref hot (ms) | new hot (ms) | hot dev | hot cached>0 | pass |
+|---|---|---|---|---|---|---|---|---|
+| 1024 | 77.3 | 136.0 | +75.9% | 29.7 | 33.9 | +14.1% | yes | FAIL |
+| 2048 | 148.1 | 277.7 | +87.5% | 31.6 | 38.4 | +21.5% | yes | FAIL |
+| 4096 | 311.1 | 579.5 | +86.3% | 35.5 | 45.7 | +28.7% | yes | FAIL |
+| 8192 | 679.1 | 1252.2 | +84.4% | 42.8 | 59.9 | +40.0% | yes | FAIL |
+| 16384 | 1594.4 | 2808.7 | +76.2% | 57.2 | 91.8 | +60.5% | yes | FAIL |
+overall: FAIL -> refit on indus data (cost_model_indus_v1.yaml), keep v0 as well
+--- run 2
+| n | ref cold (ms) | new cold (ms) | cold dev | ref hot (ms) | new hot (ms) | hot dev | hot cached>0 | pass |
+|---|---|---|---|---|---|---|---|---|
+| 1024 | 77.3 | 140.1 | +81.2% | 29.7 | 35.0 | +17.8% | yes | FAIL |
+| 2048 | 148.1 | 287.3 | +94.0% | 31.6 | 39.3 | +24.4% | yes | FAIL |
+| 4096 | 311.1 | 606.5 | +95.0% | 35.5 | 46.8 | +31.8% | yes | FAIL |
+| 8192 | 679.1 | 1285.2 | +89.3% | 42.8 | 63.0 | +47.2% | yes | FAIL |
+| 16384 | 1594.4 | 2922.6 | +83.3% | 57.2 | 93.9 | +64.2% | yes | FAIL |
+overall: FAIL -> refit on indus data (cost_model_indus_v1.yaml), keep v0 as well
+[2026-11-20T07:37:13Z] step 6b: ours vs vllm bench (median TTFT, first request dropped)
+        cell  ours_ms bench_ms   dev% bench_in_len
+   cold_2048    282.1    296.5   -4.8         2048
+    hot_2048     38.8     40.0   -3.0         2048
+   cold_8192   1264.3   1302.1   -2.9         8192
+    hot_8192     60.7     75.5  -19.7         8192
+  cold_16384   2863.9   2921.3   -2.0        16384
+   hot_16384     92.5    109.9  -15.8        16384
+bench check (|dev| <= 10% in all 6 cells): FAIL (worst 19.7%)
+[2026-11-20T07:37:13Z] done; files in results/stage0/G1_recheck

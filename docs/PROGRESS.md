@@ -42,3 +42,27 @@
   2. 离线 + 固定 revision 时 HF 缓存里没有 `refs/main`，bench 按仓库名加载 tokenizer 会失败 → 改用 snapshot 目录。
      （vLLM worker 本身用 `--revision`/`--tokenizer-revision`，不受影响。）
 - **下一步**：owner 说邮件还没发（2026-11-19 23:05）。等 owner 确认邮件已发 + "同意 B0-G1"。
+
+---
+
+## B0-G1：单卡检查（GPU 0）· 2026-11-19 23:21–23:38 PST
+
+- **批准原文**：owner："邮件发了，来跑吧，如果中途有人进来跑就把我们的停了"；随后"对了我们可以用6个小时"，
+  问清楚后选的是"6 小时内连续跑，不用每批问"（只在 B3 结束等必须停的地方停）。6 小时窗口从 23:21 算起，到 05:21。
+- **卡**：只用 GPU 0。开始前 preflight OK，全机 0 个 GPU 进程（另一位用户 ludwika 在线，但没用 GPU）。
+  看守 `tools/gpu_watch.py` 全程看 8 张卡，没有触发。结束后 GPU 0 回到 2 MiB。
+- **第 1 次启动失败**：FlashInfer 采样器第一次使用要现场编译，需要 `ninja`，indus 没有（nvcc 也只有 12.6，torch 是 cu130）。
+  修法：worker 环境变量 `VLLM_USE_FLASHINFER_SAMPLER=0`（`env/vllm_flags.env` 的 `VLLM_WORKER_ENV`），改用 vLLM 的 PyTorch 采样器。
+  每个请求只生成 1 个 token，对 TTFT 没有实质影响。失败那次的记录在 `results/_attempts/stage0_G1_try1`（不进 git）。
+- **结果**（commit `a63d636`，数据 `results/stage0/G1/`；补测 commit `299bad4`，数据 `results/stage0/G1_recheck/`）
+
+  | 项 | 结果 |
+  |---|---|
+  | `cached_tokens`（需 `--enable-prompt-tokens-details`） | **PASS**：冷 0，热 8176（= 8192 − 16） |
+  | 每卡 KV 容量 | 首次冷编译启动 192,400 token（KV 内存 26.42 GiB）；之后的暖启动 199,664 token（27.42 GiB），两次暖启动相同。实验每次运行都是暖启动，以 **199,664** 为准（L40S 179,648，+11%） |
+  | `max_num_batched_tokens` | 启动日志和 `/metrics` 都不显示。vLLM 0.31 源码（`engine/arg_utils.py`）：显存 < 70 GB 的卡，API 服务默认 **2048**，`max_num_seqs` 256。L40S 也是 48 GB，两边相同 |
+  | 重启耗时 | 冷启动（编译缓存空）86 s；暖启动 42 s；停止 1–2 s |
+  | 对比 CARC L40S profile | **FAIL（不阻塞）**：冷请求慢 76–95%（8K：1238–1301 ms 对 679 ms），热请求慢 13–66%（8K：60–64 ms 对 43 ms）。原因：RTX 6000 Ada 功耗上限 300 W，prefill 时一直撞上限（降频原因 0x4 SW Power Cap），SM 频率从 2.5 GHz 掉到约 1.0 GHz。这是这台机器的真实情况，功耗上限是系统设置，不改。→ E0 用 indus 数据重新拟合延迟公式（`cost_model_indus_v1.yaml`），v0 保留 |
+  | 对比 `vllm bench serve`（≤ 10%） | 第 1 次：8K 冷差 27%，原因是 benchmark 各组共用种子 0，"冷" 8K 请求命中了 51,136 个缓存 token（每个请求约 2.3K）。修法：每组用不同种子。补测：**冷 2K / 8K / 16K 差 −4.8% / −2.9% / −2.0%，热 2K −3.0%，热 8K −19.7%，热 16K −15.8%**。热请求两边命中数相同（21 × 8176），差距是固定的 15–17 ms。CPU 上量的分词时间：benchmark 那种随机 token 文本 16K 时比数字串多 18 ms、8K 时多 4.5 ms，能解释大部分。我们的负载全用数字 prompt，所以计时方式本身没问题 |
+- **关口状态**：bench 关口修了两次，热请求两格仍超过 10% → 按规则停下来问 owner。
+- **下一步**：owner 决定是否接受（建议接受，理由见上），然后 B0-G2。
