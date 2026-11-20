@@ -52,9 +52,12 @@ def run_metrics(exp: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def h1_pairs() -> pd.DataFrame:
-    """E2 per (prefix, Zipf s, seed): P7 vs P8 total waiting per 30 s, P99, cold starts (paired by seed)."""
-    r = run_metrics("E2")
+def h1_pairs(exp: str = "E2") -> pd.DataFrame:
+    """Per (prefix, Zipf s, seed): P7 vs P8 total waiting per 30 s, P99, cold starts (paired by seed).
+    exp = E2 (load 0.75) or E2L (long prefixes, load 0.6)."""
+    r = run_metrics(exp)
+    if r.empty:
+        return pd.DataFrame(columns=["L", "s", "seed", "extra_wait_pct"])
     r = r[r.pol.isin(["cacheroute", "cacheroute_affinity"])].copy()      # the B3 pilot P9 run is not part of E2
     r["L"] = r.cfg.str.extract(r"len(\w+?)_")[0]
     r["s"] = r.cfg.str.extract(r"_s([0-9.]+)_")[0]
@@ -71,32 +74,58 @@ def _len_tokens(L: str) -> int:
     return int(L[:-1]) * 1024 if L.endswith("k") else int(L)
 
 
-def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
-    """One clean panel: total waiting of P7 (replicates) relative to P8 (no replication), per prefix length.
-    Prefix lengths are read from results/E2/ (new lengths such as 16k appear automatically)."""
-    p = h1_pairs()
+def _h1_bars(a, p, zipfs):
+    """Bars of P7's extra total waiting vs P8 (%) per prefix length, one bar per Zipf s; value on each bar."""
     lens = sorted(p.L.unique(), key=_len_tokens)
-    fig, a = plt.subplots(figsize=(7.2, 4.4))
     x = np.arange(len(lens))
-    w, gap = 0.34, 0.37
-    for k, (s, color) in enumerate([("0.8", VIOLET), ("1.2", AQUA)]):
-        mu = p[p.s == s].groupby("L").extra_wait_pct.mean().reindex(lens)
-        xs = x + (k - 0.5) * gap
+    w, gap = (0.34, 0.37) if len(zipfs) > 1 else (0.5, 0.0)
+    for k, (s, color) in enumerate(zipfs):
+        q = p[p.s == s]
+        if q.empty:
+            continue
+        mu = q.groupby("L").extra_wait_pct.mean().reindex(lens)
+        xs = x + (k - (len(zipfs) - 1) / 2) * gap
         a.bar(xs, mu, w, color=color, label=f"Zipf s = {s}", zorder=2)
         for xi, m_ in zip(xs, mu):
             if not np.isnan(m_):
                 a.annotate(f"{m_:+.0f}%", (xi, m_), textcoords="offset points", xytext=(0, 4 if m_ > 0 else -4),
                            va="bottom" if m_ > 0 else "top", ha="center", fontsize=9, color=INK)
     a.axhline(0, color=INK, lw=1)
-    a.set_ylim(-115, 50)
     a.set_xticks(x, [L.upper() if L.endswith("k") else L for L in lens])
     a.set_xlabel("prefix length (tokens)")
-    a.set_ylabel("extra total waiting caused by replication (%)\nCacheRoute (P7) vs no replication (P8)")
-    a.set_title("Replication helps short prefixes, hurts long ones", loc="left", fontsize=12, color=INK)
-    a.legend(fontsize=9, loc="upper left")
+
+
+def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
+    """Bars: total waiting of P7 (replicates) relative to P8 (no replication), per prefix length.
+    Panel (a) = E2 (load 0.75).  If results/E2L/ (long prefixes, load 0.6) has paired runs, it is drawn as a
+    separate panel (b): different load level, so it is not appended to the E2 bars."""
+    p = h1_pairs("E2")
+    q = h1_pairs("E2L")
+    two = len(q) > 0
+    ylab = "extra total waiting caused by replication (%)\nCacheRoute (P7) vs no replication (P8)"
+    if not two:
+        fig, a = plt.subplots(figsize=(7.2, 4.4))
+        _h1_bars(a, p, [("0.8", VIOLET), ("1.2", AQUA)])
+        a.set_ylim(-115, 50)
+        a.set_ylabel(ylab)
+        a.set_title("Replication helps short prefixes, hurts long ones", loc="left", fontsize=12, color=INK)
+        a.legend(fontsize=9, loc="upper left")
+    else:
+        fig, (a, b) = plt.subplots(1, 2, figsize=(12, 4.6), gridspec_kw={"width_ratios": [1.3, 1]})
+        _h1_bars(a, p, [("0.8", VIOLET), ("1.2", AQUA)])
+        a.set_ylim(-115, 50)
+        a.set_ylabel(ylab)
+        a.set_title("(a) E2: load 0.75 x capacity", loc="left", fontsize=12, color=INK)
+        a.legend(fontsize=9, loc="upper left")
+        _h1_bars(b, q, [("1.2", AQUA)])
+        lo, hi = q.groupby("L").extra_wait_pct.mean().agg(["min", "max"])
+        b.set_ylim(min(-10, lo * 1.3), max(10, hi * 1.3))
+        b.set_title("(b) E2L: long prefixes, load 0.6 x capacity, Zipf s = 1.2", loc="left", fontsize=12, color=INK)
+        fig.suptitle("Replication helps short prefixes, hurts long ones", x=0.01, ha="left", fontsize=13,
+                     color=INK)
     fig.tight_layout()
     fig.savefig(out, dpi=160, bbox_inches="tight")
-    print(out)
+    print(out, "(E2L panel)" if two else "(E2 only; no E2L data yet)")
     return p
 
 
