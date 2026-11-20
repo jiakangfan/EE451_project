@@ -1,0 +1,68 @@
+[2026-11-20T09:56:45Z] night start; commit b53ccf2; deadline Fri Nov 20 07:55:00 AM PST 2026
+[2026-11-20T09:56:45Z] [A] start configs/E1.yaml len8k_s0.8_r0.75 seeds 0 policies cache,sglang,sglang_tuned,dynamo,ours
+[2026-11-20T09:56:45Z] [B] start configs/E1.yaml len8k_s0.8_r0.5 seeds 0 
+[2026-11-20T10:27:49Z] [A] done configs/E1.yaml len8k_s0.8_r0.75 seeds 0: exit 1
+  total 5  done 5  valid 4  invalid 1  skipped 0  (updated 0s ago)
+[2026-11-20T10:27:49Z] [A] start configs/E1.yaml len8k_s0.8_r0.1 seeds 0 
+[2026-11-20T10:41:39Z] [B] done configs/E1.yaml len8k_s0.8_r0.5 seeds 0: exit 1
+  total 7  done 7  valid 5  invalid 2  skipped 0  (updated 0s ago)
+[2026-11-20T10:41:39Z] [B] start configs/E1.yaml len8k_s0.8_r1.0 seeds 0 
+[2026-11-20T11:14:10Z] [A] done configs/E1.yaml len8k_s0.8_r0.1 seeds 0: exit 0
+  total 7  done 7  valid 7  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T11:14:11Z] [A] start configs/E1.yaml len8k_s0.8_r0.25 seeds 0 
+[2026-11-20T11:24:35Z] [B] done configs/E1.yaml len8k_s0.8_r1.0 seeds 0: exit 1
+  total 7  done 7  valid 4  invalid 3  skipped 0  (updated 0s ago)
+[2026-11-20T11:24:35Z] [B] start configs/E2.yaml len8k_s1.2_w0.6_r0.75 seeds 1,2 
+[2026-11-20T11:49:57Z] [B] done configs/E2.yaml len8k_s1.2_w0.6_r0.75 seeds 1,2: exit 0
+  total 4  done 4  valid 4  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T11:49:57Z] [B] start configs/E2.yaml len2k_s1.2_w0.6_r0.75 seeds 0 
+[2026-11-20T11:50:14Z] [A] done configs/E1.yaml len8k_s0.8_r0.25 seeds 0: exit 0
+  total 7  done 7  valid 7  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T11:50:14Z] [A] start configs/E2.yaml len512_s1.2_w0.6_r0.75 seeds 1,2 
+[2026-11-20T12:02:56Z] [B] done configs/E2.yaml len2k_s1.2_w0.6_r0.75 seeds 0: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T12:02:56Z] [B] start configs/E2.yaml len8k_s0.8_w0.6_r0.75 seeds 0 
+[2026-11-20T12:15:48Z] [B] done configs/E2.yaml len8k_s0.8_w0.6_r0.75 seeds 0: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T12:15:48Z] [B] start configs/E1.yaml len8k_s0.8_r0.5 seeds 1,2 
+[2026-11-20T12:16:07Z] [A] done configs/E2.yaml len512_s1.2_w0.6_r0.75 seeds 1,2: exit 0
+  total 4  done 4  valid 4  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T12:16:08Z] [A] start configs/E2.yaml len512_s0.8_w0.6_r0.75 seeds 0 
+[2026-11-20T12:29:13Z] [A] done configs/E2.yaml len512_s0.8_w0.6_r0.75 seeds 0: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T12:29:13Z] [A] start configs/E2.yaml len2k_s0.8_w0.6_r0.75 seeds 0 
+[2026-11-20T12:42:12Z] [A] done configs/E2.yaml len2k_s0.8_w0.6_r0.75 seeds 0: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T12:42:12Z] [A] start configs/E1.yaml len8k_s0.8_r0.75 seeds 1,2 policies cache,sglang,sglang_tuned,dynamo,ours
+[2026-11-20T13:40:25Z] [B] done configs/E1.yaml len8k_s0.8_r0.5 seeds 1,2: exit 1
+  total 14  done 14  valid 10  invalid 4  skipped 0  (updated 0s ago)
+[2026-11-20T13:40:25Z] [B] start configs/E1.yaml len8k_s0.8_r1.0 seeds 1,2 policies cache,sglang,sglang_tuned,dynamo,ours
+[2026-11-20T13:42:20Z] [A] done configs/E1.yaml len8k_s0.8_r0.75 seeds 1,2: exit 1
+  total 10  done 10  valid 8  invalid 2  skipped 0  (updated 0s ago)
+[2026-11-20T13:42:20Z] [A] start configs/E1.yaml len8k_s0.8_r0.1 seeds 1,2 
+[2026-11-20T14:37:08Z] [B] done configs/E1.yaml len8k_s0.8_r1.0 seeds 1,2: exit 1
+  total 10  done 10  valid 8  invalid 2  skipped 0  (updated 0s ago)
+[2026-11-20T14:37:08Z] [B] start configs/E2.yaml len2k_s1.2_w0.6_r0.75 seeds 1,2 
+[2026-11-20T15:02:29Z] [B] done configs/E2.yaml len2k_s1.2_w0.6_r0.75 seeds 1,2: exit 0
+  total 4  done 4  valid 4  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T15:02:29Z] [B] start configs/E2.yaml len8k_s0.8_w0.6_r0.75 seeds 1,2 
+[2026-11-20T15:09:57Z] [A] done configs/E1.yaml len8k_s0.8_r0.1 seeds 1,2: exit 0
+  total 14  done 14  valid 14  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T15:09:58Z] [A] start configs/E2.yaml len512_s0.8_w0.6_r0.75 seeds 1,2 
+[2026-11-20T15:27:54Z] [B] done configs/E2.yaml len8k_s0.8_w0.6_r0.75 seeds 1,2: exit 0
+  total 4  done 4  valid 4  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T15:35:54Z] [A] done configs/E2.yaml len512_s0.8_w0.6_r0.75 seeds 1,2: exit 0
+  total 4  done 4  valid 4  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T15:35:54Z] [A] start configs/E2.yaml len2k_s0.8_w0.6_r0.75 seeds 1,2 
+[2026-11-20T15:55:18Z] deadline reached: asking both matrices to stop after their current run
+[2026-11-20T16:01:22Z] [A] done configs/E2.yaml len2k_s0.8_w0.6_r0.75 seeds 1,2: exit 0
+  total 4  done 4  valid 4  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T16:01:22Z] [A] deadline passed: skip configs/E1.yaml len8k_s0.8_r0.25 seeds 1,2
+[2026-11-20T16:01:22Z] night done
+group A [done]  backend=vllm config=configs/E2.yaml
+  total 4  done 4  valid 4  invalid 0  skipped 0  (updated 0s ago)
+  2026-11-20T15:42:17Z	A	E2	len2k_s0.8_w0.6_r0.75	cacheroute	1	1	0	383
+group B [done]  backend=vllm config=configs/E2.yaml
+  total 4  done 4  valid 4  invalid 0  skipped 0  (updated 2008s ago)
+  2026-11-20T15:08:53Z	B	E2	len8k_s0.8_w0.6_r0.75	cacheroute	1	1	0	383
+EXIT=0
