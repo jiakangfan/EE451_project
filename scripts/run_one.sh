@@ -142,7 +142,7 @@ take_lock "$LOCK" || { echo "another run_one holds the group $GROUP lock ($LOCK)
 LG_PID="" CLEANED=0 FINALIZED=0 WORKERS_STARTED=0
 cleanup() {
     local rc=$?
-    (( CLEANED )) && return
+    (( CLEANED )) && return 0
     CLEANED=1
     if [[ -n "$LG_PID" ]] && kill -0 "$LG_PID" 2>/dev/null; then
         log "cleanup: TERM load_gen ($LG_PID)"

@@ -96,7 +96,10 @@ is_ours() {
     now=$(proc_lstart "$pgid")
     if [[ -n "$now" ]]; then
         [[ "$now" == "$lstart" && "$(proc_pgid "$pgid")" == "$pgid" ]]
-        return
+        # explicit status: a bare `return` inside a trap handler (EXIT after SIGTERM) returns the status of the
+        # command run before the trap (e.g. `exit 30`), so is_ours was always false during signal cleanup and
+        # run_one left its workers running (B1 interrupt test, 2026-11-20).
+        return $?
     fi
     group_alive "$pgid"
 }
