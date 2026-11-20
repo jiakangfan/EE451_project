@@ -1,0 +1,9 @@
+[2026-11-20T09:28:08Z] pilot start; commit ab51c3d
+[2026-11-20T09:56:39Z] pilot done: A exit 0, B exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+  2026-11-20T09:50:14Z	A	E2	len512_s1.2_w0.6_r0.75	cacheroute_affinity	0	1	0	402
+  2026-11-20T09:56:39Z	A	E2	len512_s1.2_w0.6_r0.75	cacheroute	0	1	0	385
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 937s ago)
+  2026-11-20T09:34:38Z	B	E2	len8k_s1.2_w0.6_r0.75	cacheroute	0	1	0	389
+  2026-11-20T09:41:02Z	B	E2	len8k_s1.2_w0.6_r0.75	cacheroute_affinity	0	1	0	385
+EXIT=0
