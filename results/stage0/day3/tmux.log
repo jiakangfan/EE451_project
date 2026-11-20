@@ -1,0 +1,28 @@
+[2026-11-20T22:00:46Z] day3 start; commit 9a73417; deadline Fri Nov 20 02:50:46 PM PST 2026
+[2026-11-20T22:00:46Z] [B] start configs/E2.yaml len16k_s1.2_w0.6_r0.75 seeds 0 
+[2026-11-20T22:00:46Z] [A] start configs/E2.yaml len16k_s0.8_w0.6_r0.75 seeds 0 
+[2026-11-20T22:13:50Z] [A] done configs/E2.yaml len16k_s0.8_w0.6_r0.75 seeds 0: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T22:13:50Z] [A] start configs/E2.yaml len16k_s0.8_w0.6_r0.75 seeds 1 
+[2026-11-20T22:13:52Z] [B] done configs/E2.yaml len16k_s1.2_w0.6_r0.75 seeds 0: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T22:13:52Z] [B] start configs/E2.yaml len16k_s1.2_w0.6_r0.75 seeds 1 
+[2026-11-20T22:26:48Z] [B] done configs/E2.yaml len16k_s1.2_w0.6_r0.75 seeds 1: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T22:26:48Z] [B] start configs/E2.yaml len16k_s1.2_w0.6_r0.75 seeds 2 
+[2026-11-20T22:39:39Z] [B] done configs/E2.yaml len16k_s1.2_w0.6_r0.75 seeds 2: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T22:39:43Z] [A] done configs/E2.yaml len16k_s0.8_w0.6_r0.75 seeds 1: exit 1
+  total 2  done 2  valid 0  invalid 2  skipped 0  (updated 0s ago)
+[2026-11-20T22:39:43Z] [A] start configs/E2.yaml len16k_s0.8_w0.6_r0.75 seeds 2 
+[2026-11-20T22:50:46Z] deadline reached: asking both matrices to stop after their current run
+[2026-11-20T22:58:50Z] [A] done configs/E2.yaml len16k_s0.8_w0.6_r0.75 seeds 2: exit 1
+  total 2  done 2  valid 1  invalid 1  skipped 0  (updated 0s ago)
+[2026-11-20T22:58:50Z] day3 done
+group A [done]  backend=vllm config=configs/E2.yaml
+  total 2  done 2  valid 1  invalid 1  skipped 0  (updated 0s ago)
+  2026-11-20T22:46:06Z	A	E2	len16k_s0.8_w0.6_r0.75	cacheroute	2	1	0	383
+group B [done]  backend=vllm config=configs/E2.yaml
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 1151s ago)
+  2026-11-20T22:33:14Z	B	E2	len16k_s1.2_w0.6_r0.75	cacheroute_affinity	2	1	0	386
+EXIT=0

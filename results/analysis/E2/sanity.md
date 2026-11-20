@@ -1,6 +1,12 @@
 # 健全性检查：E2
 
-有效 36，无效 0，缺失 0（共 36）。
+有效 45，无效 3，缺失 0（共 48）。
+
+## 无效 run（不进聚合）
+
+- `len16k_s0.8_w0.6_r0.75/cacheroute_seed1`：meta_invalid, fail_rate
+- `len16k_s0.8_w0.6_r0.75/cacheroute_affinity_seed1`：meta_invalid, fail_rate
+- `len16k_s0.8_w0.6_r0.75/cacheroute_affinity_seed2`：meta_invalid, fail_rate
 
 ## 警告
 
@@ -37,9 +43,21 @@
 - `len8k_s1.2_w0.6_r0.75/cacheroute_affinity_seed0`：seed_p99_spread
 - `len8k_s1.2_w0.6_r0.75/cacheroute_affinity_seed1`：cold_def_disagree, seed_p99_spread
 - `len8k_s1.2_w0.6_r0.75/cacheroute_affinity_seed2`：cold_def_disagree, seed_p99_spread
+- `len16k_s0.8_w0.6_r0.75/cacheroute_seed0`：cold_def_disagree
+- `len16k_s0.8_w0.6_r0.75/cacheroute_seed1`：loadgen_marked_invalid, cold_def_disagree
+- `len16k_s0.8_w0.6_r0.75/cacheroute_affinity_seed1`：loadgen_marked_invalid, cold_def_disagree
+- `len16k_s0.8_w0.6_r0.75/cacheroute_affinity_seed2`：loadgen_marked_invalid, cold_def_disagree
+- `len16k_s1.2_w0.6_r0.75/cacheroute_seed0`：cold_def_disagree, seed_p99_spread
+- `len16k_s1.2_w0.6_r0.75/cacheroute_seed1`：cold_def_disagree, seed_p99_spread
+- `len16k_s1.2_w0.6_r0.75/cacheroute_seed2`：cold_def_disagree, seed_p99_spread
+- `len16k_s1.2_w0.6_r0.75/cacheroute_affinity_seed0`：seed_p99_spread
+- `len16k_s1.2_w0.6_r0.75/cacheroute_affinity_seed1`：seed_p99_spread
+- `len16k_s1.2_w0.6_r0.75/cacheroute_affinity_seed2`：cold_def_disagree, seed_p99_spread
 
 ## 跨 run / 全局警告
 
+- seed_p99_spread:len16k_s1.2_w0.6_r0.75/cacheroute:0.406
+- seed_p99_spread:len16k_s1.2_w0.6_r0.75/cacheroute_affinity:0.362
 - seed_p99_spread:len2k_s0.8_w0.6_r0.75/cacheroute:1.000
 - seed_p99_spread:len2k_s0.8_w0.6_r0.75/cacheroute_affinity:1.230
 - seed_p99_spread:len2k_s1.2_w0.6_r0.75/cacheroute:0.114
