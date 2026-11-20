@@ -88,3 +88,180 @@ Terminated
 [2026-11-20T08:48:16Z] stop: TERM worker8001 (pgid 556776)
 GPU memory released
 [2026-11-20T08:48:17Z] run_one: ended without a result (exit 30); partial files stay in /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps006/rr_seed0/20261120T084708Z
+[2026-11-20T08:51:38Z] E0 sweep: qcap_len L=8192 group A backend vllm (single worker on the group's first GPU), max 10 runs
+[2026-11-20T08:51:38Z] step 1: run qcap_len8k_rps006
+[2026-11-20T08:51:38Z] === run_one E0/qcap_len8k_rps006 policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T08:51:38Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T08:51:38Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:51:38Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps006/rr_seed0/20261120T085138Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T08:51:38Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E0.yaml --name qcap_len8k_rps006 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps006/rr_seed0/20261120T085138Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps006/rr_seed0/20261120T085138Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T08:51:38Z]   num_req=1100 expected load 193s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T08:51:38Z]   results -> /home/jiakang/ee451/router/results/E0/qcap_len8k_rps006/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps006/rr_seed0/20261120T085138Z
+[2026-11-20T08:52:18Z] worker(GPU 0) on port 8001 healthy after 37s
+KV capacity: [199664] (source ['metrics']), max_num_batched_tokens=[]
+[2026-11-20T08:52:20Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=a6c96238fb6da7d610a433f55ea549ae0501cf285263c1e80a3e5d52641ea539
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] qcap_len8k_rps006 seed=0: ok=1100/1100 mean=526.5 p50=71.9 p99=8581.6 ms; lag p99=2.29 ms late_frac=0.0000
+[2026-11-20T08:55:37Z] stop: TERM router (pgid 562250)
+[2026-11-20T08:55:37Z] stop: TERM worker8001 (pgid 560993)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E0/qcap_len8k_rps006/rr_seed0.*
+[2026-11-20T08:55:41Z] run_one finished: exit 0
+[2026-11-20T08:55:41Z] step 2: run qcap_len8k_rps012
+[2026-11-20T08:55:41Z] === run_one E0/qcap_len8k_rps012 policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T08:55:41Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T08:55:41Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:55:41Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps012/rr_seed0/20261120T085541Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T08:55:41Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E0.yaml --name qcap_len8k_rps012 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps012/rr_seed0/20261120T085541Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps012/rr_seed0/20261120T085541Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T08:55:41Z]   num_req=2200 expected load 190s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T08:55:41Z]   results -> /home/jiakang/ee451/router/results/E0/qcap_len8k_rps012/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps012/rr_seed0/20261120T085541Z
+[2026-11-20T08:56:21Z] worker(GPU 0) on port 8001 healthy after 37s
+KV capacity: [199664] (source ['metrics']), max_num_batched_tokens=[]
+[2026-11-20T08:56:23Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=bf89060abbed6be1d6761c9fdce63fc0a0f473fff6e1621a38176d7fdddead7d
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] qcap_len8k_rps012 seed=0: ok=2200/2200 mean=1009.2 p50=94.8 p99=11649.2 ms; lag p99=2.17 ms late_frac=0.0000
+[2026-11-20T08:59:36Z] stop: TERM router (pgid 566001)
+[2026-11-20T08:59:37Z] stop: TERM worker8001 (pgid 564718)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E0/qcap_len8k_rps012/rr_seed0.*
+[2026-11-20T08:59:40Z] run_one finished: exit 0
+[2026-11-20T08:59:40Z] step 3: run qcap_len8k_rps008p5
+[2026-11-20T08:59:41Z] === run_one E0/qcap_len8k_rps008p5 policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T08:59:41Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T08:59:41Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:59:41Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps008p5/rr_seed0/20261120T085941Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T08:59:41Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E0.yaml --name qcap_len8k_rps008p5 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps008p5/rr_seed0/20261120T085941Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps008p5/rr_seed0/20261120T085941Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T08:59:41Z]   num_req=1550 expected load 189s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T08:59:41Z]   results -> /home/jiakang/ee451/router/results/E0/qcap_len8k_rps008p5/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps008p5/rr_seed0/20261120T085941Z
+[2026-11-20T09:00:20Z] worker(GPU 0) on port 8001 healthy after 37s
+KV capacity: [199664] (source ['metrics']), max_num_batched_tokens=[]
+[2026-11-20T09:00:23Z] router on port 8000 healthy after 3s
+    [load_gen] workload_sha256=fcfb7f8262584dfc4abe14a4112990d9ef76b5b9eb28b13ccd2fd81175d6b3d4
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] qcap_len8k_rps008p5 seed=0: ok=1550/1550 mean=727.1 p50=78.5 p99=10287.8 ms; lag p99=2.18 ms late_frac=0.0000
+[2026-11-20T09:03:35Z] stop: TERM router (pgid 569412)
+[2026-11-20T09:03:35Z] stop: TERM worker8001 (pgid 568175)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E0/qcap_len8k_rps008p5/rr_seed0.*
+[2026-11-20T09:03:39Z] run_one finished: exit 0
+[2026-11-20T09:03:39Z] step 4: run qcap_len8k_rps010p1
+[2026-11-20T09:03:39Z] === run_one E0/qcap_len8k_rps010p1 policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T09:03:39Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T09:03:39Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T09:03:39Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps010p1/rr_seed0/20261120T090339Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T09:03:39Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E0.yaml --name qcap_len8k_rps010p1 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps010p1/rr_seed0/20261120T090339Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps010p1/rr_seed0/20261120T090339Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T09:03:39Z]   num_req=1850 expected load 191s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T09:03:39Z]   results -> /home/jiakang/ee451/router/results/E0/qcap_len8k_rps010p1/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E0/qcap_len8k_rps010p1/rr_seed0/20261120T090339Z
+[2026-11-20T09:04:19Z] worker(GPU 0) on port 8001 healthy after 37s
+KV capacity: [199664] (source ['metrics']), max_num_batched_tokens=[]
+[2026-11-20T09:04:21Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=2bb983fcb9a410fd8ed670b27d59cbc81e21637aa6a137cf3b045e3c83a641de
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] qcap_len8k_rps010p1 seed=0: ok=1850/1850 mean=840.2 p50=82.6 p99=10977.0 ms; lag p99=2.17 ms late_frac=0.0000
+[2026-11-20T09:07:35Z] stop: TERM router (pgid 572824)
+[2026-11-20T09:07:36Z] stop: TERM worker8001 (pgid 571757)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E0/qcap_len8k_rps010p1/rr_seed0.*
+[2026-11-20T09:07:39Z] run_one finished: exit 0
+[2026-11-20T09:07:39Z] step 5: done q_cap=10.1 bound=eq
+[2026-11-20T09:07:39Z] RESULT qcap_len L=8192: q_cap=10.1 bound=eq
+[2026-11-20T09:07:40Z] E0 sweep: qcap_len L=512 group A backend vllm (single worker on the group's first GPU), max 10 runs
+[2026-11-20T09:07:40Z] step 1: run qcap_len512_rps008
+[2026-11-20T09:07:40Z] === run_one E0/qcap_len512_rps008 policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T09:07:40Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T09:07:40Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T09:07:40Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps008/rr_seed0/20261120T090740Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T09:07:40Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E0.yaml --name qcap_len512_rps008 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps008/rr_seed0/20261120T090740Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps008/rr_seed0/20261120T090740Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T09:07:40Z]   num_req=1450 expected load 189s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T09:07:40Z]   results -> /home/jiakang/ee451/router/results/E0/qcap_len512_rps008/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps008/rr_seed0/20261120T090740Z
+[2026-11-20T09:08:19Z] worker(GPU 0) on port 8001 healthy after 37s
+KV capacity: [199664] (source ['metrics']), max_num_batched_tokens=[]
+[2026-11-20T09:08:22Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=19f89cc70ebeff5b6fa1d2986218b42de5c207562427c47ecdb7c9accccd34a0
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] qcap_len512_rps008 seed=0: ok=1450/1450 mean=64.2 p50=44.7 p99=228.0 ms; lag p99=2.26 ms late_frac=0.0000
+[2026-11-20T09:11:34Z] stop: TERM router (pgid 575384)
+[2026-11-20T09:11:34Z] stop: TERM worker8001 (pgid 574658)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E0/qcap_len512_rps008/rr_seed0.*
+[2026-11-20T09:11:38Z] run_one finished: exit 0
+[2026-11-20T09:11:38Z] step 2: run qcap_len512_rps017
+[2026-11-20T09:11:38Z] === run_one E0/qcap_len512_rps017 policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T09:11:38Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T09:11:38Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T09:11:38Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps017/rr_seed0/20261120T091138Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T09:11:38Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E0.yaml --name qcap_len512_rps017 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps017/rr_seed0/20261120T091138Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps017/rr_seed0/20261120T091138Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T09:11:38Z]   num_req=3100 expected load 185s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T09:11:38Z]   results -> /home/jiakang/ee451/router/results/E0/qcap_len512_rps017/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps017/rr_seed0/20261120T091138Z
+[2026-11-20T09:12:17Z] worker(GPU 0) on port 8001 healthy after 36s
+KV capacity: [199664] (source ['metrics']), max_num_batched_tokens=[]
+[2026-11-20T09:12:20Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=7bc3e97ede3db6d1f5cb7417922f4b67695c5db15a1ef7a792a418613b9f093c
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] qcap_len512_rps017 seed=0: ok=3100/3100 mean=156.8 p50=98.8 p99=730.1 ms; lag p99=2.13 ms late_frac=0.0000
+[2026-11-20T09:15:28Z] stop: TERM router (pgid 578852)
+[2026-11-20T09:15:29Z] stop: TERM worker8001 (pgid 578033)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E0/qcap_len512_rps017/rr_seed0.*
+[2026-11-20T09:15:32Z] run_one finished: exit 0
+[2026-11-20T09:15:32Z] step 3: run qcap_len512_rps025
+[2026-11-20T09:15:32Z] === run_one E0/qcap_len512_rps025 policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T09:15:32Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T09:15:32Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T09:15:32Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps025/rr_seed0/20261120T091532Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T09:15:32Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E0.yaml --name qcap_len512_rps025 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps025/rr_seed0/20261120T091532Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps025/rr_seed0/20261120T091532Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T09:15:32Z]   num_req=4500 expected load 182s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T09:15:32Z]   results -> /home/jiakang/ee451/router/results/E0/qcap_len512_rps025/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps025/rr_seed0/20261120T091532Z
+[2026-11-20T09:16:12Z] worker(GPU 0) on port 8001 healthy after 37s
+KV capacity: [199664] (source ['metrics']), max_num_batched_tokens=[]
+[2026-11-20T09:16:14Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=b3a619d7644870546d9a50c9dee481f65202080041ae5748153793f027b9aeea
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] qcap_len512_rps025 seed=0: ok=4500/4500 mean=7814.9 p50=7236.4 p99=12353.1 ms; lag p99=2.94 ms late_frac=0.0000
+[2026-11-20T09:19:31Z] stop: TERM router (pgid 582253)
+[2026-11-20T09:19:32Z] stop: TERM worker8001 (pgid 581426)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E0/qcap_len512_rps025/rr_seed0.*
+[2026-11-20T09:19:35Z] run_one finished: exit 0
+[2026-11-20T09:19:35Z] step 4: run qcap_len512_rps020p6
+[2026-11-20T09:19:36Z] === run_one E0/qcap_len512_rps020p6 policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T09:19:36Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T09:19:36Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T09:19:36Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps020p6/rr_seed0/20261120T091936Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T09:19:36Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E0.yaml --name qcap_len512_rps020p6 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps020p6/rr_seed0/20261120T091936Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps020p6/rr_seed0/20261120T091936Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T09:19:36Z]   num_req=3750 expected load 185s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T09:19:36Z]   results -> /home/jiakang/ee451/router/results/E0/qcap_len512_rps020p6/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps020p6/rr_seed0/20261120T091936Z
+[2026-11-20T09:20:15Z] worker(GPU 0) on port 8001 healthy after 37s
+KV capacity: [199664] (source ['metrics']), max_num_batched_tokens=[]
+[2026-11-20T09:20:18Z] router on port 8000 healthy after 3s
+    [load_gen] workload_sha256=afef11152f8cbd36e629dbc8bc9f51cb19e56f74c54dd72f338678ca5151f7f0
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] qcap_len512_rps020p6 seed=0: ok=3750/3750 mean=418.8 p50=246.4 p99=1829.3 ms; lag p99=2.10 ms late_frac=0.0000
+[2026-11-20T09:23:26Z] stop: TERM router (pgid 585852)
+[2026-11-20T09:23:26Z] stop: TERM worker8001 (pgid 584994)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E0/qcap_len512_rps020p6/rr_seed0.*
+[2026-11-20T09:23:29Z] run_one finished: exit 0
+[2026-11-20T09:23:30Z] step 5: run qcap_len512_rps022p7
+[2026-11-20T09:23:30Z] === run_one E0/qcap_len512_rps022p7 policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T09:23:30Z] === will start 1 vllm worker(s), group A ===
+[2026-11-20T09:23:30Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T09:23:30Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps022p7/rr_seed0/20261120T092330Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T09:23:30Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/E0.yaml --name qcap_len512_rps022p7 --seed 0 --out /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps022p7/rr_seed0/20261120T092330Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps022p7/rr_seed0/20261120T092330Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T09:23:30Z]   num_req=4100 expected load 183s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T09:23:30Z]   results -> /home/jiakang/ee451/router/results/E0/qcap_len512_rps022p7/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/E0/qcap_len512_rps022p7/rr_seed0/20261120T092330Z
+[2026-11-20T09:24:10Z] worker(GPU 0) on port 8001 healthy after 37s
+KV capacity: [199664] (source ['metrics']), max_num_batched_tokens=[]
+[2026-11-20T09:24:12Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=3548d9367a2cb22dcffc8adf9ab11924dca6250fa8066ebf1f61faa7c2c7d0fe
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] qcap_len512_rps022p7 seed=0: ok=4100/4100 mean=1017.0 p50=694.4 p99=3319.7 ms; lag p99=2.15 ms late_frac=0.0000
+[2026-11-20T09:27:18Z] stop: TERM router (pgid 589311)
+[2026-11-20T09:27:19Z] stop: TERM worker8001 (pgid 588534)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/E0/qcap_len512_rps022p7/rr_seed0.*
+[2026-11-20T09:27:22Z] run_one finished: exit 0
+[2026-11-20T09:27:22Z] step 6: done q_cap=20.6 bound=eq
+[2026-11-20T09:27:22Z] RESULT qcap_len L=512: q_cap=20.6 bound=eq

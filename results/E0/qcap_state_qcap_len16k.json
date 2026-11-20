@@ -1,0 +1,17 @@
+{
+ "halve": 0,
+ "extend": 0,
+ "bisect": 2,
+ "appended": [
+  {
+   "name": "qcap_len16k_rps006p0",
+   "rate": 6.0,
+   "kind": "bisect"
+  },
+  {
+   "name": "qcap_len16k_rps007p3",
+   "rate": 7.3,
+   "kind": "bisect"
+  }
+ ]
+}

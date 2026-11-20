@@ -1,0 +1,827 @@
+{
+ "rows": [
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/profile_conc.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len16k_rps004/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len16k_rps006p0/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len16k_rps007p3/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len16k_rps009/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len2k_rps008/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len2k_rps016/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len2k_rps017p5/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len2k_rps019p2/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len2k_rps023/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len512_rps008/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len512_rps017/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len512_rps020p6/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len512_rps022p7/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len512_rps025/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len8k_rps006/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len8k_rps008p5/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len8k_rps010p1/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/E0/qcap_len8k_rps012/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/ITF/itf_A_alone/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/ITF/itf_A_alone/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/ITF/itf_A_alone/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/ITF/itf_A_par/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/ITF/itf_A_par/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/ITF/itf_A_par/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/ITF/itf_B_par/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/ITF/itf_B_par/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "4",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/ITF/itf_B_par/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "5",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_drift/cache_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_drift/cache_seed0.meta.json",
+   "group": "B",
+   "gpu": "4",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_drift/cache_seed0.meta.json",
+   "group": "B",
+   "gpu": "5",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_drift/cacheroute_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_drift/cacheroute_seed0.meta.json",
+   "group": "B",
+   "gpu": "4",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_drift/cacheroute_seed0.meta.json",
+   "group": "B",
+   "gpu": "5",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_drift/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_drift/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "4",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_drift/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "5",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_rps2/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_rps2/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_rps2/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_rps2/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_rps2/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_rps2/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_whale/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_whale/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_whale/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_whale/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_whale/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_whale/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_whale/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_whale/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/SMOKE/smoke_8k_whale/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/ITF/itf_A_alone/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/ITF/itf_A_alone/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/ITF/itf_A_alone/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/ITF/itf_A_par/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/ITF/itf_A_par/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/ITF/itf_A_par/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/ITF/itf_B_par/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/ITF/itf_B_par/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "4",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/ITF/itf_B_par/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "5",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_drift/cache_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_drift/cache_seed0.meta.json",
+   "group": "B",
+   "gpu": "4",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_drift/cache_seed0.meta.json",
+   "group": "B",
+   "gpu": "5",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_drift/cacheroute_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_drift/cacheroute_seed0.meta.json",
+   "group": "B",
+   "gpu": "4",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_drift/cacheroute_seed0.meta.json",
+   "group": "B",
+   "gpu": "5",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_drift/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_drift/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "4",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_drift/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "5",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_rps2/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_rps2/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_rps2/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_rps2/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_rps2/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_rps2/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_whale/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_whale/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_whale/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_whale/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_whale/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_whale/cacheroute_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_whale/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_whale/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/SMOKE/smoke_8k_whale/rr_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/repeat/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/repeat/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T083647Z/repeat/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T085124Z/E0/profile_conc.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T085124Z/E0/qcap_len2k_rps008/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/_attempts/presync_20261120T085124Z/E0/qcap_len2k_rps016/rr_seed0.meta.json",
+   "group": "B",
+   "gpu": "3",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/repeat/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "0",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/repeat/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "1",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  },
+  {
+   "meta": "/home/jiakang/ee451/router/results/repeat/SMOKE/smoke_8k_rps2/cache_seed0.meta.json",
+   "group": "A",
+   "gpu": "2",
+   "kv_capacity_tokens": 199664,
+   "source": "metrics",
+   "max_num_batched_tokens": null
+  }
+ ],
+ "min": 199664,
+ "max": 199664,
+ "spread_frac": 0.0,
+ "per_gpu": {
+  "0": [
+   199664
+  ],
+  "1": [
+   199664
+  ],
+  "2": [
+   199664
+  ],
+  "3": [
+   199664
+  ],
+  "4": [
+   199664
+  ],
+  "5": [
+   199664
+  ]
+ }
+}

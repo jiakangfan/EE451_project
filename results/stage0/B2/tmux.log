@@ -1,9 +1,35 @@
-[2026-11-20T08:36:57Z] B2 start; commit a1f3c33; A: profile s8192 s512 full8192; B: s2048 s16384
-[2026-11-20T08:36:57Z] [A] profile start
-[2026-11-20T08:36:57Z] [B] s2048 start
-[2026-11-20T08:36:57Z] [B] s2048 exit 2
-[2026-11-20T08:36:57Z] [B] s2048 failed (exit 2): chain B ends
-[2026-11-20T08:47:08Z] [A] profile exit 0
-[2026-11-20T08:47:08Z] [A] s8192 start
-[2026-11-20T08:48:14Z] signal: stopping our process group
-EXIT=30
+[2026-11-20T08:51:38Z] B2 start; commit ff49f8a; A: s8192 s512; B: s2048 s16384 full8192
+[2026-11-20T08:51:38Z] [A] s8192 start
+[2026-11-20T08:51:38Z] [B] s2048 start
+[2026-11-20T09:03:21Z] [B] s2048 exit 0
+[2026-11-20T09:03:21Z] [B] s16384 start
+[2026-11-20T09:07:39Z] [A] s8192 exit 0
+[2026-11-20T09:07:39Z] [A] s512 start
+[2026-11-20T09:20:41Z] [B] s16384 exit 0
+[2026-11-20T09:20:41Z] [B] full8192 start
+[2026-11-20T09:21:56Z] [B] full8192 exit 30
+[2026-11-20T09:21:56Z] [B] full8192 failed (exit 30): chain B ends
+[2026-11-20T09:27:22Z] [A] s512 exit 0
+[2026-11-20T09:27:22Z] chains done: A exit 0, B exit 30
+  ],
+  "2": [
+   199664
+  ],
+  "3": [
+   199664
+  ],
+  "4": [
+   199664
+  ],
+  "5": [
+   199664
+  ]
+ }
+}
+qcap_len512: q_cap=20.6 bound=eq  8:pass(185ms)  17:pass(664ms)  20.6:pass(1440ms)  22.7:fail(2920ms)  25:fail(12387ms)  34:none  51:none  68:none
+qcap_len2k: q_cap=16.0 bound=eq  8:pass(317ms)  16:pass(1708ms)  17.5:fail(3692ms)  19.2:fail(5166ms)  23:fail(7764ms)  31:none  47:none  62:none
+qcap_len8k: q_cap=10.1 bound=eq  6:pass(152ms)  8.5:pass(199ms)  10.1:pass(1492ms)  12:fail(2931ms)  17:none  23:none  35:none  46:none
+qcap_len16k: q_cap=7.3 bound=eq  4:pass(190ms)  6:pass(216ms)  7.3:pass(396ms)  9:fail(3437ms)  13:none  17:none  26:none  34:none
+qcapfull_len8k: q_cap=None bound=None  1:none  2:none  3:none  4:none  6:none  8:none
+[2026-11-20T09:27:23Z] B2 done
+EXIT=0
