@@ -110,22 +110,24 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
         for xi, v in zip(xs, m):
             a.annotate(f"{v * 1000:.0f} ms", (xi, v), textcoords="offset points", xytext=(0, 3), ha="center",
                        va="bottom", fontsize=9, color=INK)
-    # crossover note at the longest prefix: P8 faster in how many seed pairs?
-    L = lens[-1]
-    q = d[d.L == L].pivot_table(index=["s", "seed"], columns="policy", values="mean_ttft_ok_ms")
-    n_win, n = int((q.cacheroute_affinity < q.cacheroute).sum()), len(q)
-    gain = 1 - q.cacheroute_affinity.mean() / q.cacheroute.mean()
-    top = d[d.L == L].groupby("policy").mean_ttft_ok_ms.mean().max() / 1000
-    a.annotate(f"{names[-1]}: no replication {gain:.0%} faster\n(P8 < P7 in {n_win}/{n} seed pairs)",
-               (x[-1], top * 2.2), ha="center", va="bottom", fontsize=10, color=INK, fontweight="bold")
+    # crossover note above every prefix length where no replication (P8) is faster on average
+    for xi, L, nm in zip(x, lens, names):
+        q = d[d.L == L].pivot_table(index=["s", "seed"], columns="policy", values="mean_ttft_ok_ms").dropna()
+        if q.empty or q.cacheroute_affinity.mean() >= q.cacheroute.mean():
+            continue
+        n_win, n = int((q.cacheroute_affinity < q.cacheroute).sum()), len(q)
+        gain = 1 - q.cacheroute_affinity.mean() / q.cacheroute.mean()
+        top = q.max().max() / 1000
+        a.annotate(f"{nm}: no replication\n{gain:.0%} faster\n({n_win}/{n} seed pairs)", (xi, top * 1.9),
+                   ha="center", va="bottom", fontsize=9.5, color=INK, fontweight="bold")
     a.set_yscale("log")
-    a.set_ylim(0.04, 40)
+    a.set_ylim(0.04, max(40, d.mean_ttft_ok_ms.max() / 1000 * 15))   # room for the notes above tall groups
     a.set_xlim(-0.6, len(lens) - 0.4)
     a.set_xticks(x, [f"{nm}\n{rate[Lk]:.1f} req/s" for nm, Lk in zip(names, lens)])
     a.grid(axis="x", visible=False)
     a.set_xlabel("prefix length (tokens); total request rate over 3 GPUs")
     a.set_ylabel("mean time to first token (s, log scale)")
-    a.set_title("(a) Mean TTFT: replication wins at short prefixes, loses at 8K", loc="left", fontsize=11.5,
+    a.set_title("(a) Mean TTFT: replication wins at short prefixes, loses at long ones", loc="left", fontsize=11.5,
                 color=INK, pad=20)
     a.text(0, 1.015, f"E2: load 0.75 x capacity, hot doc (60% of requests) = {u:g} cards; "
            f"mean of 6 runs (3 seeds x Zipf s 0.8 / 1.2)", transform=a.transAxes, fontsize=9, color=INK2,
@@ -143,8 +145,9 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
     b.set_xlabel("prefix length (tokens)")
     b.set_ylabel("P99 TTFT (s, log scale)")
     b.set_title("(b) P99 (same runs)", loc="left", fontsize=11.5, color=INK, pad=20)
-    b.text(0, 1.015, "8K: both overloaded (7.5-35 s), order flips run to run", transform=b.transAxes,
-           fontsize=9, color=INK2, va="bottom")
+    lo, hi = d[d.L == lens[-1]].p99_ttft_ms.agg(["min", "max"]) / 1000
+    b.text(0, 1.015, f"{names[-1]}: both overloaded ({lo:.1f}-{hi:.0f} s per run), order flips run to run",
+           transform=b.transAxes, fontsize=9, color=INK2, va="bottom")
     fig.tight_layout()
     fig.savefig(out, dpi=160, bbox_inches="tight")
     print(out)
