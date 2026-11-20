@@ -1,0 +1,2 @@
+sweep,sweep_key,policy,configs,rates,rates_rps,max_qps_x,max_qps_rps,bound,non_monotonic,incomplete,unanimous,max_pass_rate_x,max_pass_rate_rps,interval_lo_x,interval_hi_x,status,votes,p99_means,slo_ms,rate_unit
+0,"{""num_docs"": 35, ""prefix_len"": 8192, ""rate_unit"": ""rps"", ""whale_share"": 0.0, ""zipf_s"": 0.8}",rr,"itf_A_alone,itf_A_par,itf_B_par","[6.0, 6.0, 6.0]","[6.0, 6.0, 6.0]",6.0,6.0,lt,False,False,True,,,,6.0,"[""fail"", ""fail"", ""fail""]","[[0, 1], [0, 1], [0, 1]]","[4470.546, 4481.112, 4173.757]",2000.0,rps

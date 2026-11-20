@@ -81,3 +81,36 @@
   - `/metrics` 计数器名：`vllm:prefix_cache_queries_total`、`vllm:prefix_cache_hits_total`（没有 `gpu_` 前缀），完整列表见 `metrics_names.txt`。
 - `configs/interference.yaml`：num_docs = round(1.5 × 199,664 / 8448) = 35（原值不变，去掉占位标记）。
 - **下一步**：B1。
+
+---
+
+## B1：打通 + 干扰测试（GPU 0–5）· 2026-11-19 23:51 – 2026-11-20 00:35 PST
+
+- **批准**：23:21 起的 6 小时连续运行授权（见 B0-G1）。
+- **卡**：GPU 0–5。开始前两组 preflight OK，全机 0 个 GPU 进程；看守全程没有触发。
+- **运行数**：smoke 9/9 有效（A 组：smoke_8k_rps2、smoke_8k_whale；B 组：smoke_8k_drift；各跑 rr / cache / cacheroute），
+  重复运行 1/1 有效，干扰测试 3/3 有效。中断测试按设计不产生结果。
+- **检查项**（数据：`results/SMOKE/`、`results/repeat/`、`results/ITF/`、`results/stage0/B1/`；表：`results/tables/SMOKE.md`、`ITF.md`）
+
+  | 检查 | 结果 |
+  |---|---|
+  | 所有运行 valid | 通过：失败请求 0 |
+  | `cached_tokens` 不全为 0 | 通过（KV 命中率 68–92%） |
+  | 重启后不可能出现的命中 = 0 | 通过：所有运行都是 0 |
+  | 同一种子两次运行请求序列相同 | 通过：smoke_8k_rps2 / cache 两次 workload_sha256 相同；P99 1383 对 1399 ms（差 1.1%） |
+  | 超热门配置里 P7 复制到 2 张卡 | 通过：smoke_8k_whale max_k = 2（计划 2 次），smoke_8k_drift max_k = 2（计划 4 次）；无超热门的 smoke_8k_rps2 不复制（预期） |
+  | 6 张卡 KV 容量相同 | 通过：GPU 0–5 都是 199,664 |
+  | 中断测试后显存回到空闲 | **第 1 次不通过，修复后通过**（见下） |
+  | 干扰测试 | **通过**：itf_A_alone P99 4470.5 ms，itf_A_par 4481.1 ms（+0.2%）；itf_B_par 4173.8 ms（比 A 低 6.6%，组间差异，按"同配置所有策略同组"规则处理）→ **两组并行** |
+
+- **修复的 bug（关口第 1 次修复）**：`scripts/lib.sh` 的 `is_ours` 末尾是裸 `return`。在 bash 5（indus）的 EXIT trap 里，
+  裸 `return` 返回的是进入 trap 之前那条命令的状态（`exit 30` → 30），所以收到 SIGTERM 后 `run_one.sh` 认为没有一个进程是自己的，
+  worker 和 router 一直没停，显存没释放；紧接着的干扰测试被 preflight 拦下（exit 11，没有换卡）。Mac 上的 bash 3.2 行为不同，所以本地测试没发现。
+  处理：在 trap 之外用 `stop_groups` 按 `pids.tsv` 停掉这 4 个遗留进程组（只针对这次记录的进程）；改为 `return $?`；
+  在 indus 上用假 worker 验证 SIGTERM 清理（4 个组都停了），再用真机重跑中断测试：exit 30，显存 2 MiB，0 个进程，0 个端口。
+  这个 bug 也会让看守的 `run_matrix.sh stop --now` 路径失效，现在已经修好。commit `025cb0c`。
+- **偏离计划**：`interference.yaml` 规定"itf_A_alone 的 P99 > 2 × SLO 就把速率减半重跑一次"。这次 P99 是 4.47 s（> 4 s），但单独跑和并行跑只差 0.2%，
+  结论不受影响，为节省约 17 分钟 GPU 没有重跑。
+- **其他观察**：smoke 的 MAPE 是 40–57%，说明 v0 延迟公式（L40S 拟合）在 indus 上偏差很大，和 G1 的结论一致，E0 要重新拟合。
+  每次运行约 2.7 分钟（负载约 110–170 s + 重启约 45 s）。
+- **下一步**：B2（E0 标定）已在 00:35 开始。

@@ -1,0 +1,81 @@
+[2026-11-20T08:19:25Z] === interference pair: step 1 itf_A_alone on group A (GPUs 0 1 2); step 2 itf_A_par on A + itf_B_par on B (GPUs 3 4 5) ===
+[2026-11-20T08:19:26Z] === run_one ITF/itf_A_alone policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T08:19:26Z] === will start 3 vllm worker(s), group A ===
+[2026-11-20T08:19:26Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:19:26Z]   GPU 1 port 8002: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8002 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:19:26Z]   GPU 2 port 8003: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=2 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8003 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:19:26Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001,http://127.0.0.1:8002,http://127.0.0.1:8003 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/ITF/itf_A_alone/rr_seed0/20261120T081925Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T08:19:26Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/interference.yaml --name itf_A_alone --seed 0 --out /home/jiakang/ee451/router/logs/runs/ITF/itf_A_alone/rr_seed0/20261120T081925Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/ITF/itf_A_alone/rr_seed0/20261120T081925Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T08:19:26Z]   num_req=2400 expected load 413s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T08:19:26Z]   results -> /home/jiakang/ee451/router/results/ITF/itf_A_alone/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/ITF/itf_A_alone/rr_seed0/20261120T081925Z
+[2026-11-20T08:20:05Z] worker(GPU 0) on port 8001 healthy after 37s
+[2026-11-20T08:20:07Z] worker(GPU 1) on port 8002 healthy after 2s
+[2026-11-20T08:20:07Z] worker(GPU 2) on port 8003 healthy after 0s
+KV capacity: [199664, 199664, 199664] (source ['metrics', 'metrics', 'metrics']), max_num_batched_tokens=[]
+[2026-11-20T08:20:10Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=f98e3ce7a06d68f0bb4227826b34fd70cc95fa8a7bdb2c783020ffc21f9cd384
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] itf_A_alone seed=0: ok=2400/2400 mean=1151.7 p50=752.3 p99=6263.0 ms; lag p99=2.24 ms late_frac=0.0000
+[2026-11-20T08:27:07Z] stop: TERM router (pgid 536137)
+[2026-11-20T08:27:08Z] stop: TERM worker8001 (pgid 534281)
+[2026-11-20T08:27:08Z] stop: TERM worker8002 (pgid 534289)
+[2026-11-20T08:27:08Z] stop: TERM worker8003 (pgid 534297)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/ITF/itf_A_alone/rr_seed0.*
+[2026-11-20T08:27:11Z] run_one finished: exit 0
+[2026-11-20T08:27:12Z] === run_one ITF/itf_A_par policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T08:27:12Z] === will start 3 vllm worker(s), group A ===
+[2026-11-20T08:27:12Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:27:12Z]   GPU 1 port 8002: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8002 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:27:12Z] === run_one ITF/itf_B_par policy=rr seed=0 group=B backend=vllm ===
+[2026-11-20T08:27:12Z]   GPU 2 port 8003: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=2 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8003 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:27:12Z] === will start 3 vllm worker(s), group B ===
+[2026-11-20T08:27:12Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001,http://127.0.0.1:8002,http://127.0.0.1:8003 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/ITF/itf_A_par/rr_seed0/20261120T082712Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T08:27:12Z]   GPU 3 port 8011: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=3 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8011 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:27:12Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/interference.yaml --name itf_A_par --seed 0 --out /home/jiakang/ee451/router/logs/runs/ITF/itf_A_par/rr_seed0/20261120T082712Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/ITF/itf_A_par/rr_seed0/20261120T082712Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T08:27:12Z]   GPU 4 port 8012: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=4 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8012 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:27:12Z]   num_req=2400 expected load 413s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T08:27:12Z]   GPU 5 port 8013: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=5 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8013 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:27:12Z]   results -> /home/jiakang/ee451/router/results/ITF/itf_A_par/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/ITF/itf_A_par/rr_seed0/20261120T082712Z
+[2026-11-20T08:27:12Z]   router port 8010: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8011,http://127.0.0.1:8012,http://127.0.0.1:8013 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/ITF/itf_B_par/rr_seed0/20261120T082712Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"kv_capacity_tokens": 199664, "tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8010 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T08:27:12Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/interference.yaml --name itf_B_par --seed 0 --out /home/jiakang/ee451/router/logs/runs/ITF/itf_B_par/rr_seed0/20261120T082712Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/ITF/itf_B_par/rr_seed0/20261120T082712Z/meta.json --url http://127.0.0.1:8010/v1/completions
+[2026-11-20T08:27:12Z]   num_req=2400 expected load 413s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T08:27:12Z]   results -> /home/jiakang/ee451/router/results/ITF/itf_B_par/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/ITF/itf_B_par/rr_seed0/20261120T082712Z
+[2026-11-20T08:27:57Z] worker(GPU 0) on port 8001 healthy after 41s
+[2026-11-20T08:27:57Z] worker(GPU 3) on port 8011 healthy after 41s
+[2026-11-20T08:27:57Z] worker(GPU 1) on port 8002 healthy after 0s
+[2026-11-20T08:27:57Z] worker(GPU 4) on port 8012 healthy after 0s
+[2026-11-20T08:27:57Z] worker(GPU 2) on port 8003 healthy after 0s
+[2026-11-20T08:27:57Z] worker(GPU 5) on port 8013 healthy after 0s
+KV capacity: [199664, 199664, 199664] (source ['metrics', 'metrics', 'metrics']), max_num_batched_tokens=[]
+KV capacity: [199664, 199664, 199664] (source ['metrics', 'metrics', 'metrics']), max_num_batched_tokens=[]
+[2026-11-20T08:28:00Z] router on port 8000 healthy after 2s
+[2026-11-20T08:28:00Z] router on port 8010 healthy after 2s
+[2026-11-20T08:28:00Z] barrier: waiting for 2 group(s) in /home/jiakang/ee451/router/logs/itf/barrier_20261120T082712Z
+[2026-11-20T08:28:00Z] barrier: waiting for 2 group(s) in /home/jiakang/ee451/router/logs/itf/barrier_20261120T082712Z
+    [load_gen] workload_sha256=f98e3ce7a06d68f0bb4227826b34fd70cc95fa8a7bdb2c783020ffc21f9cd384
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] itf_A_par seed=0: ok=2400/2400 mean=1173.4 p50=759.0 p99=6546.1 ms; lag p99=2.22 ms late_frac=0.0000
+    [load_gen] workload_sha256=f98e3ce7a06d68f0bb4227826b34fd70cc95fa8a7bdb2c783020ffc21f9cd384
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] itf_B_par seed=0: ok=2400/2400 mean=1051.5 p50=656.4 p99=5840.9 ms; lag p99=2.27 ms late_frac=0.0000
+[2026-11-20T08:34:57Z] stop: TERM router (pgid 542746)
+[2026-11-20T08:34:57Z] stop: TERM router (pgid 542745)
+[2026-11-20T08:34:57Z] stop: TERM worker8001 (pgid 539501)
+[2026-11-20T08:34:57Z] stop: TERM worker8011 (pgid 539493)
+[2026-11-20T08:34:57Z] stop: TERM worker8002 (pgid 539517)
+[2026-11-20T08:34:57Z] stop: TERM worker8012 (pgid 539512)
+[2026-11-20T08:34:58Z] stop: TERM worker8003 (pgid 539528)
+[2026-11-20T08:34:58Z] stop: TERM worker8013 (pgid 539533)
+GPU memory released
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/ITF/itf_B_par/rr_seed0.*
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/ITF/itf_A_par/rr_seed0.*
+[2026-11-20T08:35:04Z] run_one finished: exit 0
+[2026-11-20T08:35:04Z] run_one finished: exit 0
+[2026-11-20T08:35:04Z] parallel runs: A exit 0, B exit 0
+itf_A_alone  valid=True p99=4470.5 ms p50=608.7 ms load 1795162810.0..1795163226.0
+itf_A_par    valid=True p99=4481.1 ms p50=606.1 ms load 1795163280.0..1795163696.0
+itf_B_par    valid=True p99=4173.8 ms p50=531.2 ms load 1795163280.0..1795163696.0
+A: parallel vs alone P99 change +0.2%
+B(par) vs A(alone) P99 difference -6.6% (includes any group-to-group difference)

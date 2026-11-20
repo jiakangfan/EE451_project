@@ -1,0 +1,52 @@
+[2026-11-20T08:14:00Z] === interference pair: step 1 itf_A_alone on group A (GPUs 0 1 2); step 2 itf_A_par on A + itf_B_par on B (GPUs 3 4 5) ===
+[2026-11-20T08:14:00Z] === run_one ITF/itf_A_alone policy=rr seed=0 group=A backend=vllm ===
+[2026-11-20T08:14:00Z] === will start 3 vllm worker(s), group A ===
+[2026-11-20T08:14:00Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:14:00Z]   GPU 1 port 8002: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8002 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:14:00Z]   GPU 2 port 8003: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=2 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8003 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:14:00Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001,http://127.0.0.1:8002,http://127.0.0.1:8003 POLICY=rr COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/ITF/itf_A_alone/rr_seed0/20261120T081400Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=30.0 POLICY_PARAMS={"tie_seed": 0} /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T08:14:01Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/interference.yaml --name itf_A_alone --seed 0 --out /home/jiakang/ee451/router/logs/runs/ITF/itf_A_alone/rr_seed0/20261120T081400Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/ITF/itf_A_alone/rr_seed0/20261120T081400Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T08:14:01Z]   num_req=2400 expected load 413s (+ ~2 min restart overhead); Q_CAP=unset
+[2026-11-20T08:14:01Z]   results -> /home/jiakang/ee451/router/results/ITF/itf_A_alone/rr_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/ITF/itf_A_alone/rr_seed0/20261120T081400Z
+=== preflight 2026-11-20T08:14:01Z  host=indus  user=jiakang  group=A  backend=vllm ===
+target GPUs: 0 1 2   worker ports: 8001 8002 8003   router port: 8000
+--- all GPUs (index, uuid, name, mem used/total MiB, util %) ---
+0, GPU-b94491f5-6d81-8791-413f-0ed5fcee672b, NVIDIA RTX 6000 Ada Generation, 45334 MiB, 49140 MiB, 0 %
+1, GPU-192cebb2-766c-c4e2-1f86-178551d7d521, NVIDIA RTX 6000 Ada Generation, 45334 MiB, 49140 MiB, 0 %
+2, GPU-57792efa-386a-b51f-bf46-896ae9370a77, NVIDIA RTX 6000 Ada Generation, 45334 MiB, 49140 MiB, 0 %
+3, GPU-32078425-167f-22d9-f0db-f6745b8baa5d, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+4, GPU-206952b5-626c-6ba5-9342-01456132a1be, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+5, GPU-30095431-1505-3b74-2bc4-55ba99b33627, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+6, GPU-129b7388-ebbb-73c0-91dc-8a58456aa828, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+7, GPU-a2a1e5d9-315f-d79b-7dad-8fab5f80ca46, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+--- compute processes (all GPUs) ---
+GPU-b94491f5-6d81-8791-413f-0ed5fcee672b, 526812, 45324 MiB, VLLM::EngineCore
+GPU-192cebb2-766c-c4e2-1f86-178551d7d521, 526794, 45324 MiB, VLLM::EngineCore
+GPU-57792efa-386a-b51f-bf46-896ae9370a77, 526801, 45324 MiB, VLLM::EngineCore
+--- target GPU check ---
+GPU 0: BUSY
+    GPU 0: compute process pid=526812 name='VLLM::EngineCore' mem=45324 MiB
+    GPU 0: memory.used=45334 MiB > 1024 MiB
+GPU 1: BUSY
+    GPU 1: compute process pid=526794 name='VLLM::EngineCore' mem=45324 MiB
+    GPU 1: memory.used=45334 MiB > 1024 MiB
+GPU 2: BUSY
+    GPU 2: compute process pid=526801 name='VLLM::EngineCore' mem=45324 MiB
+    GPU 2: memory.used=45334 MiB > 1024 MiB
+--- ports ---
+PORT 8000: TAKEN  (ss: LISTEN 0      2048   127.0.0.1:8000 0.0.0.0:* users:(("python",pid=528044,fd=13)))
+PORT 8001: TAKEN  (ss: LISTEN 0      2048   127.0.0.1:8001 0.0.0.0:* users:(("vllm",pid=526243,fd=45)))
+PORT 8002: TAKEN  (ss: LISTEN 0      2048   127.0.0.1:8002 0.0.0.0:* users:(("vllm",pid=526251,fd=45)))
+PORT 8003: TAKEN  (ss: LISTEN 0      2048   127.0.0.1:8003 0.0.0.0:* users:(("vllm",pid=526259,fd=45)))
+--- load / disk ---
+ 00:14:01 up 8 days,  1:57,  3 users,  load average: 0.36, 1.09, 1.75
+disk free under repo: 756 GB
+--- tmux (ee451_ sessions only are ours) ---
+ee451_b1: 1 windows (created Thu Nov 19 23:51:52 2026)
+--- code ---
+git HEAD: 74a7184  dirty files: 3
+vLLM: /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --gpu-memory-utilization 0.92 --enable-prefix-caching --host 127.0.0.1 --enable-prompt-tokens-details
+=== PREFLIGHT FAILED: a target GPU is in use. Do NOT switch GPUs; report to the owner. ===
+[2026-11-20T08:14:01Z] preflight failed (rc=11): refusing to start anything
+[2026-11-20T08:14:01Z] run_one: ended without a result (exit 11); partial files stay in /home/jiakang/ee451/router/logs/runs/ITF/itf_A_alone/rr_seed0/20261120T081400Z
+[2026-11-20T08:14:01Z] alone run failed (exit 11)

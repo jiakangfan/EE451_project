@@ -1,0 +1,6 @@
+run_one exit after SIGTERM: 30 (expect 30)
+0, 45334 MiB
+1, 45334 MiB
+2, 45334 MiB
+compute apps on any GPU: 3
+ports: 4 listening (expect 0)

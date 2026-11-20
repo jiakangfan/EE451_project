@@ -1,0 +1,24 @@
+[2026-11-20T08:08:24Z] === run_one SMOKE/smoke_8k_rps2 policy=cache seed=0 group=A backend=vllm ===
+[2026-11-20T08:08:24Z] === will start 3 vllm worker(s), group A ===
+[2026-11-20T08:08:24Z]   GPU 0 port 8001: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8001 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:08:24Z]   GPU 1 port 8002: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8002 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:08:24Z]   GPU 2 port 8003: env CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=2 VLLM_USE_FLASHINFER_SAMPLER=0 /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --tokenizer-revision b968826d9c46dd6066d109eabc6255188de91218 --host 127.0.0.1 --port 8003 --gpu-memory-utilization 0.92 --enable-prefix-caching --enable-prompt-tokens-details
+[2026-11-20T08:08:24Z]   router port 8000: env -u Q_CAP -u N_WORKERS WORKERS=http://127.0.0.1:8001,http://127.0.0.1:8002,http://127.0.0.1:8003 POLICY=cache COST_MODEL=configs/cost_model_v0.yaml ROUTER_LOG=/home/jiakang/ee451/router/logs/runs/SMOKE/smoke_8k_rps2/cache_seed0/20261120T080824Z/router.jsonl ROUTER_LOG_DONE=1 CONTROL_PERIOD_S=10.0 POLICY_PARAMS={"tie_seed": 0} Q_CAP=1.9999999999999996 /home/jiakang/ee451/venv/bin/python -m uvicorn router:app --host 127.0.0.1 --port 8000 --log-level warning --timeout-graceful-shutdown 5
+[2026-11-20T08:08:24Z]   load: /home/jiakang/ee451/venv/bin/python load_gen.py run --config configs/smoke.yaml --name smoke_8k_rps2 --seed 0 --out /home/jiakang/ee451/router/logs/runs/SMOKE/smoke_8k_rps2/cache_seed0/20261120T080824Z/run.csv --meta /home/jiakang/ee451/router/logs/runs/SMOKE/smoke_8k_rps2/cache_seed0/20261120T080824Z/meta.json --url http://127.0.0.1:8000/v1/completions
+[2026-11-20T08:08:24Z]   num_req=200 expected load 116s (+ ~2 min restart overhead); Q_CAP=1.9999999999999996
+[2026-11-20T08:08:24Z]   results -> /home/jiakang/ee451/router/results/repeat/SMOKE/smoke_8k_rps2/cache_seed0.{csv,jsonl,meta.json}   run dir -> /home/jiakang/ee451/router/logs/runs/SMOKE/smoke_8k_rps2/cache_seed0/20261120T080824Z
+[2026-11-20T08:09:04Z] worker(GPU 0) on port 8001 healthy after 37s
+[2026-11-20T08:09:04Z] worker(GPU 1) on port 8002 healthy after 0s
+[2026-11-20T08:09:04Z] worker(GPU 2) on port 8003 healthy after 0s
+KV capacity: [199664, 199664, 199664] (source ['metrics', 'metrics', 'metrics']), max_num_batched_tokens=[]
+[2026-11-20T08:09:07Z] router on port 8000 healthy after 2s
+    [load_gen] workload_sha256=d5516f48a4a6c081d594c695388e6135d7ed693f9a6dab5339249c4a2e4e2b43
+    [load_gen] RLIMIT_NOFILE soft=65536
+    [load_gen] smoke_8k_rps2 seed=0: ok=200/200 mean=339.6 p50=72.7 p99=1430.7 ms; lag p99=3.21 ms late_frac=0.0000
+[2026-11-20T08:11:06Z] stop: TERM router (pgid 524945)
+[2026-11-20T08:11:07Z] stop: TERM worker8001 (pgid 523184)
+[2026-11-20T08:11:07Z] stop: TERM worker8002 (pgid 523192)
+[2026-11-20T08:11:07Z] stop: TERM worker8003 (pgid 523200)
+GPU memory released
+valid=true disturbed=false reasons=- -> /home/jiakang/ee451/router/results/repeat/SMOKE/smoke_8k_rps2/cache_seed0.*
+[2026-11-20T08:11:10Z] run_one finished: exit 0

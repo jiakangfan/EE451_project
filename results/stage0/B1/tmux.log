@@ -1,0 +1,20 @@
+[2026-11-20T08:18:10Z] B1 start (steps: 3 4 ); commit 9f53117; pgid 531636
+[2026-11-20T08:18:10Z] step 3: interrupt test (SIGTERM to our own run_one.sh during the load phase)
+run_one exit after SIGTERM: 30 (expect 30)
+0, 2 MiB
+1, 2 MiB
+2, 2 MiB
+compute apps on any GPU: 0
+ports: 0 listening (expect 0)
+[2026-11-20T08:19:25Z] step 4: interference pair (scripts/run_pair.sh)
+[2026-11-20T08:35:04Z] step 4 done rc=0
+[2026-11-20T08:35:04Z] run_one finished: exit 0
+[2026-11-20T08:35:04Z] run_one finished: exit 0
+[2026-11-20T08:35:04Z] parallel runs: A exit 0, B exit 0
+itf_A_alone  valid=True p99=4470.5 ms p50=608.7 ms load 1795162810.0..1795163226.0
+itf_A_par    valid=True p99=4481.1 ms p50=606.1 ms load 1795163280.0..1795163696.0
+itf_B_par    valid=True p99=4173.8 ms p50=531.2 ms load 1795163280.0..1795163696.0
+A: parallel vs alone P99 change +0.2%
+B(par) vs A(alone) P99 difference -6.6% (includes any group-to-group difference)
+[2026-11-20T08:35:04Z] B1 done
+EXIT=0

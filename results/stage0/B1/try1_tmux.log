@@ -1,0 +1,36 @@
+[2026-11-20T07:51:52Z] B1 start; commit 74a7184; pgid 498044
+[2026-11-20T07:51:52Z] step 1: smoke matrices (A: smoke_8k_rps2,smoke_8k_whale; B: smoke_8k_drift), policies rr,cache,cacheroute
+[2026-11-20T08:08:24Z] step 1 done: matrix A rc=0, B rc=0
+group A [done]  backend=vllm config=configs/smoke.yaml
+  total 6  done 6  valid 6  invalid 0  skipped 0  (updated 0s ago)
+  2026-11-20T07:57:32Z	A	SMOKE	smoke_8k_rps2	rr	0	1	0	169
+  2026-11-20T08:00:20Z	A	SMOKE	smoke_8k_rps2	cache	0	1	0	169
+  2026-11-20T08:03:02Z	A	SMOKE	smoke_8k_whale	rr	0	1	0	162
+  2026-11-20T08:05:42Z	A	SMOKE	smoke_8k_whale	cache	0	1	0	160
+  2026-11-20T08:08:24Z	A	SMOKE	smoke_8k_whale	cacheroute	0	1	0	162
+group B [done]  backend=vllm config=configs/smoke.yaml
+  total 3  done 3  valid 3  invalid 0  skipped 0  (updated 505s ago)
+  2026-11-20T07:54:37Z	B	SMOKE	smoke_8k_drift	rr	0	1	0	165
+  2026-11-20T07:57:18Z	B	SMOKE	smoke_8k_drift	cache	0	1	0	161
+  2026-11-20T07:59:59Z	B	SMOKE	smoke_8k_drift	cacheroute	0	1	0	161
+[2026-11-20T08:08:24Z] step 2: repeat smoke_8k_rps2 / cache / seed 0 on A (separate out-root, for the workload-hash comparison)
+[2026-11-20T08:11:10Z] step 2 done rc=0
+[2026-11-20T08:11:10Z] step 3: interrupt test (SIGTERM to our own run_one.sh during the load phase)
+run_one exit after SIGTERM: 30 (expect 30)
+0, 45334 MiB
+1, 45334 MiB
+2, 45334 MiB
+compute apps on any GPU: 3
+ports: 4 listening (expect 0)
+[2026-11-20T08:14:00Z] step 4: interference pair (scripts/run_pair.sh)
+[2026-11-20T08:14:01Z] step 4 done rc=1
+ee451_b1: 1 windows (created Thu Nov 19 23:51:52 2026)
+--- code ---
+git HEAD: 74a7184  dirty files: 3
+vLLM: /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --gpu-memory-utilization 0.92 --enable-prefix-caching --host 127.0.0.1 --enable-prompt-tokens-details
+=== PREFLIGHT FAILED: a target GPU is in use. Do NOT switch GPUs; report to the owner. ===
+[2026-11-20T08:14:01Z] preflight failed (rc=11): refusing to start anything
+[2026-11-20T08:14:01Z] run_one: ended without a result (exit 11); partial files stay in /home/jiakang/ee451/router/logs/runs/ITF/itf_A_alone/rr_seed0/20261120T081400Z
+[2026-11-20T08:14:01Z] alone run failed (exit 11)
+[2026-11-20T08:14:01Z] B1 done
+EXIT=0
