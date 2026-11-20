@@ -6,7 +6,7 @@
 """
 from __future__ import annotations
 
-import glob, json, os, sys
+import glob, json, os, re, sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -52,6 +52,29 @@ def run_metrics(exp: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def load_info(exp: str) -> dict:
+    """Per config: load level (x total q_cap), absolute total rate (req/s over the 3 GPUs) and the hot docs
+    [(prefix_len, rate req/s, u = hot rate / single-card q_cap at its length)], read from the run meta.json."""
+    out = {}
+    for meta in sorted(glob.glob(f"results/{exp}/*/*.meta.json")):
+        cfg = meta.split("/")[-2]
+        if cfg in out:
+            continue
+        m = json.load(open(meta))
+        c = m["config_copy"]["config"]
+        q = {int(k): v for k, v in m["config_copy"]["calibration_resolved"]["q_cap"].items()}
+        rate = float(m["rate_rps"])
+        L0 = c["prefix_len"][0] if isinstance(c["prefix_len"], list) else c["prefix_len"]
+        whales = c.get("whales") or ([{"share": c["whale_share"], "prefix_len": L0}] if c.get("whale_share") else [])
+        hots = [(w["prefix_len"], w["share"] * rate, w["share"] * rate / q[w["prefix_len"]]) for w in whales]
+        out[cfg] = {"level": c["rate"], "rate": rate, "hots": hots}
+    return out
+
+
+def _klabel(L: int) -> str:
+    return f"{L // 1024}K" if L >= 1024 else str(L)
+
+
 def h1_pairs(exp: str = "E2") -> pd.DataFrame:
     """Per (prefix, Zipf s, seed): P7 vs P8 total waiting per 30 s, P99, cold starts (paired by seed).
     exp = E2 (load 0.75) or E2L (long prefixes, load 0.6)."""
@@ -74,7 +97,7 @@ def _len_tokens(L: str) -> int:
     return int(L[:-1]) * 1024 if L.endswith("k") else int(L)
 
 
-def _h1_bars(a, p, zipfs):
+def _h1_bars(a, p, zipfs, rates=None):
     """Bars of P7's extra total waiting vs P8 (%) per prefix length, one bar per Zipf s; value on each bar."""
     lens = sorted(p.L.unique(), key=_len_tokens)
     x = np.arange(len(lens))
@@ -91,8 +114,11 @@ def _h1_bars(a, p, zipfs):
                 a.annotate(f"{m_:+.0f}%", (xi, m_), textcoords="offset points", xytext=(0, 4 if m_ > 0 else -4),
                            va="bottom" if m_ > 0 else "top", ha="center", fontsize=9, color=INK)
     a.axhline(0, color=INK, lw=1)
-    a.set_xticks(x, [L.upper() if L.endswith("k") else L for L in lens])
-    a.set_xlabel("prefix length (tokens)")
+    names = [L.upper() if L.endswith("k") else L for L in lens]
+    if rates:
+        names = [f"{n}\n{rates[L]:.1f} req/s" if L in rates else n for n, L in zip(names, lens)]
+    a.set_xticks(x, names)
+    a.set_xlabel("prefix length (tokens); total request rate over 3 GPUs")
 
 
 def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
@@ -102,25 +128,39 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
     p = h1_pairs("E2")
     q = h1_pairs("E2L")
     two = len(q) > 0
+
+    def sub(exp, d):
+        info = load_info(exp)
+        rates = {re.match(r"len(\w+?)_", c).group(1): v["rate"] for c, v in info.items()}
+        lv = sorted({v["level"] for v in info.values()})
+        us = sorted({round(v["hots"][0][2], 2) for v in info.values() if v["hots"]})
+        seeds = int(d.groupby(["L", "s"]).seed.nunique().min()) if len(d) else 0
+        txt = (f"load {'/'.join(f'{x:g}' for x in lv)} x capacity, hot doc (60% of requests) = "
+               f"{'/'.join(f'{u:g}' for u in us)} cards, {seeds} seeds")
+        return rates, txt
+
     ylab = "extra total waiting caused by replication (%)\nCacheRoute (P7) vs no replication (P8)"
+    rp, tp = sub("E2", p)
     if not two:
-        fig, a = plt.subplots(figsize=(7.2, 4.4))
-        _h1_bars(a, p, [("0.8", VIOLET), ("1.2", AQUA)])
+        fig, a = plt.subplots(figsize=(7.6, 4.6))
+        _h1_bars(a, p, [("0.8", VIOLET), ("1.2", AQUA)], rp)
         a.set_ylim(-115, 50)
         a.set_ylabel(ylab)
-        a.set_title("Replication helps short prefixes, hurts long ones", loc="left", fontsize=12, color=INK)
+        a.set_title("Replication helps short prefixes, hurts long ones", loc="left", fontsize=12, color=INK, pad=20)
+        a.text(0, 1.015, f"E2: {tp}", transform=a.transAxes, fontsize=9.5, color=INK2, va="bottom")
         a.legend(fontsize=9, loc="upper left")
     else:
-        fig, (a, b) = plt.subplots(1, 2, figsize=(12, 4.6), gridspec_kw={"width_ratios": [1.3, 1]})
-        _h1_bars(a, p, [("0.8", VIOLET), ("1.2", AQUA)])
+        rq, tq = sub("E2L", q)
+        fig, (a, b) = plt.subplots(1, 2, figsize=(13, 5.0), gridspec_kw={"width_ratios": [1.3, 1]})
+        _h1_bars(a, p, [("0.8", VIOLET), ("1.2", AQUA)], rp)
         a.set_ylim(-115, 50)
         a.set_ylabel(ylab)
-        a.set_title("(a) E2: load 0.75 x capacity", loc="left", fontsize=12, color=INK)
+        a.set_title(f"(a) E2: {tp}", loc="left", fontsize=10, color=INK)
         a.legend(fontsize=9, loc="upper left")
-        _h1_bars(b, q, [("1.2", AQUA)])
+        _h1_bars(b, q, [("1.2", AQUA)], rq)
         lo, hi = q.groupby("L").extra_wait_pct.mean().agg(["min", "max"])
         b.set_ylim(min(-10, lo * 1.3), max(10, hi * 1.3))
-        b.set_title("(b) E2L: long prefixes, load 0.6 x capacity, Zipf s = 1.2", loc="left", fontsize=12, color=INK)
+        b.set_title(f"(b) E2L (long prefixes), Zipf s = 1.2:\n{tq}", loc="left", fontsize=10, color=INK)
         fig.suptitle("Replication helps short prefixes, hurts long ones", x=0.01, ha="left", fontsize=13,
                      color=INK)
     fig.tight_layout()
@@ -144,10 +184,26 @@ E3_POLS = [  # key, bar label, face colour, hatch
     ("ours_full", "Ours-full", OURS_LIGHT, "//"),
 ]
 E3_MAIN = ["tw512x16k_drift90_r0.75", "tw512x16k_drift90_r1.0"]
-E3_CFG_LABEL = {"tw512x16k_drift90_r0.75": "two hot docs (512 + 16K), drift, load 0.75",
-                "tw512x16k_drift90_r1.0": "two hot docs (512 + 16K), drift, load 1.0",
-                "lenmix_s1.2_w0.6_r0.5": "one hot 16K doc, mixed lengths, load 0.5",
-                "lenmix_s1.2_w0.6_r1.0": "one hot 16K doc, mixed lengths, load 1.0"}
+E3_CFG_LABEL = {"tw512x16k_drift90_r0.75": "two hot docs (512 + 16K), rotating every 90 s",
+                "tw512x16k_drift90_r1.0": "two hot docs (512 + 16K), rotating every 90 s",
+                "lenmix_s1.2_w0.6_r0.5": "one hot 16K doc (60%), mixed lengths",
+                "lenmix_s1.2_w0.6_r1.0": "one hot 16K doc (60%), mixed lengths"}
+# Design load until the E3 meta.json files are on the laptop (then load_info("E3") is used instead).
+# Source: results/E3_design/scan_two_whales__theta100.txt (tw_0.4_0.35_r0.75; r1.0 = r0.75 x 4/3) and
+# results/E3_design/check_kb_E3_theta100.txt (lenmix); single-card q_cap from configs/E0.yaml.
+E3_DESIGN_LOAD = {
+    "tw512x16k_drift90_r0.75": {"level": 0.75, "rate": 25.563, "hots": [(16384, 8.947, 1.2256), (512, 10.225, 0.4964)]},
+    "tw512x16k_drift90_r1.0": {"level": 1.0, "rate": 34.084, "hots": [(16384, 11.929, 1.6342), (512, 13.633, 0.6618)]},
+    "lenmix_s1.2_w0.6_r0.5": {"level": 0.5, "rate": 13.427, "hots": [(16384, 8.056, 1.1036)]},
+    "lenmix_s1.2_w0.6_r1.0": {"level": 1.0, "rate": 26.855, "hots": [(16384, 16.113, 2.2072)]},
+}
+
+
+def _load_text(v: dict) -> str:
+    hots = sorted(v["hots"], key=lambda h: -h[2])
+    h = ", ".join(f"{_klabel(L)} hot doc = {u:.2f} cards" for L, _, u in hots)
+    lv = f"{v['level']:g}" + ("" if "." in f"{v['level']:g}" else ".0")
+    return f"load {lv} x capacity = {v['rate']:.1f} req/s total (3 GPUs)\n{h}"
 
 
 def e3_p99() -> pd.DataFrame:
@@ -193,6 +249,7 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
     # the two-hot-doc configs always; the lenmix configs only if they have any run
     extra = [c for c in E3_CFG_LABEL if c not in E3_MAIN and c in set(val.index.get_level_values(0))]
     cfgs = E3_MAIN + extra
+    load = {**E3_DESIGN_LOAD, **load_info("E3")}
     n_pol = len(E3_POLS)
     fig, axes = plt.subplots(1, len(cfgs), figsize=(6.2 * len(cfgs), 4.8), sharey=True, squeeze=False)
     have = 0
@@ -205,9 +262,10 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
                 ax.bar(i, mu, 0.72, color=color, hatch=hatch, edgecolor=ORANGE if hatch else color, linewidth=0,
                        yerr=sd if n > 1 and sd > 0 else None, capsize=3,
                        error_kw={"ecolor": INK2, "elinewidth": 1.0}, zorder=2)
-                ax.annotate(f"{mu:.2f}" if mu < 10 else f"{mu:.1f}", (i, mu + (sd if n > 1 and sd > 0 else 0)),
-                            textcoords="offset points", xytext=(0, 3), ha="center", va="bottom", fontsize=9,
-                            color=INK, fontweight="bold" if pol == "ours" else "normal")
+                val_txt = f"{mu:.2f}" if mu < 10 else f"{mu:.1f}"
+                ax.annotate(f"{val_txt}\nn={n}", (i, mu + (sd if n > 1 and sd > 0 else 0)),
+                            textcoords="offset points", xytext=(0, 3), ha="center", va="bottom", fontsize=8.5,
+                            color=INK, fontweight="bold" if pol == "ours" else "normal", linespacing=1.1)
                 have += 1
             else:
                 bad = (cfg, pol) in val.index and val.loc[(cfg, pol), "n_invalid"] > 0
@@ -215,13 +273,15 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
                         fontsize=8.5, color=INK if bad else INK2)
         ax.set_yscale("log")
         ax.set_ylim(0.1, 60)
+        ax.set_xlim(-0.6, n_pol - 0.4)
         ax.axhline(2.0, color=INK2, lw=1, ls=":")
         ax.set_xticks(x, [lab for _, lab, _, _ in E3_POLS], rotation=35, ha="right")
         ax.get_xticklabels()[0].set_fontweight("bold")
         ax.grid(axis="x", visible=False)
-        ax.set_title(E3_CFG_LABEL[cfg], loc="left", fontsize=11, color=INK)
+        ax.set_title(E3_CFG_LABEL[cfg], loc="left", fontsize=11, color=INK, pad=34)
+        ax.text(0, 1.015, _load_text(load[cfg]), transform=ax.transAxes, fontsize=9, color=INK2, va="bottom")
     axes[0][0].set_ylabel("P99 TTFT (s, log scale)")
-    fig.suptitle("Hot-prefix workloads: P99 time to first token (lower is better; dotted line = SLO 2 s)", x=0.01, ha="left",
+    fig.suptitle("Hot-prefix workloads (E3): P99 time to first token, lower is better (n = seeds; dotted line = SLO 2 s)", x=0.01, ha="left",
                  fontsize=13, color=INK)
     fig.tight_layout()
     fig.savefig(out, dpi=160, bbox_inches="tight")
