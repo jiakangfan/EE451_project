@@ -101,10 +101,10 @@ tw512x16k_drift90_r0.75,ours_replicate,2,missing,False,,,,,,,,,,,,,,,,
 tw512x16k_drift90_r0.75,ours_full,0,ok,False,meta_invalid;decision_count;fail_rate,loadgen_marked_invalid;csv_only_rows,8450.0,1483.0,118.0,0.0,95.11661171201709,,,,90.64173698425293,0.1747,2.0,A,vllm,040a638a26580d561e73d428267231083ffd1c488c6f895671ada48d7e7d8c6f
 tw512x16k_drift90_r0.75,ours_full,1,missing,False,,,,,,,,,,,,,,,,
 tw512x16k_drift90_r0.75,ours_full,2,missing,False,,,,,,,,,,,,,,,,
-tw512x16k_drift90_r0.75,sglang,0,missing,False,,,,,,,,,,,,,,,,
+tw512x16k_drift90_r0.75,sglang,0,ok,True,,,8450.0,0.0,0.0,0.0,96.02780810594575,,,,10.658740997314453,0.2529,,A,vllm,040a638a26580d561e73d428267231083ffd1c488c6f895671ada48d7e7d8c6f
 tw512x16k_drift90_r0.75,sglang,1,missing,False,,,,,,,,,,,,,,,,
 tw512x16k_drift90_r0.75,sglang,2,missing,False,,,,,,,,,,,,,,,,
-tw512x16k_drift90_r0.75,dynamo,0,missing,False,,,,,,,,,,,,,,,,
+tw512x16k_drift90_r0.75,dynamo,0,ok,True,,,8450.0,0.0,0.0,0.0,94.01275919532863,,,,16.712188720703125,0.2102,,A,vllm,040a638a26580d561e73d428267231083ffd1c488c6f895671ada48d7e7d8c6f
 tw512x16k_drift90_r0.75,dynamo,1,missing,False,,,,,,,,,,,,,,,,
 tw512x16k_drift90_r0.75,dynamo,2,missing,False,,,,,,,,,,,,,,,,
 tw512x16k_drift90_r1.0,cache,0,ok,True,,,11250.0,1.0,0.0,0.0,96.09848908509547,,,,15.493392944335938,0.1736,,B,vllm,adf46a6344056f4261e12c85a6401295e737f9ba7cd84af466199071b5a88abf
@@ -125,9 +125,9 @@ tw512x16k_drift90_r1.0,ours_replicate,2,missing,False,,,,,,,,,,,,,,,,
 tw512x16k_drift90_r1.0,ours_full,0,ok,True,,,11250.0,0.0,0.0,0.0,95.8183386678158,,,,27.416467666625977,0.1564,2.0,B,vllm,adf46a6344056f4261e12c85a6401295e737f9ba7cd84af466199071b5a88abf
 tw512x16k_drift90_r1.0,ours_full,1,missing,False,,,,,,,,,,,,,,,,
 tw512x16k_drift90_r1.0,ours_full,2,missing,False,,,,,,,,,,,,,,,,
-tw512x16k_drift90_r1.0,sglang,0,missing,False,,,,,,,,,,,,,,,,
+tw512x16k_drift90_r1.0,sglang,0,ok,True,,,11250.0,0.0,0.0,0.0,96.07368658243338,,,,15.511751174926758,0.1738,,B,vllm,adf46a6344056f4261e12c85a6401295e737f9ba7cd84af466199071b5a88abf
 tw512x16k_drift90_r1.0,sglang,1,missing,False,,,,,,,,,,,,,,,,
 tw512x16k_drift90_r1.0,sglang,2,missing,False,,,,,,,,,,,,,,,,
-tw512x16k_drift90_r1.0,dynamo,0,missing,False,,,,,,,,,,,,,,,,
+tw512x16k_drift90_r1.0,dynamo,0,ok,True,,,11250.0,0.0,0.0,0.0,94.23518159718681,,,,33.37359428405762,0.2345,,B,vllm,adf46a6344056f4261e12c85a6401295e737f9ba7cd84af466199071b5a88abf
 tw512x16k_drift90_r1.0,dynamo,1,missing,False,,,,,,,,,,,,,,,,
 tw512x16k_drift90_r1.0,dynamo,2,missing,False,,,,,,,,,,,,,,,,

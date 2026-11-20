@@ -1,0 +1,65 @@
+[2026-11-20T19:53:26Z] day1b session ended
+[2026-11-20T19:53:26Z] HEAD 30eee91
+=== preflight 2026-11-20T19:53:27Z  host=indus  user=jiakang  group=A  backend=vllm ===
+target GPUs: 0 1 2   worker ports: 8001 8002 8003   router port: 8000
+--- all GPUs (index, uuid, name, mem used/total MiB, util %) ---
+0, GPU-b94491f5-6d81-8791-413f-0ed5fcee672b, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+1, GPU-192cebb2-766c-c4e2-1f86-178551d7d521, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+2, GPU-57792efa-386a-b51f-bf46-896ae9370a77, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+3, GPU-32078425-167f-22d9-f0db-f6745b8baa5d, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+4, GPU-206952b5-626c-6ba5-9342-01456132a1be, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+5, GPU-30095431-1505-3b74-2bc4-55ba99b33627, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+6, GPU-129b7388-ebbb-73c0-91dc-8a58456aa828, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+7, GPU-a2a1e5d9-315f-d79b-7dad-8fab5f80ca46, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+--- compute processes (all GPUs) ---
+--- target GPU check ---
+GPU 0: idle
+GPU 1: idle
+GPU 2: idle
+--- ports ---
+PORT 8000: free
+PORT 8001: free
+PORT 8002: free
+PORT 8003: free
+--- load / disk ---
+ 11:53:27 up 8 days, 13:36,  4 users,  load average: 2.16, 2.71, 3.03
+disk free under repo: 753 GB
+--- tmux (ee451_ sessions only are ours) ---
+ee451_day1c: 1 windows (created Fri Nov 20 11:25:39 2026)
+ee451_day2: 1 windows (created Fri Nov 20 11:22:29 2026)
+--- code ---
+git HEAD: 30eee91  dirty files: 5
+vLLM: /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --gpu-memory-utilization 0.92 --enable-prefix-caching --host 127.0.0.1 --enable-prompt-tokens-details
+=== PREFLIGHT OK ===
+=== preflight 2026-11-20T19:53:27Z  host=indus  user=jiakang  group=B  backend=vllm ===
+target GPUs: 3 4 5   worker ports: 8011 8012 8013   router port: 8010
+--- all GPUs (index, uuid, name, mem used/total MiB, util %) ---
+0, GPU-b94491f5-6d81-8791-413f-0ed5fcee672b, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+1, GPU-192cebb2-766c-c4e2-1f86-178551d7d521, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+2, GPU-57792efa-386a-b51f-bf46-896ae9370a77, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+3, GPU-32078425-167f-22d9-f0db-f6745b8baa5d, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+4, GPU-206952b5-626c-6ba5-9342-01456132a1be, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+5, GPU-30095431-1505-3b74-2bc4-55ba99b33627, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+6, GPU-129b7388-ebbb-73c0-91dc-8a58456aa828, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+7, GPU-a2a1e5d9-315f-d79b-7dad-8fab5f80ca46, NVIDIA RTX 6000 Ada Generation, 2 MiB, 49140 MiB, 0 %
+--- compute processes (all GPUs) ---
+--- target GPU check ---
+GPU 3: idle
+GPU 4: idle
+GPU 5: idle
+--- ports ---
+PORT 8010: free
+PORT 8011: free
+PORT 8012: free
+PORT 8013: free
+--- load / disk ---
+ 11:53:28 up 8 days, 13:36,  4 users,  load average: 2.16, 2.71, 3.03
+disk free under repo: 753 GB
+--- tmux (ee451_ sessions only are ours) ---
+ee451_day1c: 1 windows (created Fri Nov 20 11:25:39 2026)
+ee451_day2: 1 windows (created Fri Nov 20 11:22:29 2026)
+--- code ---
+git HEAD: 30eee91  dirty files: 5
+vLLM: /home/jiakang/ee451/venv/bin/vllm serve Qwen/Qwen3-8B --revision b968826d9c46dd6066d109eabc6255188de91218 --gpu-memory-utilization 0.92 --enable-prefix-caching --host 127.0.0.1 --enable-prompt-tokens-details
+=== PREFLIGHT OK ===
+[2026-11-20T19:53:28Z] starting e3_more_run, watcher cap 2825s

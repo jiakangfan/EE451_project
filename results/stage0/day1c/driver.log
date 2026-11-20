@@ -1,0 +1,53 @@
+[2026-11-20T19:53:28Z] day1c start; commit 30eee91; deadline Fri Nov 20 12:34:30 PM PST 2026
+[2026-11-20T19:53:28Z] [B] start configs/E3.yaml tw512x16k_drift90_r1.0 seeds 1 policies ours
+[2026-11-20T19:53:28Z] [A] start configs/E3.yaml tw512x16k_drift90_r0.75 seeds 1 policies ours
+[2026-11-20T19:58:54Z] owner: skip P6/P3 seeds 1-2, keep P4/P5 seed 0
+[2026-11-20T19:58:54Z] skip seed-1/2 step: TERM matrix 1148930 (seeds 1 --policies ours)
+[2026-11-20T19:58:54Z] skip seed-1/2 step: TERM matrix 1148932 (seeds 1 --policies ours)
+[2026-11-20T19:58:56Z] skip seed-1/2 step: TERM matrix 1148930 (seeds 1 --policies ours)
+[2026-11-20T19:58:56Z] skip seed-1/2 step: TERM matrix 1148932 (seeds 1 --policies ours)
+[2026-11-20T19:58:56Z] [B] done configs/E3.yaml tw512x16k_drift90_r1.0 seeds 1: exit 2
+  total 1  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:58:57Z] [B] start configs/E3.yaml tw512x16k_drift90_r1.0 seeds 1 policies cache
+[2026-11-20T19:58:57Z] [A] done configs/E3.yaml tw512x16k_drift90_r0.75 seeds 1: exit 2
+  total 1  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:58:57Z] [A] start configs/E3.yaml tw512x16k_drift90_r0.75 seeds 1 policies cache
+[2026-11-20T19:58:58Z] [B] done configs/E3.yaml tw512x16k_drift90_r1.0 seeds 1: exit 3
+[2026-11-20T19:58:58Z] skip seed-1/2 step: TERM matrix 1155889 ()
+[2026-11-20T19:58:58Z] skip seed-1/2 step: TERM matrix 1156204 (seeds 1 --policies cache)
+  total 1  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:58:59Z] [B] start configs/E3.yaml tw512x16k_drift90_r1.0 seeds 2 policies ours
+[2026-11-20T19:58:59Z] [A] done configs/E3.yaml tw512x16k_drift90_r0.75 seeds 1: exit 2
+  total 1  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:58:59Z] [A] start configs/E3.yaml tw512x16k_drift90_r0.75 seeds 2 policies ours
+[2026-11-20T19:59:00Z] [B] done configs/E3.yaml tw512x16k_drift90_r1.0 seeds 2: exit 3
+  total 1  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:59:01Z] [B] start configs/E3.yaml tw512x16k_drift90_r1.0 seeds 2 policies cache
+[2026-11-20T19:59:01Z] skip seed-1/2 step: TERM matrix 1157057 (seeds 2 --policies ours)
+[2026-11-20T19:59:01Z] [A] done configs/E3.yaml tw512x16k_drift90_r0.75 seeds 2: exit 2
+  total 1  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:59:01Z] [A] start configs/E3.yaml tw512x16k_drift90_r0.75 seeds 2 policies cache
+[2026-11-20T19:59:02Z] [B] done configs/E3.yaml tw512x16k_drift90_r1.0 seeds 2: exit 3
+  total 1  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:59:03Z] [B] start configs/E3.yaml tw512x16k_drift90_r1.0 seeds 0 policies dynamo
+[2026-11-20T19:59:03Z] skip seed-1/2 step: TERM matrix 1157899 (seeds 2 --policies cache)
+[2026-11-20T19:59:03Z] [A] done configs/E3.yaml tw512x16k_drift90_r0.75 seeds 2: exit 2
+  total 1  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:59:03Z] [A] start configs/E3.yaml tw512x16k_drift90_r0.75 seeds 0 policies dynamo
+[2026-11-20T19:59:04Z] [B] done configs/E3.yaml tw512x16k_drift90_r1.0 seeds 0: exit 3
+  total 1  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T19:59:05Z] [B] start configs/E3.yaml tw512x16k_drift90_r1.0 seeds 0 policies sglang
+[2026-11-20T19:59:07Z] [B] done configs/E3.yaml tw512x16k_drift90_r1.0 seeds 0: exit 3
+  total 1  done 0  valid 0  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T20:05:33Z] [A] done configs/E3.yaml tw512x16k_drift90_r0.75 seeds 0: exit 0
+  total 1  done 1  valid 1  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T20:05:33Z] [A] start configs/E3.yaml tw512x16k_drift90_r0.75 seeds 0 policies sglang
+[2026-11-20T20:12:00Z] [A] done configs/E3.yaml tw512x16k_drift90_r0.75 seeds 0: exit 0
+  total 1  done 1  valid 1  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T20:12:00Z] day1c done
+group A [done]  backend=vllm config=configs/E3.yaml
+  total 1  done 1  valid 1  invalid 0  skipped 0  (updated 0s ago)
+  2026-11-20T20:12:00Z	A	E3	tw512x16k_drift90_r0.75	sglang	0	1	0	386
+group B [running]  backend=vllm config=configs/E3.yaml
+  total 2  done 1  valid 1  invalid 0  skipped 0  (updated 270s ago)
+  current: #2 E3/tw512x16k_drift90_r1.0 dynamo seed 0 attempt 1 running 270s
