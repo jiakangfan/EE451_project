@@ -97,9 +97,10 @@ def _len_tokens(L: str) -> int:
     return int(L[:-1]) * 1024 if L.endswith("k") else int(L)
 
 
-def _h1_bars(a, p, zipfs, rates=None):
-    """Bars of P7's extra total waiting vs P8 (%) per prefix length, one bar per Zipf s; value on each bar."""
-    lens = sorted(p.L.unique(), key=_len_tokens)
+def _h1_bars(a, p, zipfs, rates=None, overloaded=()):
+    """Bars of P7's extra total waiting vs P8 (%) per prefix length, one bar per Zipf s; value on each bar.
+    `overloaded`: prefix lengths where both P7 and P8 runs were invalid (shown as a labelled empty slot)."""
+    lens = sorted(set(p.L.unique()) | set(overloaded), key=_len_tokens)
     x = np.arange(len(lens))
     w, gap = (0.34, 0.37) if len(zipfs) > 1 else (0.5, 0.0)
     for k, (s, color) in enumerate(zipfs):
@@ -113,11 +114,15 @@ def _h1_bars(a, p, zipfs, rates=None):
             if not np.isnan(m_):
                 a.annotate(f"{m_:+.0f}%", (xi, m_), textcoords="offset points", xytext=(0, 4 if m_ > 0 else -4),
                            va="bottom" if m_ > 0 else "top", ha="center", fontsize=9, color=INK)
+    for xi, L in zip(x, lens):
+        if L in overloaded and L not in set(p.L):
+            a.text(xi, 0, "P7 and P8\nboth overloaded", ha="center", va="bottom", fontsize=9, color=INK2)
     a.axhline(0, color=INK, lw=1)
     names = [L.upper() if L.endswith("k") else L for L in lens]
     if rates:
         names = [f"{n}\n{rates[L]:.1f} req/s" if L in rates else n for n, L in zip(names, lens)]
     a.set_xticks(x, names)
+    a.set_xlim(-0.6, len(lens) - 0.4)
     a.set_xlabel("prefix length (tokens); total request rate over 3 GPUs")
 
 
@@ -157,7 +162,11 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
         a.set_ylabel(ylab)
         a.set_title(f"(a) E2: {tp}", loc="left", fontsize=10, color=INK)
         a.legend(fontsize=9, loc="upper left")
-        _h1_bars(b, q, [("1.2", AQUA)], rq)
+        v = run_validity("E2L")
+        v["L"] = v.cfg.str.extract(r"len(\w+?)_")[0]
+        g = v[v.pol.isin(["cacheroute", "cacheroute_affinity"])].groupby("L")
+        both_bad = [L for L, d in g if (d.n_valid == 0).all() and (d.n_invalid > 0).all() and len(d) == 2]
+        _h1_bars(b, q, [("1.2", AQUA)], rq, overloaded=both_bad)
         lo, hi = q.groupby("L").extra_wait_pct.mean().agg(["min", "max"])
         b.set_ylim(min(-10, lo * 1.3), max(10, hi * 1.3))
         b.set_title(f"(b) E2L (long prefixes), Zipf s = 1.2:\n{tq}", loc="left", fontsize=10, color=INK)
