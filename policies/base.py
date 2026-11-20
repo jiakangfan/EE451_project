@@ -113,12 +113,19 @@ class State:
             return m[1][i]
         return self.cache.match(i, req)
 
+    def wait_ms(self, i: int) -> float:
+        """Estimated queue wait on worker i (cost model's queue_ms; default = pending_ms)."""
+        q = getattr(self.cost, "queue_ms", None)
+        if q is None:
+            return self.pending_ms[i]
+        return q(self.pending_ms[i], self.pending_prefill_tok[i], self.pending_cnt[i])
+
     def est(self, req: Req, i: int) -> float:
         m = self._memo
         if m is not None and m[0] is req:
             return m[2][i]
-        return self.pending_ms[i] + self.cost.prefill_ms(req.n, self.matched(req, i),
-                                                         self.in_flight[i])
+        return self.wait_ms(i) + self.cost.prefill_ms(req.n, self.matched(req, i),
+                                                      self.in_flight[i])
 
     def matched_vec(self, req: Req) -> list[int]:
         m = self._memo
@@ -131,7 +138,7 @@ class State:
         if m is not None and m[0] is req:
             return list(m[2])
         mv = self.matched_vec(req)
-        return [self.pending_ms[i] + self.cost.prefill_ms(req.n, mv[i], self.in_flight[i])
+        return [self.wait_ms(i) + self.cost.prefill_ms(req.n, mv[i], self.in_flight[i])
                 for i in range(self.n_workers)]
 
     def cache_size(self, i: int) -> int:
@@ -157,7 +164,7 @@ class State:
     # ---- router.py only -------------------------------------------------------------------
     def begin(self, req: Req) -> None:
         mv = [self.cache.match(i, req) for i in range(self.n_workers)]
-        ev = [self.pending_ms[i] + self.cost.prefill_ms(req.n, mv[i], self.in_flight[i])
+        ev = [self.wait_ms(i) + self.cost.prefill_ms(req.n, mv[i], self.in_flight[i])
               for i in range(self.n_workers)]
         self._memo = (req, mv, ev)
 

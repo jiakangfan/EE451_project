@@ -1,0 +1,24 @@
+# indus_v1 prefill coefficients + batching-aware queue term (form piecewise_max_q1).
+# v1 (FIFO queue = sum of queued requests' serial prefill_ms) stays unchanged in
+# configs/cost_model_indus_v1.yaml; E1/E2 night runs used v1.
+# Decimals written out in full: PyYAML parses some scientific notation as strings.
+name: indus_q1
+form: piecewise_max_q1
+units: {n: tokens, c: tokens, out: ms}
+fit:                              # informational only; the code does not read it
+  prefill_coef_from: configs/cost_model_indus_v1.yaml (serial profiles, unchanged)
+  queue_term: "wait = q_per_new_tok * pending uncached tokens + q_per_req * pending requests (0 if none)"
+  queue_fit_data: "router logs, warm-up dropped, ok requests: E1 all policies except ours (seeds 0-2) + E2 seed 0"
+  queue_fit_target: "ttft_router_ms - own prefill_ms, least squares weighted by 1/ttft (relative error)"
+  held_out_test: "E1 ours (seeds 0-2) + E2 seeds 1-2"
+  held_out_mape_pct: {v1: 25.3, q1: 19.4}
+  ours_mape_by_rate_pct: {v1: [11.8, 11.4, 23.5, 24.5, 30.6], q1: [10.6, 9.1, 15.5, 14.9, 17.1], rates: [0.1, 0.25, 0.5, 0.75, 1.0]}
+  scripts: results/cost_model_q1/
+coef:
+  floor_base: 30.2387
+  floor_per_tok: 0.0038379
+  compute_base: -7.1336
+  per_new_tok: 0.1359577
+  attn: 0.0000047956
+  q_per_new_tok: 0.06636
+  q_per_req: 15.83506

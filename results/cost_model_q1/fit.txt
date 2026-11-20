@@ -1,0 +1,37 @@
+q_per_new_tok = 0.06636 ms/token   q_per_req = 15.83506 ms/request
+train rows 300960, test rows 298620
+
+E1 ours (E4 view, router-side TTFT) MAPE % by rate: v1 -> q1
+  rate 0.1: 11.8 -> 10.6
+  rate 0.25: 11.4 -> 9.1
+  rate 0.5: 23.5 -> 15.5
+  rate 0.75: 24.5 -> 14.9
+  rate 1.0: 30.6 -> 17.1
+E2 seeds 1-2 MAPE % by prefix / policy: v1 -> q1
+    2k cacheroute          : 26.2 -> 21.6
+    2k cacheroute_affinity : 25.5 -> 21.9
+   512 cacheroute          : 21.9 -> 21.5
+   512 cacheroute_affinity : 17.2 -> 17.1
+    8k cacheroute          : 33.4 -> 19.4
+    8k cacheroute_affinity : 39.0 -> 19.2
+overall test MAPE %: v1 25.3 -> q1 19.4
+
+E2 real replication saving per 30 s period (sum of client TTFT, s; >0 = replication helps)
+  len2k_s0.8_w0.6_r0.75    seed 0:     +57.5
+  len2k_s0.8_w0.6_r0.75    seed 1:    +186.3
+  len2k_s0.8_w0.6_r0.75    seed 2:    +150.5
+  len2k_s1.2_w0.6_r0.75    seed 0:     +90.4
+  len2k_s1.2_w0.6_r0.75    seed 1:     +97.8
+  len2k_s1.2_w0.6_r0.75    seed 2:     +81.3
+  len512_s0.8_w0.6_r0.75   seed 0:   +6389.6
+  len512_s0.8_w0.6_r0.75   seed 1:   +5614.2
+  len512_s0.8_w0.6_r0.75   seed 2:   +7699.9
+  len512_s1.2_w0.6_r0.75   seed 0:   +7072.8
+  len512_s1.2_w0.6_r0.75   seed 1:   +5589.3
+  len512_s1.2_w0.6_r0.75   seed 2:   +7132.2
+  len8k_s0.8_w0.6_r0.75    seed 0:    -176.0
+  len8k_s0.8_w0.6_r0.75    seed 1:    -123.0
+  len8k_s0.8_w0.6_r0.75    seed 2:    -105.8
+  len8k_s1.2_w0.6_r0.75    seed 0:     -10.5
+  len8k_s1.2_w0.6_r0.75    seed 1:    -217.8
+  len8k_s1.2_w0.6_r0.75    seed 2:    -145.0

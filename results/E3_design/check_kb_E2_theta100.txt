@@ -1,0 +1,74 @@
+== E2/len512_s0.8_w0.6_r0.75  [absolute: rate 46.350 req/s, q_cap_eff 20.600]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0    512  0.6000   27.810  1.3500  2     1.00
+      1    512  0.0332    1.539  0.0747  1     0.00
+      2    512  0.0191    0.884  0.0429  1     0.00
+      3    512  0.0138    0.639  0.0310  1     0.00
+      4    512  0.0110    0.508  0.0246  1     0.00
+   num_req 15300, ~330 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 27.810 W 198.65->17.46 ms  lhs 151162.6 vs rhs 6310.5  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: PASS
+== E2/len512_s1.2_w0.6_r0.75  [absolute: rate 46.350 req/s, q_cap_eff 20.600]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0    512  0.6000   27.810  1.3500  2     1.00
+      1    512  0.0982    4.550  0.2209  1     0.00
+      2    512  0.0427    1.980  0.0961  1     0.00
+      3    512  0.0263    1.217  0.0591  1     0.00
+      4    512  0.0186    0.862  0.0418  1     0.00
+   num_req 15300, ~330 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 27.810 W 198.65->17.46 ms  lhs 151163.4 vs rhs 6310.5  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: PASS
+== E2/len2k_s0.8_w0.6_r0.75  [absolute: rate 36.000 req/s, q_cap_eff 16.000]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0   2048  0.6000   21.600  1.3500  2     1.00
+      1   2048  0.0455    1.639  0.1024  1     0.00
+      2   2048  0.0261    0.941  0.0588  1     0.00
+      3   2048  0.0189    0.680  0.0425  1     0.00
+      4   2048  0.0150    0.541  0.0338  1     0.00
+   num_req 11900, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 21.600 W 105.84->17.29 ms  lhs 57385.7 vs rhs 28136.5  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: PASS
+== E2/len2k_s1.2_w0.6_r0.75  [absolute: rate 36.000 req/s, q_cap_eff 16.000]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0   2048  0.6000   21.600  1.3500  2     1.00
+      1   2048  0.1081    3.890  0.2432  1     0.00
+      2   2048  0.0470    1.693  0.1058  1     0.00
+      3   2048  0.0289    1.041  0.0651  1     0.00
+      4   2048  0.0205    0.737  0.0461  1     0.00
+   num_req 11900, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 21.600 W 105.84->17.26 ms  lhs 57400.7 vs rhs 28136.5  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: PASS
+== E2/len8k_s0.8_w0.6_r0.75  [absolute: rate 22.725 req/s, q_cap_eff 10.100]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0   8192  0.6000   13.635  1.3500  2     1.00
+      1   8192  0.0700    1.591  0.1575  1     0.00
+      2   8192  0.0402    0.914  0.0905  1     0.00
+      3   8192  0.0291    0.661  0.0654  1     0.00
+      4   8192  0.0231    0.525  0.0520  1     0.00
+   num_req 7500, ~330 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {}
+     doc0 k 1->2: lam 13.635 W 183.83->28.26 ms  lhs 63637.4 vs rhs 126754.6  -> REJECT (cost_ge_benefit)
+   P9 differs from P7 on 1 of 1 decisions
+   status: PASS
+== E2/len8k_s1.2_w0.6_r0.75  [absolute: rate 22.725 req/s, q_cap_eff 10.100]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0   8192  0.6000   13.635  1.3500  2     1.00
+      1   8192  0.1278    2.905  0.2876  1     0.00
+      2   8192  0.0556    1.265  0.1252  1     0.00
+      3   8192  0.0342    0.777  0.0770  1     0.00
+      4   8192  0.0242    0.550  0.0545  1     0.00
+   num_req 7500, ~330 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {}
+     doc0 k 1->2: lam 13.635 W 183.83->28.26 ms  lhs 63636.2 vs rhs 126754.6  -> REJECT (cost_ge_benefit)
+   P9 differs from P7 on 1 of 1 decisions
+   status: PASS
+compare-p9 total: P9 differs from P7 on 2 decision(s) across 6 config(s)
+summary: 6 checked, 0 fail, 0 warn

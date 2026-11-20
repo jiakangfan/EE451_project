@@ -90,3 +90,30 @@ def test_new_form_plugs_in(tmp_path):
         assert st.est(r, 0) == st.pending_ms[0] + 15
     finally:
         del FORMS["test_conc_linear"]
+
+
+def test_q1_queue_term_and_state(tmp_path):
+    v1 = load_cost_model("configs/cost_model_indus_v1.yaml")
+    q1 = load_cost_model("configs/cost_model_indus_q1.yaml")
+    assert q1.form == "piecewise_max_q1"
+    for n, c in [(768, 512), (8448, 8192), (8448, 0), (16640, 0)]:
+        assert q1.prefill_ms(n, c) == v1.prefill_ms(n, c)      # own prefill unchanged
+    assert v1.queue_ms(123.0, 999, 3) == 123.0                    # default = FIFO pending_ms
+    assert q1.queue_ms(123.0, 0, 0) == 0.0
+    a, b = q1.coef["q_per_new_tok"], q1.coef["q_per_req"]
+    assert q1.queue_ms(123.0, 1000, 2) == pytest.approx(a * 1000 + b * 2)
+
+    st = make_state(2, q1)
+    r = Req("a", "D", 8448, 8192, "x" * 8448)
+    assert st.est(r, 0) == q1.prefill_ms(8448, 0)                 # empty worker: no queue
+    t = st.dispatch(Req("b", "E", 8448, 8192, "y" * 8448), 0)    # cold: 8448 new tokens queued
+    want = a * 8448 + b * 1 + q1.prefill_ms(8448, st.matched(r, 0), 1)
+    assert st.est(r, 0) == pytest.approx(want)
+    assert st.est_vec(r)[0] == pytest.approx(want)
+    st.first_token(t)
+    assert st.est(r, 0) == q1.prefill_ms(8448, st.matched(r, 0), 1)
+
+
+def test_q1_missing_queue_coef_rejected(tmp_path):
+    with pytest.raises(ValueError):
+        load_cost_model(_write(tmp_path, "form: piecewise_max_q1\n" + GOOD_COEF))

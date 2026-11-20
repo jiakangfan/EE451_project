@@ -36,6 +36,11 @@ class CostModel:
     def prefill_ms(self, n: int, c: int, conc: int = 0) -> float:  # pragma: no cover
         raise NotImplementedError
 
+    def queue_ms(self, pending_ms: float, pending_new_tok: int, pending_cnt: int) -> float:
+        """Wait in front of a new request on one worker.  Default (v0 / v1): the FIFO sum of the
+        queued requests' own prefill_ms, i.e. State.pending_ms unchanged."""
+        return pending_ms
+
     def describe(self) -> dict:
         return {"name": self.name, "form": self.form, "path": self.path,
                 "coef": self.coef, "sha256": self.sha256}
@@ -59,7 +64,27 @@ class PiecewiseMaxV1(CostModel):
         return max(floor, compute)
 
 
-FORMS: dict[str, type[CostModel]] = {"piecewise_max_v1": PiecewiseMaxV1}
+class PiecewiseMaxQ1(PiecewiseMaxV1):
+    """piecewise_max_v1 for the request's own prefill, plus a batching-aware queue term.
+
+    vLLM batches queued prefills (chunked prefill, 2048 tokens per step), so a request does not
+    wait for the full serial cost of everything ahead of it.  Queue wait is modelled as
+        q_per_new_tok * (uncached tokens still to prefill ahead) + q_per_req * (requests ahead).
+    Fitted on router logs (see the model YAML's fit section)."""
+    REQUIRED = PiecewiseMaxV1.REQUIRED + ("q_per_new_tok", "q_per_req")
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self._qt, self._qr = self.coef["q_per_new_tok"], self.coef["q_per_req"]
+
+    def queue_ms(self, pending_ms: float, pending_new_tok: int, pending_cnt: int) -> float:
+        if pending_cnt <= 0:
+            return 0.0
+        return self._qt * max(pending_new_tok, 0) + self._qr * pending_cnt
+
+
+FORMS: dict[str, type[CostModel]] = {"piecewise_max_v1": PiecewiseMaxV1,
+                                     "piecewise_max_q1": PiecewiseMaxQ1}
 
 
 def _resolve(path: str) -> str:

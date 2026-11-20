@@ -426,7 +426,11 @@ def build_parser():
     ap.add_argument("--margin", type=float, default=0.15)
     ap.add_argument("--min-periods", type=float, default=4)
     ap.add_argument("--compare-p9", action="store_true")
-    ap.add_argument("--params", default="{}", help="P9 POLICY_PARAMS JSON for --compare-p9")
+    ap.add_argument("--params", default="{}",
+                    help="P9 POLICY_PARAMS JSON for --compare-p9; merged over the ours_replicate "
+                         "entry of --policy-params (CLI wins)")
+    ap.add_argument("--policy-params", default="configs/policy_params.yaml",
+                    help="file whose ours_replicate entry gives the default P9 params ('' = none)")
     ap.add_argument("--allow", nargs="*", default=[])
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--json", dest="json_out")
@@ -445,6 +449,10 @@ def main(argv=None) -> int:
         params = json.loads(args.params)
         if not isinstance(params, dict):
             raise ConfigError("--params must be a JSON object")
+        if args.policy_params:
+            with open(args.policy_params) as f:
+                base = (yaml.safe_load(f) or {}).get("ours_replicate") or {}
+            params = {**base, **params}
         cfgs = exp["configs"]
         if args.config:
             cfgs = [c for c in cfgs if c.get("name") == args.config]

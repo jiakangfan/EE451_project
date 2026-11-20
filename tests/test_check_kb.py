@@ -32,7 +32,8 @@ def cfg(name="c", **kw):
 
 def run(path, *args, tmp_path=None):
     out = tmp_path / "out.json"
-    code = check_kb.main([path, "--json", str(out), *args])
+    # unit tests use the built-in P9 defaults (theta 1), not the repo's calibrated policy_params
+    code = check_kb.main([path, "--json", str(out), "--policy-params", "", *args])
     data = json.loads(out.read_text()) if out.exists() else None
     return code, data
 
@@ -189,7 +190,20 @@ def test_compare_p9(tmp_path, capsys):
                for r in data["results"])
     # relative mode cannot compare
     path2 = write_exp(tmp_path, [cfg(whale_share=0.6)], name="rel.yaml")
-    assert check_kb.main([path2, "--compare-p9"]) == 2
+    assert check_kb.main([path2, "--compare-p9", "--policy-params", ""]) == 2
+
+
+def test_policy_params_default_merged(tmp_path):
+    path = write_exp(tmp_path, [cfg(name="l8k", whale_share=0.6, num_docs=30)], q_cap={8192: 4.0})
+    pp = tmp_path / "pp.yaml"
+    pp.write_text("ours_replicate: {theta: 0}\n")
+    out = tmp_path / "o.json"
+    assert check_kb.main([path, "--json", str(out), "--compare-p9", "--policy-params", str(pp)]) == 0
+    r = json.loads(out.read_text())["results"][0]["compare_p9"]
+    assert r["n_differ"] == 0                       # theta 0 from the file -> P9 == P7
+    assert check_kb.main([path, "--json", str(out), "--compare-p9", "--policy-params", str(pp),
+                          "--params", '{"theta": 1}']) == 0
+    assert json.loads(out.read_text())["results"][0]["compare_p9"]["n_differ"] == 1   # CLI wins
 
 
 def test_replay_cut(tmp_path):

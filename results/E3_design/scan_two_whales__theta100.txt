@@ -1,0 +1,198 @@
+[FAIL] E3/tw_0.4_0.4_r0.25: no key reaches k_b >= 2 (hottest key doc 1 share 0.400, u = 0.453, k = 1). No whale_share can trigger replication at this load: need rate x n_workers > 1 + margin = 1.15 (now 0.75); lower bound for k_b >= 2 is share 0.883.
+[FAIL] E3/tw_0.4_0.4_r0.35: no key reaches k_b >= 2 (hottest key doc 1 share 0.400, u = 0.634, k = 1). Raise whale_share to >= 0.725 (u >= 1.15; the lower bound for k_b >= 2 is 0.631).
+[FAIL] E3/tw_0.4_0.4_r0.5: no key reaches k_b >= 2 (hottest key doc 1 share 0.400, u = 0.906, k = 1). Raise whale_share to >= 0.508 (u >= 1.15; the lower bound for k_b >= 2 is 0.442).
+[FAIL] E3/tw_0.4_0.35_r0.25: no key reaches k_b >= 2 (hottest key doc 1 share 0.350, u = 0.409, k = 1). Raise whale_share to >= 0.985 (u >= 1.15; the lower bound for k_b >= 2 is 0.857).
+[FAIL] E3/tw_0.4_0.35_r0.35: no key reaches k_b >= 2 (hottest key doc 1 share 0.350, u = 0.572, k = 1). Raise whale_share to >= 0.704 (u >= 1.15; the lower bound for k_b >= 2 is 0.612).
+[FAIL] E3/tw_0.4_0.35_r0.5: no key reaches k_b >= 2 (hottest key doc 1 share 0.350, u = 0.817, k = 1). Raise whale_share to >= 0.493 (u >= 1.15; the lower bound for k_b >= 2 is 0.428).
+[FAIL] E3/tw_0.35_0.3_r0.25: no key reaches k_b >= 2 (hottest key doc 1 share 0.300, u = 0.354, k = 1). Raise whale_share to >= 0.974 (u >= 1.15; the lower bound for k_b >= 2 is 0.847).
+[FAIL] E3/tw_0.35_0.3_r0.35: no key reaches k_b >= 2 (hottest key doc 1 share 0.300, u = 0.496, k = 1). Raise whale_share to >= 0.696 (u >= 1.15; the lower bound for k_b >= 2 is 0.605).
+[FAIL] E3/tw_0.35_0.3_r0.5: no key reaches k_b >= 2 (hottest key doc 1 share 0.300, u = 0.709, k = 1). Raise whale_share to >= 0.487 (u >= 1.15; the lower bound for k_b >= 2 is 0.423).
+[WARN] E3/tw_0.35_0.3_r0.75: hottest key u = 1.0628 is within the margin (1, 1.15); k_b will flip between 1 and 2. whale_share >= 0.325 gives u >= 1.15
+[WARN] E3/tw_0.35_0.3_r0.75: doc 1 triggers k_b >= 2 in only 0.81 of periods (Poisson noise)
+[FAIL] E3/tw_0.45_0.3_r0.25: no key reaches k_b >= 2 (hottest key doc 1 share 0.300, u = 0.369, k = 1). Raise whale_share to >= 0.936 (u >= 1.15; the lower bound for k_b >= 2 is 0.814).
+[FAIL] E3/tw_0.45_0.3_r0.35: no key reaches k_b >= 2 (hottest key doc 1 share 0.300, u = 0.516, k = 1). Raise whale_share to >= 0.668 (u >= 1.15; the lower bound for k_b >= 2 is 0.581).
+== E3/tw_0.4_0.4_r0.25  [absolute: rate 8.266 req/s, q_cap_eff 11.021]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.4000    3.306  0.4529  1     0.00
+      0    512  0.4000    3.306  0.1605  1     0.00
+      2   2048  0.0619    0.512  0.0320  1     0.00
+      3   8192  0.0270    0.223  0.0221  1     0.00
+      4  16384  0.0166    0.137  0.0188  1     0.00
+   num_req 2750, ~333 s = 11.1 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.4_0.4_r0.35  [absolute: rate 11.572 req/s, q_cap_eff 11.021]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.4000    4.629  0.6341  1     0.00
+      0    512  0.4000    4.629  0.2247  1     0.00
+      2   2048  0.0619    0.717  0.0448  1     0.00
+      3   8192  0.0270    0.312  0.0309  1     0.00
+      4  16384  0.0166    0.192  0.0263  1     0.00
+   num_req 3850, ~333 s = 11.1 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.4_0.4_r0.5  [absolute: rate 16.532 req/s, q_cap_eff 11.021]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.4000    6.613  0.9058  1     0.07
+      0    512  0.4000    6.613  0.3210  1     0.00
+      2   2048  0.0619    1.024  0.0640  1     0.00
+      3   8192  0.0270    0.446  0.0441  1     0.00
+      4  16384  0.0166    0.274  0.0375  1     0.00
+   num_req 5500, ~333 s = 11.1 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.4_0.4_r0.75  [absolute: rate 24.797 req/s, q_cap_eff 11.021]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.4000    9.919  1.3588  2     1.00
+      0    512  0.4000    9.919  0.4815  1     0.00
+      2   2048  0.0619    1.536  0.0960  1     0.00
+      3   8192  0.0270    0.668  0.0662  1     0.00
+      4  16384  0.0166    0.411  0.0563  1     0.00
+   num_req 8200, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc1': 2}  P9 k>1 {}
+     doc1 k 1->2: lam 9.919 W 659.23->47.60 ms  lhs 182003.2 vs rhs 286405.2  -> REJECT (cost_ge_benefit)
+   P9 differs from P7 on 1 of 1 decisions
+   status: PASS
+== E3/tw_0.4_0.35_r0.25  [absolute: rate 8.521 req/s, q_cap_eff 11.361]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3500    2.982  0.4085  1     0.00
+      0    512  0.4000    3.408  0.1655  1     0.00
+      2   2048  0.0774    0.660  0.0412  1     0.00
+      3   8192  0.0337    0.287  0.0284  1     0.00
+      4  16384  0.0207    0.177  0.0242  1     0.00
+   num_req 2850, ~334 s = 11.1 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.4_0.35_r0.35  [absolute: rate 11.929 req/s, q_cap_eff 11.361]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3500    4.175  0.5720  1     0.00
+      0    512  0.4000    4.772  0.2316  1     0.00
+      2   2048  0.0774    0.923  0.0577  1     0.00
+      3   8192  0.0337    0.402  0.0398  1     0.00
+      4  16384  0.0207    0.247  0.0338  1     0.00
+   num_req 3950, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.4_0.35_r0.5  [absolute: rate 17.042 req/s, q_cap_eff 11.361]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3500    5.965  0.8171  1     0.00
+      0    512  0.4000    6.817  0.3309  1     0.00
+      2   2048  0.0774    1.319  0.0825  1     0.00
+      3   8192  0.0337    0.574  0.0569  1     0.00
+      4  16384  0.0207    0.353  0.0484  1     0.00
+   num_req 5650, ~332 s = 11.1 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.4_0.35_r0.75  [absolute: rate 25.563 req/s, q_cap_eff 11.361]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3500    8.947  1.2256  2     1.00
+      0    512  0.4000   10.225  0.4964  1     0.00
+      2   2048  0.0774    1.979  0.1237  1     0.00
+      3   8192  0.0337    0.861  0.0853  1     0.00
+      4  16384  0.0207    0.530  0.0725  1     0.00
+   num_req 8450, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc1': 2}  P9 k>1 {}
+     doc1 k 1->2: lam 8.947 W 250.61->46.45 ms  lhs 54800.1 vs rhs 286405.2  -> REJECT (cost_ge_benefit)
+   P9 differs from P7 on 1 of 1 decisions
+   status: PASS
+== E3/tw_0.35_0.3_r0.25  [absolute: rate 8.620 req/s, q_cap_eff 11.494]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3000    2.586  0.3543  1     0.00
+      0    512  0.3500    3.017  0.1465  1     0.00
+      2   2048  0.1084    0.934  0.0584  1     0.00
+      3   8192  0.0472    0.407  0.0403  1     0.00
+      4  16384  0.0290    0.250  0.0342  1     0.00
+   num_req 2850, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.35_0.3_r0.35  [absolute: rate 12.069 req/s, q_cap_eff 11.494]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3000    3.621  0.4960  1     0.00
+      0    512  0.3500    4.224  0.2050  1     0.00
+      2   2048  0.1084    1.308  0.0817  1     0.00
+      3   8192  0.0472    0.569  0.0564  1     0.00
+      4  16384  0.0290    0.350  0.0479  1     0.00
+   num_req 4000, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.35_0.3_r0.5  [absolute: rate 17.241 req/s, q_cap_eff 11.494]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3000    5.172  0.7085  1     0.00
+      0    512  0.3500    6.034  0.2929  1     0.00
+      2   2048  0.1084    1.868  0.1168  1     0.00
+      3   8192  0.0472    0.813  0.0805  1     0.00
+      4  16384  0.0290    0.500  0.0685  1     0.00
+   num_req 5700, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.35_0.3_r0.75  [absolute: rate 25.861 req/s, q_cap_eff 11.494]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3000    7.758  1.0628  2     0.81
+      0    512  0.3500    9.051  0.4394  1     0.00
+      2   2048  0.1084    2.803  0.1752  1     0.00
+      3   8192  0.0472    1.220  0.1208  1     0.00
+      4  16384  0.0290    0.750  0.1027  1     0.00
+   num_req 8550, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc1': 2}  P9 k>1 {}
+     doc1 k 1->2: lam 7.758 W 127.26->44.62 ms  lhs 19233.6 vs rhs 286405.2  -> REJECT (cost_ge_benefit)
+   P9 differs from P7 on 1 of 1 decisions
+   status: WARN
+== E3/tw_0.45_0.3_r0.25  [absolute: rate 8.972 req/s, q_cap_eff 11.962]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3000    2.692  0.3687  1     0.00
+      0    512  0.4500    4.037  0.1960  1     0.00
+      2   2048  0.0774    0.695  0.0434  1     0.00
+      3   8192  0.0337    0.302  0.0299  1     0.00
+      4  16384  0.0207    0.186  0.0255  1     0.00
+   num_req 3000, ~334 s = 11.1 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.45_0.3_r0.35  [absolute: rate 12.561 req/s, q_cap_eff 11.962]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3000    3.768  0.5162  1     0.00
+      0    512  0.4500    5.652  0.2744  1     0.00
+      2   2048  0.0774    0.972  0.0608  1     0.00
+      3   8192  0.0337    0.423  0.0419  1     0.00
+      4  16384  0.0207    0.260  0.0356  1     0.00
+   num_req 4150, ~330 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.45_0.3_r0.5  [absolute: rate 17.944 req/s, q_cap_eff 11.962]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3000    5.383  0.7374  1     0.00
+      0    512  0.4500    8.075  0.3920  1     0.00[FAIL] E3/tw_0.45_0.3_r0.5: no key reaches k_b >= 2 (hottest key doc 1 share 0.300, u = 0.737, k = 1). Raise whale_share to >= 0.468 (u >= 1.15; the lower bound for k_b >= 2 is 0.407).
+[WARN] E3/tw_0.45_0.3_r0.75: hottest key u = 1.1061 is within the margin (1, 1.15); k_b will flip between 1 and 2. whale_share >= 0.312 gives u >= 1.15
+[WARN] E3/tw_0.45_0.3_r0.75: doc 1 triggers k_b >= 2 in only 0.93 of periods (Poisson noise)
+
+      2   2048  0.0774    1.389  0.0868  1     0.00
+      3   8192  0.0337    0.605  0.0599  1     0.00
+      4  16384  0.0207    0.372  0.0509  1     0.00
+   num_req 5950, ~332 s = 11.1 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: FAIL
+== E3/tw_0.45_0.3_r0.75  [absolute: rate 26.915 req/s, q_cap_eff 11.962]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      1  16384  0.3000    8.075  1.1061  2     0.93
+      0    512  0.4500   12.112  0.5880  1     0.00
+      2   2048  0.0774    2.084  0.1302  1     0.00
+      3   8192  0.0337    0.907  0.0898  1     0.00
+      4  16384  0.0207    0.558  0.0764  1     0.00
+   num_req 8900, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc1': 2}  P9 k>1 {}
+     doc1 k 1->2: lam 8.075 W 148.86->43.62 ms  lhs 25491.9 vs rhs 286405.2  -> REJECT (cost_ge_benefit)
+   P9 differs from P7 on 1 of 1 decisions
+   status: WARN
+compare-p9 total: P9 differs from P7 on 4 decision(s) across 16 config(s)
+summary: 16 checked, 12 fail, 2 warn

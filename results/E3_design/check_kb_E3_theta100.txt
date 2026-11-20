@@ -1,0 +1,78 @@
+[WARN] E3/lenmix_s1.2_w0.6_r0.5: k_b >= 2 is reached (hottest u = 1.104) although expect_replication is false
+[WARN] E3/lenmix_s1.2_w0.6_r0.5: hottest key u = 1.1036 is within the margin (1, 1.15); k_b will flip between 1 and 2. whale_share >= 0.625 gives u >= 1.15
+[WARN] E3/lenmix_s1.2_w0.6_r0.5: doc 0 triggers k_b >= 2 in only 0.92 of periods (Poisson noise)
+== E3/lenmix_s1.2_w0.6_r0.25  [absolute: rate 6.714 req/s, q_cap_eff 8.952]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000    4.028  0.5518  1     0.00
+      1    512  0.1234    0.829  0.0402  1     0.00
+      2   2048  0.0537    0.361  0.0225  1     0.00
+      3   8192  0.0330    0.222  0.0220  1     0.00
+      4  16384  0.0234    0.157  0.0215  1     0.00
+   num_req 2250, ~335 s = 11.2 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {}  P9 k>1 {}
+   P9 == P7: identical tables for this config
+   status: ALLOWED
+[note] E3/lenmix_s1.2_w0.6_r0.25: no key reaches k_b >= 2 (hottest key doc 0 share 0.600, u = 0.552, k = 1). No whale_share can trigger replication at this load: need rate x n_workers > 1 + margin = 1.15 (now 0.75); lower bound for k_b >= 2 is share 1.087. [allowed: expect_replication false / --allow]
+== E3/lenmix_s1.2_w0.6_r0.5  [absolute: rate 13.427 req/s, q_cap_eff 8.952]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000    8.056  1.1036  2     0.92
+      1    512  0.1234    1.657  0.0805  1     0.00
+      2   2048  0.0537    0.721  0.0451  1     0.00
+      3   8192  0.0330    0.443  0.0439  1     0.00
+      4  16384  0.0234    0.314  0.0430  1     0.00
+   num_req 4450, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {}
+     doc0 k 1->2: lam 8.056 W 147.47->28.72 ms  lhs 28699.4 vs rhs 286405.2  -> REJECT (cost_ge_benefit)
+   P9 differs from P7 on 1 of 1 decisions
+   status: WARN
+== E3/lenmix_s1.2_w0.6_r0.75  [absolute: rate 20.141 req/s, q_cap_eff 8.952]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000   12.085  1.6554  2     1.00
+      1    512  0.1234    2.486  0.1207  1     0.00
+      2   2048  0.0537    1.082  0.0676  1     0.00
+      3   8192  0.0330    0.665  0.0659  1     0.00
+      4  16384  0.0234    0.471  0.0645  1     0.00
+   num_req 6650, ~330 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 12.085 W 3877.69->62.01 ms  lhs 1383324.6 vs rhs 286405.2  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: PASS
+== E3/lenmix_s1.2_w0.6_r1.0  [absolute: rate 26.855 req/s, q_cap_eff 8.952]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0  16384  0.6000   16.113  2.2072  3     1.00
+      1    512  0.1234    3.315  0.1609  1     0.00
+      2   2048  0.0537    1.443  0.0902  1     0.00
+      3   8192  0.0330    0.887  0.0878  1     0.00
+      4  16384  0.0234    0.628  0.0860  1     0.00
+   num_req 8900, ~331 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc0': 3}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 16.113 W 9920.26->147.47 ms  lhs 4723993.5 vs rhs 286405.2  -> accept (benefit_gt_cost)
+     doc0 k 2->3: lam 16.113 W 147.47->90.13 ms  lhs 27717.3 vs rhs 286405.2  -> REJECT (cost_ge_benefit)
+   P9 differs from P7 on 1 of 2 decisions
+   status: PASS
+== E3/ctrl512_s1.2_w0.6_r0.75  [absolute: rate 46.350 req/s, q_cap_eff 20.600]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0    512  0.6000   27.810  1.3500  2     1.00
+      1    512  0.1273    5.899  0.2864  1     0.00
+      2    512  0.0554    2.568  0.1246  1     0.00
+      3    512  0.0341    1.578  0.0766  1     0.00
+      4    512  0.0241    1.118  0.0543  1     0.00
+   num_req 15300, ~330 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 27.810 W 198.65->17.46 ms  lhs 151162.9 vs rhs 6310.5  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: PASS
+== E3/ctrl512_s1.2_w0.6_r1.0  [absolute: rate 61.800 req/s, q_cap_eff 20.600]
+    doc    n_b   share      lam       u  k  P(k>=2)
+      0    512  0.6000   37.080  1.8000  2     1.00
+      1    512  0.1273    7.865  0.3818  1     0.00
+      2    512  0.0554    3.424  0.1662  1     0.00
+      3    512  0.0341    2.105  0.1022  1     0.00
+      4    512  0.0241    1.490  0.0723  1     0.00
+   num_req 20400, ~330 s = 11.0 periods
+   compare-p9 (theta 100.0, cost cold): P7 k>1 {'doc0': 2}  P9 k>1 {'doc0': 2}
+     doc0 k 1->2: lam 37.080 W 4616.54->35.86 ms  lhs 5095550.1 vs rhs 6310.5  -> accept (benefit_gt_cost)
+   P9 == P7: identical tables for this config
+   status: PASS
+compare-p9 total: P9 differs from P7 on 2 decision(s) across 6 config(s)
+summary: 6 checked, 0 fail, 1 warn

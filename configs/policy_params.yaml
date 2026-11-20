@@ -29,4 +29,9 @@ dynamo:
   active_dedup: true
 cacheroute: {}
 cacheroute_affinity: {}
-ours_replicate: {}
+# P9 theta calibrated on E2 (2026-11-20, see PROGRESS "P9 calibration"): in P9's own accounting
+# benefit/cost (cold) = 2396 at 512, 204 at 2K, 50 at 8K; real E2 data: replication helps at 512/2K,
+# hurts at 8K (6/6 seed pairs).  Any theta in (50, 204) matches; 100 = geometric middle.
+# theta stands for the costs the cold term leaves out (displaced documents' re-misses and the
+# queueing a cold prefill imposes on requests behind it).  Default before calibration: 1.0.
+ours_replicate: {theta: 100}
