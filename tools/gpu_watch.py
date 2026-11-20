@@ -103,7 +103,9 @@ def main():
             log(f"nvidia-smi error: {e}")
             time.sleep(a.interval)
             continue
-        ours = recorded(a.pids_file)
+        # ours = every pid / pgid our scripts recorded, plus the driver itself: anything whose ancestor chain
+        # reaches the driver was started by this batch (catches pid files we did not list, e.g. logs/e0/).
+        ours = recorded(a.pids_file) | {a.driver_pid}
         foreign = []
         for app in apps:
             pid = app.get("pid")

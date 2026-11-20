@@ -28,7 +28,8 @@ mkdir -p "$(dirname "$LOG")"
 
 CUDA_VISIBLE_DEVICES="" "$PY" -B tools/gpu_watch.py --driver-pid $$ --cap-s "$CAP" --stop-cmd "$STOP" --log "$LOG" \
     --pids-file 'logs/workers/*/*/pids.tsv' --pids-file 'logs/workers/*/*/members.tsv' \
-    --pids-file 'logs/runs/*/*/*/*/pids.tsv' --pids-file 'logs/runs/*/*/*/*/members.tsv' > /dev/null 2>&1 &
+    --pids-file 'logs/runs/*/*/*/*/pids.tsv' --pids-file 'logs/runs/*/*/*/*/members.tsv' \
+    --pids-file 'logs/e0/*/*/pids.tsv' --pids-file 'logs/e0/*/*/members.tsv' > /dev/null 2>&1 &
 WATCH=$!
 CHILD=""
 on_term() {
