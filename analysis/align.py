@@ -16,7 +16,7 @@ CSV_COLS = ["req_id", "t", "key", "prefix_len", "ttft_ms", "prompt_tokens", "cac
 DEC_FIELDS = ["ts", "req_id", "key", "policy", "worker", "n", "matched", "est",
               "in_flight", "pending_ms", "decision_us"]
 DEC_LIST_FIELDS = ["matched", "est", "in_flight", "pending_ms"]
-PERIODIC = ("cacheroute", "cacheroute_affinity", "ours_replicate")
+PERIODIC = ("cacheroute", "cacheroute_affinity", "ours_replicate", "ours_full")
 RUN_RE = re.compile(r"^(?P<policy>.+)_seed(?P<seed>\d+)\.csv$")
 # Fields of a config entry that do not define a "sweep group" (plan 06 T5).
 # duration_s replaces num_req in the real YAMLs; expect_replication differs between rate levels of one sweep.

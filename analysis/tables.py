@@ -12,12 +12,12 @@ import pandas as pd
 from analysis.pipeline import Result, mean_std
 
 POLICY_ORDER = ["rr", "ll", "cache", "sglang", "sglang_tuned", "dynamo", "ours", "cacheroute",
-                "cacheroute_affinity", "ours_replicate", "kvrouting"]
+                "cacheroute_affinity", "ours_replicate", "ours_full", "kvrouting"]
 POLICY_NAME = {
     "rr": "P1 Round robin", "ll": "P2 Least load", "cache": "P3 Cache only",
     "sglang": "P4 SGLang-style（重实现，默认）", "sglang_tuned": "P4 SGLang-style（重实现，调小阈值）",
     "dynamo": "P5 Dynamo-style（重实现）", "ours": "P6 Ours-v0", "cacheroute": "P7 CacheRoute（重实现）",
-    "cacheroute_affinity": "P8 CacheRoute-affinity（重实现）", "ours_replicate": "P9 Ours-replicate",
+    "cacheroute_affinity": "P8 CacheRoute-affinity（重实现）", "ours_replicate": "P9 Ours-replicate", "ours_full": "Ours-full（P6 选卡 + P9 复制）",
     "kvrouting": "P10 KVRouting（重实现）",
 }
 SYNTH_BANNER = "> **SYNTHETIC TEST DATA — 测试数据，不得出现在任何报告中。**"

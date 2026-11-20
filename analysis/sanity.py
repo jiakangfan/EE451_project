@@ -219,7 +219,7 @@ def check_run(run, opts) -> None:
         if cnt.max() - cnt.min() > 1:
             run.warn("rr_not_round_robin")
     # C17 replication never triggered
-    if run.policy in ("cacheroute", "ours_replicate") and m.get("max_k") == 1:
+    if run.policy in ("cacheroute", "ours_replicate", "ours_full") and m.get("max_k") == 1:
         run.warn("replication_never_triggered")
     # C18 cold definitions
     cc, cz = m.get("cold_count", 0), m.get("cold_zero_count", 0)

@@ -14,7 +14,7 @@ control row's `decisions`.
 from __future__ import annotations
 
 from . import replication_core as rc
-from .base import register
+from .base import argmin_set, register
 from .cacheroute import PeriodicReplicationPolicy
 
 
@@ -22,3 +22,25 @@ from .cacheroute import PeriodicReplicationPolicy
 class OursReplicate(PeriodicReplicationPolicy):
     PARAMS = {**rc.COMMON_DEFAULTS, **rc.P9_DEFAULTS, "kv_capacity_tokens": None}
     decide_k = staticmethod(rc.decide_k_ours)
+
+
+@register("ours_full")
+class OursFull(OursReplicate):
+    """Ours-full = P9 replication + P6 routing (2026-11-20).
+
+    Every control period: P9's plan (which keys get how many replicas, where; the replica must
+    pass  lambda * T * (W^k - W^{k+1}) > theta * cold cost).  Every request: the cost-model
+    estimate est_i = queue wait + own prefill (State.est, i.e. P6's rule) picks the worker --
+    inside the key's replica set for planned keys, over all workers for unplanned keys and during
+    the bootstrap period (P7/P9 use least in_flight / power-of-two choices there).
+    """
+    FORCED = {"idle_metric": "est"}
+
+    def _est_argmin(self, req, state) -> int:
+        return self.ctx.choose(argmin_set(state.est_vec(req)))
+
+    def _fallback(self, req, state) -> int:
+        return self._est_argmin(req, state)
+
+    def _bootstrap(self, req, state) -> int:
+        return self._est_argmin(req, state)

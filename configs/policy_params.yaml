@@ -35,3 +35,5 @@ cacheroute_affinity: {}
 # theta stands for the costs the cold term leaves out (displaced documents' re-misses and the
 # queueing a cold prefill imposes on requests behind it).  Default before calibration: 1.0.
 ours_replicate: {theta: 100}
+# Ours-full (P9 replication + P6 routing, 2026-11-20): same calibrated theta as P9.
+ours_full: {theta: 100}

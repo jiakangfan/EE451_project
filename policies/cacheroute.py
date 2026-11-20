@@ -106,6 +106,10 @@ class PeriodicReplicationPolicy(Policy):
         a, b = self.rng.sample(range(R), 2)
         return a if state.in_flight[a] <= state.in_flight[b] else b
 
+    def _fallback(self, req, state) -> int:
+        """Route a key that has no replica set this period (not admitted)."""
+        return self._p2c(state)
+
     def _bootstrap(self, req, state) -> int:
         if self.bootstrap == "hash":
             return zlib.crc32(req.key.encode()) % self.n_workers
@@ -132,7 +136,7 @@ class PeriodicReplicationPolicy(Policy):
                 i = tied[self.rr_cursor[key] % len(tied)]
                 self.rr_cursor[key] += 1
             else:
-                i = self._p2c(state)
+                i = self._fallback(req, state)
         self.obs_wait_sum[key] += state.pending_ms[i]
         return i
 

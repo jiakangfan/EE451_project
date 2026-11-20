@@ -109,7 +109,7 @@ import json, sys
 d = json.load(open(sys.argv[1]))
 q = d.get("q_cap_eff")
 print("|".join(["" if q is None else str(q), str(int(d.get("expected_duration_s") or 0)), str(d.get("num_req"))]))' "$RUN_DIR/plan.json")
-case "$POLICY" in cacheroute|cacheroute_affinity|ours_replicate)
+case "$POLICY" in cacheroute|cacheroute_affinity|ours_replicate|ours_full)
     [[ -n "$Q_CAP_EFF" ]] || { echo "policy $POLICY needs Q_CAP but calibration.q_cap is null for this config" >&2; exit 2; } ;;
 esac
 

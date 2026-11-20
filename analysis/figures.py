@@ -24,6 +24,7 @@ STYLE = {
     "cacheroute": ("P7 CacheRoute (reimpl.)", "#0072B2", "-", "P", 1.6),
     "cacheroute_affinity": ("P8 CacheRoute-affinity (k=1)", "#0072B2", "--", "X", 1.6),
     "ours_replicate": ("P9 Ours-replicate", "#CC79A7", "-", "*", 2.4),
+    "ours_full": ("Ours-full (P6 routing + P9 replication)", "#7F3C8D", "-", "p", 2.8),
     "kvrouting": ("P10 KVRouting", "#A6761D", "-", "h", 1.6),
 }
 plt.rcParams.update({"font.size": 13, "figure.facecolor": "white", "axes.facecolor": "white"})

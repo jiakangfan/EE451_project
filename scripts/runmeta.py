@@ -31,7 +31,7 @@ import time
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
-REPLICATION_POLICIES = {"cacheroute", "cacheroute_affinity", "ours_replicate"}
+REPLICATION_POLICIES = {"cacheroute", "cacheroute_affinity", "ours_replicate", "ours_full"}
 UNCALIBRATED_OK = {"E0", "SMOKE", "ITF", "SELFTEST"}
 CODE_FILES = ["router.py", "cost_model.py", "load_gen.py"]
 

@@ -240,3 +240,21 @@ def test_decision_budget():
         p.pick(req(f"k{j % 100}", j), st, 31.0)
     per_us = (time.perf_counter() - t0) / 10000 * 1e6
     assert per_us < 50
+
+
+def test_ours_full_routes_by_est():
+    from policies.ours_replicate import OursFull
+    assert REGISTRY["ours_full"] is OursFull
+    assert OursFull.FORCED == {"idle_metric": "est"}
+    # fallback / bootstrap = argmin est (P6 rule); P7/P9 keep power-of-two choices
+    class St:
+        n_workers = 3
+        in_flight = [0, 0, 0]
+        def est_vec(self, req):
+            return [50.0, 10.0, 30.0]
+    class Ctx:
+        def choose(self, cands):
+            return cands[0]
+    p = OursFull.__new__(OursFull)
+    p.ctx = Ctx()
+    assert p._fallback(None, St()) == 1 and p._bootstrap(None, St()) == 1
