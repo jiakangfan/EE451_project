@@ -121,13 +121,17 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
     u = sorted({round(v["hots"][0][2], 2) for v in info.values()})[0]
     pols = [("cacheroute", "P7 CacheRoute (copies the hot doc)", BLUE),
             ("cacheroute_affinity", "P8 no copies", AQUA)]
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.6), sharey=True)
-    x = np.arange(len(lens))
+    zipfs = sorted(pr.s.unique(), key=float)                    # e.g. 0.5 (8K only), 0.8, 1.2
+    lens_of = {z: [L for L in lens if (pr[pr.s == z].L == L).any()] for z in zipfs}
+    fig, axes = plt.subplots(1, len(zipfs), figsize=(1.45 * sum(len(v) for v in lens_of.values()) + 1.6, 4.8),
+                             sharey=True, gridspec_kw={"width_ratios": [len(lens_of[z]) for z in zipfs]})
     w = 0.38
-    for ax, s_ in zip(axes, ["0.8", "1.2"]):
+    for ax, s_ in zip(np.atleast_1d(axes), zipfs):
         q = pr[pr.s == s_]
+        lens_s = lens_of[s_]
+        x = np.arange(len(lens_s))
         for k, (pol, lab, color) in enumerate(pols):
-            m = q.groupby("L")[pol].mean().reindex(lens) / 1000
+            m = q.groupby("L")[pol].mean().reindex(lens_s) / 1000
             xs = x + (k - 0.5) * w
             ax.bar(xs, m.fillna(0), w * 0.94, color=color, label=lab, zorder=2)
             for xi, v in zip(xs, m):
@@ -135,7 +139,8 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
                     ax.annotate(f"{v:.2f}" if v < 10 else f"{v:.1f}", (xi, v), textcoords="offset points",
                                 xytext=(0, 3), ha="center", va="bottom", fontsize=8.5, color=INK)
         ticks = []
-        for L, nm in zip(lens, names):
+        for L in lens_s:
+            nm = L.upper() if L.endswith("k") else L
             n = int((q.L == L).sum())
             t = f"{nm}\n{rate[L]:.1f} req/s"
             if n < 3:
@@ -144,12 +149,13 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
         ax.set_xticks(x, ticks)
         ax.set_yscale("log")
         ax.set_ylim(0.04, 60)
-        ax.set_xlim(-0.6, len(lens) - 0.4)
+        ax.set_xlim(-0.6, len(lens_s) - 0.4)
         ax.grid(axis="x", visible=False)
         ax.set_title(f"Zipf s = {s_}", loc="left", fontsize=12, color=INK)
-        ax.set_xlabel("prefix length; total request rate over 3 GPUs")
+        ax.set_xlabel("prefix length; total req/s over 3 GPUs" if len(lens_s) > 1 else "total req/s")
+    axes = np.atleast_1d(axes)
     axes[0].set_ylabel("mean time to first token (s, log scale)")
-    axes[0].legend(fontsize=9, loc="upper left")
+    axes[int(np.argmax([len(lens_of[z]) for z in zipfs]))].legend(fontsize=9, loc="upper left")
     fig.suptitle(f"Copying the hot document vs not (load 0.75 x capacity, hot doc = {u:g} cards): mean TTFT in "
                  f"the second half of each run", x=0.01, ha="left", fontsize=12, color=INK)
     fig.tight_layout()
