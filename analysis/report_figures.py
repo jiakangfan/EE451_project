@@ -121,8 +121,16 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
     u = sorted({round(v["hots"][0][2], 2) for v in info.values()})[0]
     pols = [("cacheroute", "P7 CacheRoute (copies the hot doc)", BLUE),
             ("cacheroute_affinity", "P8 no copies", AQUA)]
-    zipfs = sorted(pr.s.unique(), key=float)                    # e.g. 0.5 (8K only), 0.8, 1.2
-    lens_of = {z: [L for L in lens if (pr[pr.s == z].L == L).any()] for z in zipfs}
+    zipfs = sorted(pr.s.unique(), key=float)                    # e.g. 0.5, 0.8, 1.2
+    # (prefix, s) cells where both policies were run but no seed pair is valid -> shown as "both overloaded"
+    allr = pd.read_csv("results/analysis/E2/runs.csv")
+    allr = allr[allr.policy.isin(["cacheroute", "cacheroute_affinity"])].copy()
+    allr["L"] = allr.config.str.extract(r"len(\w+?)_")[0]
+    allr["s"] = allr.config.str.extract(r"_s([0-9.]+)_")[0]
+    over = {(L, z) for (L, z), g in allr.groupby(["L", "s"])
+            if g.policy.nunique() == 2 and not ((pr.L == L) & (pr.s == z)).any()}
+    lens_all = sorted(set(lens) | {L for L, _ in over}, key=_len_tokens)
+    lens_of = {z: [L for L in lens_all if ((pr.s == z) & (pr.L == L)).any() or (L, z) in over] for z in zipfs}
     fig, axes = plt.subplots(1, len(zipfs), figsize=(1.45 * sum(len(v) for v in lens_of.values()) + 1.6, 4.8),
                              sharey=True, gridspec_kw={"width_ratios": [len(lens_of[z]) for z in zipfs]})
     w = 0.38
@@ -143,7 +151,10 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
             nm = L.upper() if L.endswith("k") else L
             n = int((q.L == L).sum())
             t = f"{nm}\n{rate[L]:.1f} req/s"
-            if n < 3:
+            if (L, s_) in over:
+                ax.text(lens_s.index(L), 0.06, "both\noverloaded", ha="center", va="bottom", fontsize=8.5,
+                        color=INK2)
+            elif n < 3:
                 t += f"\n({n} valid pair{'s' if n != 1 else ''})"
             ticks.append(t)
         ax.set_xticks(x, ticks)
@@ -162,7 +173,7 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
     hot512 = info.get("len512_s0.8_w0.6_r0.75", {}).get("hots", [(512, float("nan"), 0)])[0][1]
     fig.text(0.01, -0.01, f"512, no copies: the hot doc alone sends {hot512:.0f} req/s to one card, which can serve "
              f"about 20.6 req/s, so its queue keeps growing.\nCached requests only compute the 256-token question, "
-             f"so TTFT barely grows with prefix length; 16K: near overload for both.", ha="left", va="top", fontsize=9, color=INK2)
+             f"so TTFT barely grows with prefix length; 16K: near overload for both (all runs overloaded at s = 0.5).", ha="left", va="top", fontsize=9, color=INK2)
     fig.savefig(out, dpi=160, bbox_inches="tight")
     print(out)
     return pr
@@ -174,11 +185,11 @@ def fig_h1(out="results/figures/report_h1_replication_vs_prefix.png"):
 # is shown as a variant.  Highlight = colour and order only; values are exactly as measured.
 OURS_LIGHT, BASE = "#f6b89c", "#a9a8a1"     # Ours-full: light step of the ours hue (also hatched); baselines: gray
 E3_POLS = [  # key, bar label, face colour, hatch
-    ("ours", "Ours\n(P6)", ORANGE, None),
-    ("cache", "Cache\n(P3)", BASE, None),
-    ("sglang", "SGLang\n(P4)", BASE, None),
-    ("dynamo", "Dynamo\n(P5)", BASE, None),
-    ("cacheroute", "CacheRoute\n(P7)", BASE, None),
+    ("ours", "Ours", ORANGE, None),
+    ("cache", "Cache\naffinity", BASE, None),
+    ("sglang", "SGLang", BASE, None),
+    ("dynamo", "Dynamo", BASE, None),
+    ("cacheroute", "CacheRoute", BASE, None),
 ]   # owner decisions 2026-11-20: Ours-full / P9 dropped; P8 (no-replication control) belongs to E2, not this figure
 E3_MAIN = ["tw512x16k_drift90_r0.75", "tw512x16k_drift90_r1.0"]
 E3_CFG_LABEL = {"tw512x16k_drift90_r0.75": "two hot docs (512 + 16K), rotating every 90 s",
@@ -269,7 +280,7 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
     cfgs = E3_MAIN      # owner decision 2026-11-20: tw configs only (lenmix stopped, no P6 run there)
     load = {**E3_DESIGN_LOAD, **load_info("E3")}
     n_pol = len(E3_POLS)
-    fig, axes = plt.subplots(1, len(cfgs), figsize=(5.2 * len(cfgs), 4.2), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(cfgs), figsize=(6.2 * len(cfgs), 4.6), sharey=True, squeeze=False)
     have = 0
     for ax, cfg in zip(axes[0], cfgs):
         x = np.arange(n_pol)
@@ -279,7 +290,7 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
                 mu = v / 1000
                 ax.bar(i, mu, 0.72, color=color, linewidth=0, zorder=2)
                 ax.annotate(f"{mu:.2f}" if mu < 10 else f"{mu:.1f}", (i, mu), textcoords="offset points",
-                            xytext=(0, 3), ha="center", va="bottom", fontsize=9, color=INK,
+                            xytext=(0, 3), ha="center", va="bottom", fontsize=13, color=INK,
                             fontweight="bold" if pol == "ours" else "normal",
                             bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.6}, zorder=4)
                 have += 1
@@ -291,17 +302,15 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
         ax.set_ylim(0.1, 60)
         ax.set_xlim(-0.6, n_pol - 0.4)
         ax.axhline(2.0, color=INK2, lw=1, ls=":")
-        ax.set_xticks(x, [lab for _, lab, _, _ in E3_POLS])
+        ax.set_xticks(x, [lab for _, lab, _, _ in E3_POLS], fontsize=13)
+        ax.tick_params(axis="y", labelsize=12)
         ax.get_xticklabels()[0].set_fontweight("bold")
         ax.grid(axis="x", visible=False)
         lv = load[cfg]
-        ax.set_title(f"Load {float(lv['level'])} x capacity ({lv['rate']:.1f} req/s)", loc="left", fontsize=11, color=INK)
-    axes[0][0].set_ylabel("P99 TTFT (s, log scale)")
-    fig.suptitle("P99 time to first token with two hot documents (512 + 16K tokens) - lower is better",
-                 x=0.01, ha="left", fontsize=12, color=INK)
+        ax.set_title(f"{float(lv['level']) * 100:.0f}% load ({lv['rate']:.1f} req/s)", loc="left", fontsize=14, color=INK)
+    axes[0][0].set_ylabel("P99 TTFT (s, log scale)", fontsize=13)
     fig.tight_layout()
-    fig.text(0.01, -0.01, "Synthetic workload, Qwen3-8B on 3 GPUs, seed 0.  Dotted line = 2 s SLO.",
-             ha="left", va="top", fontsize=9, color=INK2)
+    fig.text(0.01, -0.01, "Dotted line: 2 s SLO", ha="left", va="top", fontsize=11, color=INK2)
     fig.savefig(out, dpi=160, bbox_inches="tight")
     print(out, f"(bars with data: {have}/{len(cfgs) * n_pol}, seed 0)")
     return e3
@@ -312,28 +321,29 @@ def fig_h1_slide(s_="0.8", out="results/figures/slide_h1_s08.png"):
     q = pr[pr.s == s_]
     lens = sorted(q.L.unique(), key=_len_tokens)
     names = [L.upper() if L.endswith("k") else L for L in lens]
-    fig, ax = plt.subplots(figsize=(8, 4.2))
+    fig, ax = plt.subplots(figsize=(9, 4.6))
     x = np.arange(len(lens))
     w = 0.38
-    for k, (pol, lab, color) in enumerate([("cacheroute", "Copy (CacheRoute)", BLUE),
-                                            ("cacheroute_affinity", "No copy", AQUA)]):
+    for k, (pol, lab, color) in enumerate([("cacheroute", "CacheRoute (replicates the hot prefix)", BLUE),
+                                            ("cacheroute_affinity", "No replication (hot prefix on one GPU)", AQUA)]):
         m = q.groupby("L")[pol].mean().reindex(lens) / 1000
         xs = x + (k - 0.5) * w
         ax.bar(xs, m, w * 0.94, color=color, label=lab, zorder=2)
         for xi, v in zip(xs, m):
             ax.annotate(f"{v:.2f}" if v < 10 else f"{v:.1f}", (xi, v), textcoords="offset points",
-                        xytext=(0, 3), ha="center", va="bottom", fontsize=10, color=INK)
+                        xytext=(0, 3), ha="center", va="bottom", fontsize=13, color=INK)
     n = q.groupby("L").size().reindex(lens)
-    ax.set_xticks(x, [nm + ("*" if c < 3 else "") for nm, c in zip(names, n)], fontsize=12)
+    ax.set_xticks(x, [nm + ("*" if c < 3 else "") for nm, c in zip(names, n)], fontsize=14)
+    ax.tick_params(axis="y", labelsize=12)
     ax.set_yscale("log")
     ax.set_ylim(0.04, 30)
     ax.grid(axis="x", visible=False)
-    ax.set_ylabel("mean TTFT (s, log scale)")
-    ax.set_xlabel("prefix length (tokens)")
-    ax.legend(fontsize=10, loc="upper left", frameon=False)
+    ax.set_ylabel("Mean TTFT (s, log scale)", fontsize=13)
+    ax.set_xlabel("Prefix length (tokens)", fontsize=13)
+    ax.legend(fontsize=12, loc="upper left", frameon=False)
     fig.tight_layout()
     if (n < 3).any():
-        fig.text(0.01, -0.01, "* 1 valid pair of runs", ha="left", va="top", fontsize=9, color=INK2)
+        fig.text(0.01, -0.01, "* 1 valid pair of runs", ha="left", va="top", fontsize=11, color=INK2)
     fig.savefig(out, dpi=160, bbox_inches="tight")
     print(out)
     return q
