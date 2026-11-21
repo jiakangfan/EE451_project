@@ -306,8 +306,9 @@ def fig_compare(out="results/figures/report_ours_vs_baselines.png"):
     print(out, f"(bars with data: {have}/{len(cfgs) * n_pol}, seed 0)")
     return e3
 
-def fig_h1_slide(s_="0.8", out="results/figures/slide_h1_s08.png"):
-    """Slide version of Figure 1 (owner request 2026-11-20: one Zipf value, few words). Same data as fig_h1."""
+def fig_h1_slide(s_="0.8", out="results/figures/slide_h1_s08.png", setup=False):
+    """Slide version of Figure 1 (owner request 2026-11-20: one Zipf value, few words). Same data as fig_h1.
+    setup=True (report_h1_s08.png): also state load, hot-doc cards, req/s per length and valid-pair counts."""
     pr = h1_paired(e2_steady())
     q = pr[pr.s == s_]
     lens = sorted(q.L.unique(), key=_len_tokens)
@@ -324,15 +325,28 @@ def fig_h1_slide(s_="0.8", out="results/figures/slide_h1_s08.png"):
             ax.annotate(f"{v:.2f}" if v < 10 else f"{v:.1f}", (xi, v), textcoords="offset points",
                         xytext=(0, 3), ha="center", va="bottom", fontsize=10, color=INK)
     n = q.groupby("L").size().reindex(lens)
-    ax.set_xticks(x, [nm + ("*" if c < 3 else "") for nm, c in zip(names, n)], fontsize=12)
+    if setup:
+        info = load_info("E2")
+        rate = {re.match(r"len(\w+?)_", c_).group(1): v["rate"] for c_, v in info.items()}
+        u = sorted({round(v["hots"][0][2], 2) for v in info.values()})[0]
+        ax.set_xticks(x, [f"{nm}\n{rate[L]:.1f} req/s" + (f"\n({c} valid pair{'s' if c != 1 else ''})" if c < 3 else "")
+                          for nm, L, c in zip(names, lens, n)], fontsize=11)
+        ax.set_title("Copying the hot document vs not (Zipf s = " + s_ + ")", loc="left", fontsize=12.5,
+                     color=INK, pad=34)
+        ax.text(0, 1.015, f"load 0.75 x capacity, hot doc = {u:g} cards (60% of requests)\n"
+                "mean TTFT in the second half of each run; 3 valid seed pairs unless marked",
+                transform=ax.transAxes, fontsize=9, color=INK2, va="bottom", linespacing=1.3)
+        ax.set_ylim(0.04, 120)
+    else:
+        ax.set_xticks(x, [nm + ("*" if c < 3 else "") for nm, c in zip(names, n)], fontsize=12)
     ax.set_yscale("log")
-    ax.set_ylim(0.04, 30)
+    ax.set_ylim(0.04, 120 if setup else 30)
     ax.grid(axis="x", visible=False)
     ax.set_ylabel("mean TTFT (s, log scale)")
-    ax.set_xlabel("prefix length (tokens)")
+    ax.set_xlabel("prefix length (tokens)" + ("; total request rate over 3 GPUs" if setup else ""))
     ax.legend(fontsize=10, loc="upper left", frameon=False)
     fig.tight_layout()
-    if (n < 3).any():
+    if (n < 3).any() and not setup:
         fig.text(0.01, -0.01, "* 1 valid pair of runs", ha="left", va="top", fontsize=9, color=INK2)
     fig.savefig(out, dpi=160, bbox_inches="tight")
     print(out)
@@ -346,6 +360,8 @@ if __name__ == "__main__":
         print(pr.round(0).to_string())
     elif what == "h1slide":
         print(fig_h1_slide().round(0).to_string())
+    elif what == "h1s08":
+        print(fig_h1_slide(out="results/figures/report_h1_s08.png", setup=True).round(0).to_string())
     elif what == "compare":
         e3 = fig_compare()
         for k, v in sorted(e3.items()):
