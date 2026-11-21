@@ -1,0 +1,35 @@
+[2026-11-21T05:20:49Z] day5 start; commit 2695a05; deadline Fri Nov 20 10:55:49 PM PST 2026
+[2026-11-21T05:20:49Z] [A] start configs/E2.yaml len512_s0.5_w0.6_r0.75 seeds 0 
+[2026-11-21T05:20:49Z] [B] start configs/E2.yaml len16k_s0.5_w0.6_r0.75 seeds 0 
+[2026-11-21T05:33:59Z] [A] done configs/E2.yaml len512_s0.5_w0.6_r0.75 seeds 0: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-21T05:34:00Z] [A] start configs/E2.yaml len2k_s0.5_w0.6_r0.75 seeds 0 
+[2026-11-21T05:43:24Z] [B] done configs/E2.yaml len16k_s0.5_w0.6_r0.75 seeds 0: exit 1
+  total 2  done 2  valid 0  invalid 2  skipped 0  (updated 0s ago)
+[2026-11-21T05:43:24Z] [B] start configs/E2.yaml len16k_s0.5_w0.6_r0.75 seeds 1 
+[2026-11-21T05:46:55Z] [A] done configs/E2.yaml len2k_s0.5_w0.6_r0.75 seeds 0: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-21T05:46:55Z] [A] start configs/E2.yaml len512_s0.5_w0.6_r0.75 seeds 1 
+[2026-11-21T05:59:53Z] [A] done configs/E2.yaml len512_s0.5_w0.6_r0.75 seeds 1: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-21T05:59:53Z] [A] start configs/E2.yaml len2k_s0.5_w0.6_r0.75 seeds 1 
+[2026-11-21T06:09:37Z] [B] done configs/E2.yaml len16k_s0.5_w0.6_r0.75 seeds 1: exit 1
+  total 2  done 2  valid 0  invalid 2  skipped 0  (updated 0s ago)
+[2026-11-21T06:09:38Z] [B] start configs/E2.yaml len16k_s0.5_w0.6_r0.75 seeds 2 
+[2026-11-21T06:12:33Z] [A] done configs/E2.yaml len2k_s0.5_w0.6_r0.75 seeds 1: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-21T06:12:33Z] [A] start configs/E2.yaml len512_s0.5_w0.6_r0.75 seeds 2 
+[2026-11-21T06:25:28Z] [A] done configs/E2.yaml len512_s0.5_w0.6_r0.75 seeds 2: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-21T06:25:28Z] [A] start configs/E2.yaml len2k_s0.5_w0.6_r0.75 seeds 2 
+[2026-11-21T06:35:13Z] [B] done configs/E2.yaml len16k_s0.5_w0.6_r0.75 seeds 2: exit 1
+  total 2  done 2  valid 0  invalid 2  skipped 0  (updated 0s ago)
+[2026-11-21T06:38:11Z] [A] done configs/E2.yaml len2k_s0.5_w0.6_r0.75 seeds 2: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-21T06:38:11Z] day5 done
+group A [done]  backend=vllm config=configs/E2.yaml
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+  2026-11-21T06:31:49Z	A	E2	len2k_s0.5_w0.6_r0.75	cacheroute	2	1	0	381
+group B [done]  backend=vllm config=configs/E2.yaml
+  total 2  done 2  valid 0  invalid 2  skipped 0  (updated 178s ago)
+  2026-11-21T06:16:00Z	B	E2	len16k_s0.5_w0.6_r0.75	cacheroute_affinity	2	1	20	382
