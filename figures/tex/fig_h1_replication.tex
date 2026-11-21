@@ -1,0 +1,27 @@
+% H1 (E2, load 0.75, Zipf s = 0.8): mean TTFT in the second half of each run, seconds.
+% Data: analysis/report_figures.py (e2_steady + h1_paired), valid seed pairs; 16K has 1 valid pair.
+% Compile standalone (Overleaf: pdfLaTeX), or copy the tikzpicture into a paper figure.
+\documentclass[border=4pt]{standalone}
+\usepackage{pgfplots}
+\usepackage{newtxtext,newtxmath}
+\pgfplotsset{compat=1.17}
+\definecolor{barred}{HTML}{D1595F}\definecolor{barredE}{HTML}{A82A33}
+\definecolor{bargreen}{HTML}{9ACD3C}\definecolor{bargreenE}{HTML}{5E8C1E}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=9cm, height=5.2cm,
+  ybar, bar width=9pt, ymode=log, ymin=0.04, ymax=30,
+  symbolic x coords={512,2K,8K,16K}, xtick=data, enlarge x limits=0.15,
+  xlabel={Prefix length (tokens)}, ylabel={Mean TTFT (s)},
+  ymajorgrids, grid style={gray!20},
+  legend style={at={(0.03,0.97)}, anchor=north west, font=\small, draw=gray!60},
+  legend cell align=left,
+  point meta=rawy, nodes near coords, every node near coord/.append style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=2},
+]
+\addplot[fill=barred, draw=barredE] coordinates {(512,0.103) (2K,0.134) (8K,0.199) (16K,3.282)};
+\addplot[fill=bargreen, draw=bargreenE] coordinates {(512,6.814) (2K,0.222) (8K,0.109) (16K,0.131)};
+\legend{CacheRoute (replicates hot prefix), No replication}
+\end{axis}
+\end{tikzpicture}
+\end{document}
