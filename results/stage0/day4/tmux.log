@@ -1,0 +1,18 @@
+[2026-11-20T23:27:24Z] day4 start; commit 8808876; deadline Fri Nov 20 04:12:24 PM PST 2026
+[2026-11-20T23:27:24Z] [A] start configs/E2.yaml len8k_s0.5_w0.6_r0.75 seeds 0 
+[2026-11-20T23:46:10Z] [A] done configs/E2.yaml len8k_s0.5_w0.6_r0.75 seeds 0: exit 1
+  total 2  done 2  valid 1  invalid 1  skipped 0  (updated 0s ago)
+[2026-11-20T23:46:10Z] [A] start configs/E2.yaml len8k_s0.5_w0.6_r0.75 seeds 1 
+[2026-11-20T23:59:11Z] [A] done configs/E2.yaml len8k_s0.5_w0.6_r0.75 seeds 1: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-20T23:59:11Z] [A] start configs/E2.yaml len8k_s0.5_w0.6_r0.75 seeds 2 
+[2026-11-21T00:12:00Z] [A] done configs/E2.yaml len8k_s0.5_w0.6_r0.75 seeds 2: exit 0
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+[2026-11-21T00:12:00Z] day4 done
+group A [done]  backend=vllm config=configs/E2.yaml
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 0s ago)
+  2026-11-21T00:05:34Z	A	E2	len8k_s0.5_w0.6_r0.75	cacheroute	2	1	0	382
+group B [done]  backend=vllm config=configs/E2.yaml
+  total 2  done 2  valid 2  invalid 0  skipped 0  (updated 5541s ago)
+  2026-11-20T22:33:14Z	B	E2	len16k_s1.2_w0.6_r0.75	cacheroute_affinity	2	1	0	386
+EXIT=0
