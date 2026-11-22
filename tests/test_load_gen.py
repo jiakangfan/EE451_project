@@ -236,8 +236,10 @@ def test_rate_units_and_overrides(tmp_path):
 
 
 def test_a1_cli_requires_backfill():
+    # configs/E0.yaml has been backfilled with measured q_cap since the plan was written, so the CLI now
+    # works without --q-cap; the "not backfilled" error itself is covered by the tmp_path test above.
     out = run_cli("plan", "--config", "configs/E1.yaml", "--name", "len8k_s0.8_r0.75", "--seed", "0")
-    assert out.returncode == 2 and "q_cap" in out.stderr
+    assert out.returncode == 0
     out = run_cli("plan", "--config", "configs/E1.yaml", "--name", "len8k_s0.8_r0.75", "--seed", "0",
                   "--q-cap", "4", "--json")
     assert out.returncode == 0, out.stderr
@@ -412,11 +414,11 @@ def test_body_template_matches_real_ttft(tmp_path):
 
 def test_list_cli_and_policy_override(tmp_path):
     out = run_cli("list", "--config", "configs/E2.yaml", "--field", "configs")
-    assert out.returncode == 0 and len(out.stdout.split()) == 6          # A14
+    assert out.returncode == 0 and len(out.stdout.split()) == 12         # A14 (6 planned + 16K and Zipf 0.5 added)
     out = run_cli("list", "--config", "configs/E3.yaml", "--field", "policies", "--name", "ctrl512_s1.2_w0.6_r1.0")
     assert out.stdout.split() == ["cacheroute", "ours_replicate"]
     out = run_cli("list", "--config", "configs/E3.yaml", "--field", "policies")
-    assert out.stdout.split() == ["ours", "cacheroute", "cacheroute_affinity", "ours_replicate"]
+    assert out.stdout.split() == ["cache", "ours", "cacheroute", "cacheroute_affinity", "ours_replicate", "ours_full"]
     out = run_cli("list", "--config", "configs/E1.yaml", "--field", "seeds")
     assert out.stdout.split() == ["0", "1", "2"]
 
@@ -442,7 +444,7 @@ def test_repo_counts_one_seed():
     for name in ["E1", "E2", "E3"]:
         exp = lg.load_experiment(os.path.join(ROOT, "configs", f"{name}.yaml"))
         runs += sum(len(exp.policies_for(c)) for c in exp.config_names())
-    assert runs == 28 + 12 + 20
+    assert runs == 35 + 24 + 44          # E1 + E2 + E3 as of the final configs (more configs/policies added after the plan)
 
 
 # --------------------------------------------------------------------------------- end to end (stub server)
